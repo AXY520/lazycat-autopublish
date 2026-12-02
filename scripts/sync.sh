@@ -156,11 +156,14 @@ PY
   log "包版本 $PKG_VERSION（上游 $VERSION，已发布版本递增）"
 fi
 
+# 镜像 tag 默认等于上游版本；IMAGE_TAG_PREFIX=v 用于镜像 tag 带 v 前缀的应用。
+IMAGE_TAG="${IMAGE_TAG_PREFIX:-}${VERSION}"
+
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
 if [ -n "${IMAGE_REPO:-}" ]; then
-  log "拉取 $IMAGE_REPO:$VERSION"
-  docker pull -q "$IMAGE_REPO:$VERSION" >/dev/null \
-    || die "镜像 $IMAGE_REPO:$VERSION 拉取失败（上游 docker 构建未完成？）"
+  log "拉取 $IMAGE_REPO:$IMAGE_TAG"
+  docker pull -q "$IMAGE_REPO:$IMAGE_TAG" >/dev/null \
+    || die "镜像 $IMAGE_REPO:$IMAGE_TAG 拉取失败（上游 docker 构建未完成？）"
 fi
 
 # ── 3b. registry 模式：把镜像复制进懒猫官方仓库，lpk 只引用 ──
@@ -176,10 +179,10 @@ if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "registry" ]; then
     retry_cmd 3 15 lzc-cli appstore login -u "$LAZYCAT_APPSTORE_USER" -p "$LAZYCAT_APPSTORE_PASS" \
       || die "商店登录失败"
     LOGGED_IN=1
-    log "复制镜像到懒猫官方仓库：$IMAGE_REPO:$VERSION"
+    log "复制镜像到懒猫官方仓库：$IMAGE_REPO:$IMAGE_TAG"
     IMAGE_REF=""
     for i in 1 2 3 4; do
-      IMAGE_REF="$(lzc-cli appstore copy-image "$IMAGE_REPO:$VERSION" 2>&1 \
+      IMAGE_REF="$(lzc-cli appstore copy-image "$IMAGE_REPO:$IMAGE_TAG" 2>&1 \
         | grep -oE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' | tail -1 || true)"
       [ -n "$IMAGE_REF" ] && break
       [ "$i" -lt 4 ] || break
@@ -203,21 +206,21 @@ fi
 # ── 3c. embed 模式：构建前预物化镜像层（降低 docker save 截断概率） ──
 if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "embed" ]; then
   log "预物化镜像层（docker save → /dev/null）"
-  docker image save "$IMAGE_REPO:$VERSION" > /dev/null || die "镜像层读取失败（存储异常）"
+  docker image save "$IMAGE_REPO:$IMAGE_TAG" > /dev/null || die "镜像层读取失败（存储异常）"
 fi
 
 # ── 4. 版本落盘 ──
 log "更新 apps/$APP/packaging 配置到 $PKG_VERSION（上游 $VERSION）"
 sed -i -E "s/^version: .*/version: $PKG_VERSION/" "$APP_DIR/packaging/package.yml"
 if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "embed" ]; then
-  sed -i -E "s#FROM $IMAGE_REPO:[^[:space:]]*#FROM $IMAGE_REPO:$VERSION#" "$APP_DIR/packaging/lzc-build.yml"
+  sed -i -E "s#FROM $IMAGE_REPO:[^[:space:]]*#FROM $IMAGE_REPO:$IMAGE_TAG#" "$APP_DIR/packaging/lzc-build.yml"
 fi
 grep -q "^version: $PKG_VERSION" "$APP_DIR/packaging/package.yml" || die "package.yml 版本写入失败"
 
 # ── 4b. 应用自有发布前钩子（如 ipadown 跟随上游二进制 → 自身 patch 版本+1）──
 if [ -f "$APP_DIR/pre-build.sh" ]; then
   log "执行 $APP/pre-build.sh（上游 $TAG）"
-  UPSTREAM_TAG="$TAG" UPSTREAM_VERSION="$VERSION" APP_DIR="$APP_DIR" RELEASE_JSON="$RELEASE_JSON" \
+  UPSTREAM_TAG="$TAG" UPSTREAM_VERSION="$VERSION" IMAGE_TAG="$IMAGE_TAG" APP_DIR="$APP_DIR" RELEASE_JSON="$RELEASE_JSON" \
     bash "$APP_DIR/pre-build.sh" || die "pre-build 钩子失败"
   PKG_VERSION="$(cat "$APP_DIR/.version" 2>/dev/null || true)"
   [ -n "$PKG_VERSION" ] || die "pre-build 未写出 $APP_DIR/.version"
@@ -251,7 +254,7 @@ fi
 # ── 6. 冒烟（apps/<应用名>/smoke.sh，可选；无上游镜像的应用传空镜像名） ──
 if [ -f "$APP_DIR/smoke.sh" ]; then
   log "冒烟检查 $APP v$PKG_VERSION"
-  bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
+  IMAGE_TAG="$IMAGE_TAG" bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
   log "冒烟通过"
 fi
 

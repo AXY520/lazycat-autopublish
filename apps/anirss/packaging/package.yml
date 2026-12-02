@@ -1,0 +1,24 @@
+package: dev.libr.anirss
+version: "3.3.3"
+name: ANIRSS
+description: 自动番剧下载，支持 qBittorrent、aria2、Transmission。
+author: libr
+license: GPL-2.0
+homepage: https://docs.wushuo.top/
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: anirss
+    description: 自动番剧下载，支持 qBittorrent、aria2、Transmission。
+  en-US:
+    name: anirss
+    description: Automated anime series downloading with support for qBittorrent, aria2, and Transmission.
+
+permissions:
+  required:
+    - net.internet
+    - net.lan
+    - document.read
+    - document.write

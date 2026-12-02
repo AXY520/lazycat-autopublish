@@ -1,0 +1,21 @@
+application:
+  subdomain: anirss
+  multi_instance: false
+  routes:
+    - /=http://ani-rss.dev.libr.anirss.lzcapp:7789/
+
+services:
+  ani-rss:
+    image: registry.lazycat.cloud/aixinyin/wushuo894/ani-rss:ce9e77943b9086cc
+    environment:
+      - PORT=7789
+      - CONFIG=/config
+      - TZ=Asia/Shanghai
+    binds:
+      - /lzcapp/var/config:/config
+      - /lzcapp/var/Media:/Media
+    setup_script: |
+      sh /lzcapp/pkg/content/backup/backup.sh
+
+ext_config:
+  enable_document_access: true
