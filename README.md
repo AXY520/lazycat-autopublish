@@ -9,6 +9,7 @@
 | 应用 | 上游 | 商店包 id | 说明 |
 |---|---|---|---|
 | [fluxdown](apps/fluxdown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) | `cloud.lazycat.app.fluxdown` | 多协议下载管理器（镜像经 copy-image 进懒猫官方仓库，lpk 仅引用，~1MB） |
+| [qbittorrent](apps/qbittorrent) | [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent) | `cloud.lazycat.app.qbittorrent` | BitTorrent 客户端（LinuxServer 镜像；上游 tag 带 `release-` 前缀，包版本独立递增） |
 
 ## MoviePilot 的 GitHub Release
 
@@ -73,8 +74,9 @@ lpk 留档 artifact。
 
 ```
 apps/<应用名>/
-├── app.env       # bash 片段：UPSTREAM_REPO / PKG_ID 必填；IMAGE_REPO、
-│                 # MARKER_BEGIN、GATE_COMPONENT、LANG_MARKER_ZH/EN 可选
+├── app.env       # bash 片段：UPSTREAM_REPO / PKG_ID 必填；IMAGE_REPO、IMAGE_MODE、
+│                 # MARKER_BEGIN、GATE_COMPONENT、TAG_PREFIX、
+│                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN 可选
 ├── packaging/    # lzc-build.yml / lzc-manifest.yml / package.yml / content / resources
 ├── smoke.sh      # 可选冒烟脚本，参数：<镜像引用> <版本号>（IMAGE_REPO 非空才调用）
 └── state.json    # {"lastSeenTag": "vX.Y.Z", "publishedVersion": "X.Y.Z", ...}
@@ -84,7 +86,9 @@ apps/<应用名>/
 
 1. `mkdir apps/<应用名> && cp -r apps/fluxdown/{app.env,packaging,state.json} apps/<应用名>/`
 2. 改 `app.env`（上游仓库、包 id、镜像、release 标记约定），换成该应用的 `packaging/` 打包配置，
-   重写（或删掉）`smoke.sh`
+   重写（或删掉）`smoke.sh`。上游 tag 带前缀时设 `TAG_PREFIX`（如 `release-`）；包版本
+   不能直接取上游版本时设 `PKG_VERSION_FROM_STATE=1`，每次按 `state.json` 的
+   `publishedVersion` patch+1
 3. `state.json` 的 `lastSeenTag` 初始化为**商店里已发布的最后一个版本**对应的上游 tag（留空则
    首轮直接发布最新版）
 4. 本地演练：`FORCE=1 DRY_RUN=1 scripts/sync.sh <应用名>`

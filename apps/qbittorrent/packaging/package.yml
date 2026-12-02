@@ -1,0 +1,36 @@
+package: cloud.lazycat.app.qbittorrent
+version: "5.4.3"
+name: qBittorrent
+description: >-
+  qBittorrent 是一个用 C++ / Qt 编程的 BitTorrent 客户端，它使用 Arvid Norberg 的
+  libtorrent（有时称为 libtorrent-rasterbar）。
+author: qbittorrent
+license: GPL-3.0
+homepage: https://github.com/qbittorrent/qBittorrent
+
+min_os_version: "1.5.0"
+
+unsupported_platforms:
+  - android
+  - ios
+
+locales:
+  zh-CN:
+    name: qBittorrent
+    description: >-
+      qBittorrent 是一个用 C++ / Qt 编程的 BitTorrent 客户端，它使用 Arvid Norberg 的
+      libtorrent（有时称为 libtorrent-rasterbar）。
+  en-US:
+    name: qBittorrent
+    description: >-
+      qBittorrent is a BitTorrent client written in C++ / Qt, using Arvid Norberg's
+      libtorrent library, sometimes also called libtorrent-rasterbar.
+
+permissions:
+  required:
+    - net.internet
+    - net.host
+    - document.read
+    - document.write
+  optional:
+    - net.lan

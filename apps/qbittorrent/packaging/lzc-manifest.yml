@@ -1,0 +1,35 @@
+application:
+  subdomain: qbittorrent
+  multi_instance: true
+  injects:
+    - id: login
+      when:
+        - /
+      do:
+        - src: file:///lzcapp/pkg/content/sh/login.js
+          params:
+            user: admin
+            password: "{{ .U.webui_password }}"
+  routes:
+    - /=http://bt.cloud.lazycat.app.qbittorrent.lzcapp:3044
+
+services:
+  bt:
+    image: registry.lazycat.cloud/aixinyin/linuxserver/qbittorrent:f590ba857c6b16be
+    network_mode: host
+    binds:
+      - /lzcapp/var/log:/config/qBittorrent/logs
+      - /lzcapp/var/config:/config/qBittorrent/
+      - /lzcapp/run/mnt/home/下载:/config/Downloads
+      - /lzcapp/pkg/content/sh:/custom-cont-init.d
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - WEBUI_PORT=3044
+      - LAZYCAT_WEBUI_PASSWORD={{ .U.webui_password }}
+      - LAZYCAT_INIT_WEBUI_PASSWORD_B64={{ .U.webui_password | b64enc }}
+      - LAZYCAT_INIT_LOCALE_B64={{ .U.system_language | default "zh_CN" | b64enc }}
+
+ext_config:
+  enable_document_access: true

@@ -67,6 +67,7 @@ trap restore_dry_run EXIT
 # 导出给 plan.py 的 release 解析配置
 export MARKER_BEGIN="${MARKER_BEGIN:-}"
 export GATE_COMPONENT="${GATE_COMPONENT:-}"
+export TAG_PREFIX="${TAG_PREFIX:-}"
 export LANG_MARKER_ZH="${LANG_MARKER_ZH:-}"
 export LANG_MARKER_EN="${LANG_MARKER_EN:-}"
 
@@ -138,6 +139,23 @@ publish) ;;
 *) die "未知计划 $ACTION" ;;
 esac
 
+# 包版本默认跟上游版本一致；PKG_VERSION_FROM_STATE=1 时按已发布版本 patch+1，
+# 用于上游版本号与商店包版本解耦的应用（如 qbittorrent 上游 5.3.x、商店已是 5.4.x）。
+PKG_VERSION="$VERSION"
+if [ "${PKG_VERSION_FROM_STATE:-0}" = "1" ]; then
+  PKG_VERSION="$(python3 - "$STATE" <<'PY'
+import json, re, sys
+state = json.load(open(sys.argv[1]))
+base = str(state.get("publishedVersion") or "")
+m = re.match(r"(\d+)\.(\d+)\.(\d+)", base)
+if not m:
+    raise SystemExit(f"PKG_VERSION_FROM_STATE=1 但 state.json 的 publishedVersion 无法解析: {base!r}")
+print(f"{m.group(1)}.{m.group(2)}.{int(m.group(3)) + 1}")
+PY
+)" || die "包版本计算失败"
+  log "包版本 $PKG_VERSION（上游 $VERSION，已发布版本递增）"
+fi
+
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
 if [ -n "${IMAGE_REPO:-}" ]; then
   log "拉取 $IMAGE_REPO:$VERSION"
@@ -189,32 +207,32 @@ if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "embed" ]; then
 fi
 
 # ── 4. 版本落盘 ──
-log "更新 apps/$APP/packaging 配置到 $VERSION"
-sed -i -E "s/^version: .*/version: $VERSION/" "$APP_DIR/packaging/package.yml"
+log "更新 apps/$APP/packaging 配置到 $PKG_VERSION（上游 $VERSION）"
+sed -i -E "s/^version: .*/version: $PKG_VERSION/" "$APP_DIR/packaging/package.yml"
 if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "embed" ]; then
   sed -i -E "s#FROM $IMAGE_REPO:[^[:space:]]*#FROM $IMAGE_REPO:$VERSION#" "$APP_DIR/packaging/lzc-build.yml"
 fi
-grep -q "^version: $VERSION" "$APP_DIR/packaging/package.yml" || die "package.yml 版本写入失败"
+grep -q "^version: $PKG_VERSION" "$APP_DIR/packaging/package.yml" || die "package.yml 版本写入失败"
 
 # ── 4b. 应用自有发布前钩子（如 ipadown 跟随上游二进制 → 自身 patch 版本+1）──
 if [ -f "$APP_DIR/pre-build.sh" ]; then
   log "执行 $APP/pre-build.sh（上游 $TAG）"
   UPSTREAM_TAG="$TAG" UPSTREAM_VERSION="$VERSION" APP_DIR="$APP_DIR" RELEASE_JSON="$RELEASE_JSON" \
     bash "$APP_DIR/pre-build.sh" || die "pre-build 钩子失败"
-  VERSION="$(cat "$APP_DIR/.version" 2>/dev/null || true)"
-  [ -n "$VERSION" ] || die "pre-build 未写出 $APP_DIR/.version"
-  log "应用版本 $VERSION（上游 $TAG）"
+  PKG_VERSION="$(cat "$APP_DIR/.version" 2>/dev/null || true)"
+  [ -n "$PKG_VERSION" ] || die "pre-build 未写出 $APP_DIR/.version"
+  log "应用版本 $PKG_VERSION（上游 $TAG）"
 fi
 
 # ── 5. 构建 + lint + 内嵌镜像完整性校验 ──
 build_lpk() {
   cd "$APP_DIR/packaging"
-  lzc-cli project build -o "$APP_DIR/$PKG_ID-v$VERSION.lpk"
+  lzc-cli project build -o "$APP_DIR/$PKG_ID-v$PKG_VERSION.lpk"
 }
 
 log "lzc-cli 构建 lpk（builder: local）"
 build_lpk || die "lpk 构建失败"
-LPK="$APP_DIR/$PKG_ID-v$VERSION.lpk"
+LPK="$APP_DIR/$PKG_ID-v$PKG_VERSION.lpk"
 lzc-cli lpk lint "$LPK" || die "lpk lint 未通过（商店上架要求检查）"
 
 # `lpk lint` 不检查内嵌镜像层是否完整；截断的层会让商店安装直接失败
@@ -232,8 +250,8 @@ fi
 
 # ── 6. 冒烟（apps/<应用名>/smoke.sh，可选；无上游镜像的应用传空镜像名） ──
 if [ -f "$APP_DIR/smoke.sh" ]; then
-  log "冒烟检查 $APP v$VERSION"
-  bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$VERSION" || die "冒烟未通过"
+  log "冒烟检查 $APP v$PKG_VERSION"
+  bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
   log "冒烟通过"
 fi
 
@@ -244,7 +262,7 @@ if [ "$DRY_RUN" = "1" ]; then
 fi
 
 # ── 8. 发布 ──
-log "发布 $PKG_ID $VERSION 到商店"
+log "发布 $PKG_ID $PKG_VERSION 到商店"
 if [ "$LOGGED_IN" != 1 ]; then
   retry_cmd 3 15 lzc-cli appstore login -u "$LAZYCAT_APPSTORE_USER" -p "$LAZYCAT_APPSTORE_PASS" \
     || die "商店登录失败"
@@ -302,10 +320,10 @@ if [ -z "$publish_ok" ]; then
   cat "$PUBLISH_ERR" >&2
   die "商店发布失败（状态未落盘，下轮调度会自动重试）"
 fi
-log "发布提交成功：$PKG_ID $VERSION（等待商店审核）"
+log "发布提交成功：$PKG_ID $PKG_VERSION（等待商店审核）"
 
 # ── 9. 状态落盘 + 推送 ──
-python3 - "$STATE" "$TAG" "$VERSION" <<'PY'
+python3 - "$STATE" "$TAG" "$PKG_VERSION" <<'PY'
 import json, sys
 p, t, v = sys.argv[1], sys.argv[2], sys.argv[3]
 s = json.load(open(p))
@@ -318,7 +336,7 @@ PY
 git -C "$ROOT" add "$STATE" "$APP_DIR/packaging"
 git -C "$ROOT" -c user.name="github-actions[bot]" \
   -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-  commit -q -m "chore($APP): 发布 $PKG_ID $VERSION（上游 $TAG）" || true
+  commit -q -m "chore($APP): 发布 $PKG_ID $PKG_VERSION（上游 $TAG）" || true
 git -C "$ROOT" push -q || die "状态推送失败（商店已收包，下轮将命中「版本已存在」兜底）"
-result "已提交 $VERSION 审核"
+result "已提交 $PKG_VERSION 审核"
 log "完成"

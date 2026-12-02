@@ -6,6 +6,7 @@
 配置经环境变量读入（由 sync.sh source apps/<app>/app.env 后导出）：
   MARKER_BEGIN     release 首行标记前缀（空 = 不做组件门控）
   GATE_COMPONENT   必须出现在 components= 里的组件名（空 = 只要求 docker=ok）
+  TAG_PREFIX       上游 tag 前缀（如 release-），剥离后再作为镜像/上游版本号
   LANG_MARKER_ZH/EN 双语更新日志分段标记（空 = 自动从 release notes 正文提取）
 
 输出（stdout，每行 key=value）:
@@ -103,7 +104,12 @@ def main() -> None:
     if not tag or rel.get("draft") or rel.get("prerelease"):
         emit(("action", "skip"))
         return
-    version = tag[1:] if tag.startswith("v") else tag
+    version = tag
+    prefix = os.environ.get("TAG_PREFIX", "")
+    if prefix and version.startswith(prefix):
+        version = version[len(prefix):]
+    if version.startswith("v"):
+        version = version[1:]
 
     if not force and state.get("lastSeenTag") == tag:
         emit(("action", "uptodate"), ("tag", tag), ("version", version))

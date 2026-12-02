@@ -1,0 +1,19 @@
+params:
+  - id: webui_password
+    type: secret
+    name: "首次登录密码"
+    description: "安装时设置 qBittorrent WebUI 的首次登录密码。"
+  - id: system_language
+    type: string
+    name: "系统语言"
+    description: "安装时设置 qBittorrent 界面语言，例如 zh_CN、en、en_US。"
+    default_value: "zh_CN"
+
+locales:
+  en:
+    webui_password:
+      name: "Initial login password"
+      description: "Set the initial qBittorrent WebUI login password during installation."
+    system_language:
+      name: "System language"
+      description: "Set the qBittorrent interface language during installation, for example zh_CN, en, or en_US."
