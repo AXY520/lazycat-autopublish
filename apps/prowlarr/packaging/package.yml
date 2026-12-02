@@ -1,0 +1,32 @@
+package: cloud.lazycat.app.prowlarr
+version: "3.1.0-5799"
+name: Prowlarr
+description: >-
+  Prowlarr 是一个索引器管理器/代理，支持 Torrent Tracker 与 Usenet Indexer，
+  可与 Sonarr、Radarr、Lidarr、Readarr 等媒体工具集成，统一管理索引器。
+author: Prowlarr
+license: GPL-3.0
+homepage: https://github.com/Prowlarr/Prowlarr
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: Prowlarr
+    description: >-
+      Prowlarr 是一个索引器管理器/代理，支持 Torrent Tracker 与 Usenet Indexer，
+      可与 Sonarr、Radarr、Lidarr、Readarr 等媒体工具集成，统一管理索引器。
+  en-US:
+    name: Prowlarr
+    description: >-
+      Prowlarr is an indexer manager/proxy that supports both Torrent Trackers
+      and Usenet Indexers, integrating with Sonarr, Radarr, Lidarr, Readarr and
+      other media tools to manage indexers in one place.
+
+permissions:
+  required:
+    - net.internet
+    - document.read
+    - document.write
+  optional:
+    - net.lan

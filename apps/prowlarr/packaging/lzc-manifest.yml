@@ -1,0 +1,27 @@
+application:
+  subdomain: prowlarr
+  multi_instance: false
+  routes:
+    - /=http://server.cloud.lazycat.app.prowlarr.lzcapp:9696
+
+services:
+  server:
+    image: registry.lazycat.cloud/aixinyin/linuxserver/prowlarr:7f5211de65c7faeb
+    binds:
+      # 旧包路径保持不变：配置/数据库与旧 home 挂载
+      - /lzcapp/var/conf:/config
+      - /lzcapp/run/mnt/home:/home
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9696/ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+# 旧包绑定 /lzcapp/run/mnt/home，保留对旧 home 的兼容访问
+ext_config:
+  enable_document_access: true
