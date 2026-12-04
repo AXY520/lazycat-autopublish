@@ -1,0 +1,58 @@
+package: peterpig.lzcapp.misakadanmu
+version: "2.9.3"
+name: 御坂网络弹幕服务
+description: |
+  功能强大的自托管弹幕（Danmaku）聚合与管理服务，兼容弹弹play API 规范。
+
+  【默认账号与密码】
+  初始管理员用户名默认 admin（由部署参数 DANMUAPI_ADMIN__INITIAL_USER 指定）；首次启动会自动生成随机密码并打印在 misakadanmu 容器启动日志中，请查看容器日志获取后登录并修改。
+
+  【弹幕搜索源（作者维护资源仓库）】
+  镜像默认不内置搜索源，请在后台「搜索源 / 资源仓库」填入作者维护的仓库 https://github.com/l429609201/Misaka-Scraper-Resources（分支 main）在线拉取或离线导入，拉取后自动持久化备份。
+
+  【外部客户端与应用间访问地址】
+  已开启全路径免微服登录鉴权（public_path: /）与 7768 端口转发，使用后台创建的 API Token 鉴权：
+  - 外部客户端 / 同微服其他应用（HTTPS）：https://misakadanmu.<微服名>.heiyu.space/api/v1/<Token>（不自动拼 /api/v2 的客户端在末尾加 /api/v2）
+  - 同微服其他应用（HTTP 端口直连）：http://misakadanmu.<微服名>.heiyu.space:7768/api/v1/<Token>
+author: peterpig
+license: AGPL-3.0
+homepage: https://github.com/l429609201/misaka_danmu_server
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: 御坂网络弹幕服务
+    description: |
+      功能强大的自托管弹幕（Danmaku）聚合与管理服务，兼容弹弹play API 规范。
+
+      【默认账号与密码】
+      初始管理员用户名默认 admin（由部署参数 DANMUAPI_ADMIN__INITIAL_USER 指定）；首次启动会自动生成随机密码并打印在 misakadanmu 容器启动日志中，请查看容器日志获取后登录并修改。
+
+      【弹幕搜索源（作者维护资源仓库）】
+      镜像默认不内置搜索源，请在后台「搜索源 / 资源仓库」填入作者维护的仓库 https://github.com/l429609201/Misaka-Scraper-Resources（分支 main）在线拉取或离线导入，拉取后自动持久化备份。
+
+      【外部客户端与应用间访问地址】
+      已开启全路径免微服登录鉴权（public_path: /）与 7768 端口转发，使用后台创建的 API Token 鉴权：
+      - 外部客户端 / 同微服其他应用（HTTPS）：https://misakadanmu.<微服名>.heiyu.space/api/v1/<Token>（不自动拼 /api/v2 的客户端在末尾加 /api/v2）
+      - 同微服其他应用（HTTP 端口直连）：http://misakadanmu.<微服名>.heiyu.space:7768/api/v1/<Token>
+  en-US:
+    name: Misaka Danmu Server
+    description: |
+      Self-hosted danmaku aggregation and management server compatible with the dandanplay API specification.
+
+      [Default Admin Account & Password]
+      The initial admin username defaults to "admin" (configured via deploy param DANMUAPI_ADMIN__INITIAL_USER). On first startup, a random password is generated and printed in the misakadanmu container startup logs.
+
+      [Danmaku Scraper Sources (Maintainer Resource Repo)]
+      No scrapers are bundled by default. In the WebUI Scraper / Resource Repository settings, configure the author's repository https://github.com/l429609201/Misaka-Scraper-Resources (branch: main) to fetch online or import offline; fetched scrapers are persisted automatically.
+
+      [External Client & Cross-App Access URLs]
+      Public access (public_path: /) and TCP 7768 ingress are enabled to bypass LazyCat box login auth; requests authenticate with API tokens created in the WebUI:
+      - External clients / cross-app (HTTPS): https://misakadanmu.<boxname>.heiyu.space/api/v1/<Token> (append /api/v2 if the client does not add it automatically)
+      - Cross-app direct HTTP: http://misakadanmu.<boxname>.heiyu.space:7768/api/v1/<Token>
+
+permissions:
+  required:
+    - net.internet
+    - net.lan

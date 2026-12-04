@@ -1,0 +1,54 @@
+application:
+  subdomain: misakadanmu
+  multi_instance: false
+  public_path:
+    - /
+  routes:
+    - /=http://misakadanmu.peterpig.lzcapp.misakadanmu.lzcapp:7768/
+  ingress:
+    - protocol: tcp
+      port: 7768
+      service: misakadanmu
+      description: 御坂网络弹幕服务 TCP 端口
+    - protocol: udp
+      port: 7768
+      service: misakadanmu
+      description: 御坂网络弹幕服务 UDP 端口
+
+services:
+  misakadanmu:
+    image: registry.lazycat.cloud/aixinyin/l429609201/misaka_danmu_server:43b5d1d04fb753a4
+    user: root
+    binds:
+      - /lzcapp/var/config:/app/config
+    depends_on:
+      - mysql
+    environment:
+      - TZ=Asia/Shanghai
+      - DANMUAPI_DATABASE__TYPE={{ .U.DANMUAPI_DATABASE__TYPE }}
+      - DANMUAPI_DATABASE__HOST={{ .U.DANMUAPI_DATABASE__HOST }}
+      - DANMUAPI_DATABASE__PORT={{ .U.DANMUAPI_DATABASE__PORT }}
+      - DANMUAPI_DATABASE__NAME={{ .U.DANMUAPI_DATABASE__NAME }}
+      - DANMUAPI_DATABASE__USER={{ .U.DANMUAPI_DATABASE__USER }}
+      - DANMUAPI_DATABASE__PASSWORD={{ .U.DANMUAPI_DATABASE__PASSWORD }}
+      - DANMUAPI_ADMIN__INITIAL_USER={{ .U.DANMUAPI_ADMIN__INITIAL_USER }}
+  mysql:
+    image: registry.lazycat.cloud/peterpig/library/mysql:a7f6534a984ba68c
+    user: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --binlog_expire_logs_seconds=259200 --default-authentication-plugin=mysql_native_password
+    binds:
+      - /lzcapp/var/db-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD={{ .U.MYSQL_ROOT_PASSWORD }}
+      - MYSQL_DATABASE={{ .U.MYSQL_DATABASE }}
+      - MYSQL_USER={{ .U.MYSQL_USER }}
+      - MYSQL_PASSWORD={{ .U.MYSQL_PASSWORD }}
+      - TZ=Asia/Shanghai
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -u{{ .U.MYSQL_USER }} -p{{ .U.MYSQL_PASSWORD }}
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 30s

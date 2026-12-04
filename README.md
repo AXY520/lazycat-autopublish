@@ -14,6 +14,7 @@
 | [qbittorrent](apps/qbittorrent) | [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent) | `cloud.lazycat.app.qbittorrent` | BitTorrent 客户端（LinuxServer 镜像；上游 tag 带 `release-` 前缀，包版本独立递增） |
 | [anirss](apps/anirss) | [wushuo894/ani-rss](https://github.com/wushuo894/ani-rss) | `dev.libr.anirss` | 自动追番/RSS 下载（镜像 tag 带 `v` 前缀，包版本跟随上游） |
 | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | `cloud.lazycat.app.prowlarr` | 索引器管理器/代理（LinuxServer 镜像；上游四段版本映射为 semver `x.y.z-构建号`） |
+| [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务（镜像 tag 带 `v` 前缀，保留旧版 MySQL 与部署参数兼容平滑升级） |
 
 ## MoviePilot 的 GitHub Release
 

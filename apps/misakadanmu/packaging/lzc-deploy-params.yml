@@ -1,0 +1,66 @@
+params:
+  - id: MYSQL_ROOT_PASSWORD
+    type: string
+    name: "MYSQL_ROOT_PASSWORD"
+    default_value: "your_strong_root_password"
+    description: "Mysql数据库root账户密码-记得修改！（如不使用自带的Mysql可不理会）"
+
+  - id: MYSQL_DATABASE
+    type: string
+    name: "MYSQL DATABASE"
+    description: "Mysql数据库名称（如不使用自带的Mysql可不理会）"
+    default_value: "danmuapi"
+
+  - id: MYSQL_USER
+    type: string
+    name: "MYSQL Username"
+    description: "Mysql数据库用户名（如不使用自带的Mysql可不理会）"
+    default_value: "danmuapi"
+
+  - id: MYSQL_PASSWORD
+    type: string
+    name: "MYSQL Password"
+    description: "Mysql数据库密码-记得修改！（如不使用自带的Mysql可不理会）"
+    default_value: "your_strong_user_password"
+
+  - id: DANMUAPI_DATABASE__TYPE
+    type: string
+    name: "DANMUAPI DATABASE TYPE"
+    description: "数据库类型-可选择其他数据库（如自有的PostgreSQL ）"
+    default_value: "mysql"
+
+  - id: DANMUAPI_DATABASE__HOST
+    type: string
+    name: "DANMUAPI DATABASE Host"
+    description: "数据库地址-可选择其他数据库（如自有的PostgreSQL ）"
+    default_value: "mysql"
+
+  - id: DANMUAPI_DATABASE__PORT
+    type: string
+    name: "DANMUAPI DATABASE Port"
+    description: "数据库端口-使用自带数据库无需修改"
+    default_value: "3306"
+
+  - id: DANMUAPI_DATABASE__NAME
+    type: string
+    name: "DANMUAPI DATABASE Name"
+    description: "数据库名称-与上面相同"
+    default_value: "danmuapi"
+
+  - id: DANMUAPI_DATABASE__USER
+    type: string
+    name: "DANMUAPI DATABASE User"
+    description: "数据库用户名-与上面相同"
+    default_value: "danmuapi"
+
+  - id: DANMUAPI_DATABASE__PASSWORD
+    type: string
+    name: "DANMUAPI DATABASE Password"
+    description: "数据库密码-与上面相同"
+    default_value: "your_strong_user_password"
+
+  - id: DANMUAPI_ADMIN__INITIAL_USER
+    type: string
+    name: "DANMUAPI ADMIN INITIAL USER"
+    description: "初始管理员"
+    default_value: "admin"
