@@ -69,6 +69,7 @@ export MARKER_BEGIN="${MARKER_BEGIN:-}"
 export GATE_COMPONENT="${GATE_COMPONENT:-}"
 export TAG_PREFIX="${TAG_PREFIX:-}"
 export LANG_MARKER_ZH="${LANG_MARKER_ZH:-}"
+export CHANGELOG_START="${CHANGELOG_START:-}"
 export LANG_MARKER_EN="${LANG_MARKER_EN:-}"
 
 RELEASE_JSON="$(mktemp)"
@@ -156,8 +157,15 @@ PY
   log "包版本 $PKG_VERSION（上游 $VERSION，已发布版本递增）"
 fi
 
+# 商店要求三段 semver；上游 tag 只有 x.y 时补 .0（如 ntopng 7.0 → 7.0.0）。
+case "$PKG_VERSION" in
+  *.*.*) ;;
+  *.*) PKG_VERSION="$PKG_VERSION.0" ;;
+esac
+
 # 镜像 tag 默认等于上游版本；IMAGE_TAG_PREFIX=v 用于镜像 tag 带 v 前缀的应用。
-IMAGE_TAG="${IMAGE_TAG_PREFIX:-}${VERSION}"
+# app.env 可用 IMAGE_TAG=latest 直接覆盖（上游只发布 latest、没有版本号 tag 时）。
+IMAGE_TAG="${IMAGE_TAG:-${IMAGE_TAG_PREFIX:-}${VERSION}}"
 
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
 if [ -n "${IMAGE_REPO:-}" ]; then

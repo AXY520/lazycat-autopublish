@@ -1,0 +1,17 @@
+params:
+  - id: dbx_password
+    type: secret
+    name: "DBX 登录密码"
+    description: "用于登录 DBX Web 界面的密码。懒猫浏览器会自动填入并登录，其他设备访问时手动输入。"
+    default_value: "$random(len=20)"
+    optional: false
+
+locales:
+  en:
+    dbx_password:
+      name: "DBX password"
+      description: "Password used to sign in to the DBX web interface. The LazyCat browser fills it in automatically; other devices ask for it manually."
+  zh:
+    dbx_password:
+      name: "DBX 登录密码"
+      description: "用于登录 DBX Web 界面的密码。懒猫浏览器会自动填入并登录，其他设备访问时手动输入。"

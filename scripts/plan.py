@@ -8,6 +8,8 @@
   GATE_COMPONENT   必须出现在 components= 里的组件名（空 = 只要求 docker=ok）
   TAG_PREFIX       上游 tag 前缀（如 release-），剥离后再作为镜像/上游版本号
   LANG_MARKER_ZH/EN 双语更新日志分段标记（空 = 自动从 release notes 正文提取）
+  CHANGELOG_START  更新日志起始标记（空 = 不裁剪；非空且命中时丢掉标记之前的内容，
+                   用于跳过 release notes 顶部的赞助/广告段落）
 
 输出（stdout，每行 key=value）:
   action=skip       无有效稳定 release，不做任何事
@@ -111,6 +113,12 @@ def main() -> None:
     if version.startswith("v"):
         version = version[1:]
 
+    # 上游除应用版本外还可能发布附属 release（如 packages-v0.4.149 / agents-v0.2.169），
+    # 它们的 tag 不是应用版本号，跳过以免把库版本当成应用版本发布。
+    if not re.match(r"^\d+(?:\.\d+)+$", version):
+        emit(("action", "skip"))
+        return
+
     if not force and state.get("lastSeenTag") == tag:
         emit(("action", "uptodate"), ("tag", tag), ("version", version))
         return
@@ -130,6 +138,12 @@ def main() -> None:
                 emit(("action", "seen_only"), ("tag", tag), ("version", version))
                 return
         # 标记缺失（手写 release）：不据此跳过，保守发布
+
+    start = os.environ.get("CHANGELOG_START", "")
+    if start:
+        i = body.find(start)
+        if i >= 0:
+            body = body[i:]
 
     zh_m = os.environ.get("LANG_MARKER_ZH", "")
     en_m = os.environ.get("LANG_MARKER_EN", "")

@@ -15,6 +15,7 @@
 | [anirss](apps/anirss) | [wushuo894/ani-rss](https://github.com/wushuo894/ani-rss) | `dev.libr.anirss` | 自动追番/RSS 下载（镜像 tag 带 `v` 前缀，包版本跟随上游） |
 | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | `cloud.lazycat.app.prowlarr` | 索引器管理器/代理（LinuxServer 镜像；上游四段版本映射为 semver `x.y.z-构建号`） |
 | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务（镜像 tag 带 `v` 前缀，保留旧版 MySQL 与部署参数兼容平滑升级） |
+| [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | `cloud.lazycat.app.dbx` | 轻量级多数据库工作台（官方 Web 镜像；安装向导随机密码 + 浏览器注入自动登录） |
 
 ## MoviePilot 的 GitHub Release
 
@@ -81,7 +82,7 @@ lpk 留档 artifact。
 apps/<应用名>/
 ├── app.env       # bash 片段：UPSTREAM_REPO / PKG_ID 必填；IMAGE_REPO、IMAGE_MODE、
 │                 # IMAGE_TAG_PREFIX、MARKER_BEGIN、GATE_COMPONENT、TAG_PREFIX、
-│                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN 可选
+│                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN、CHANGELOG_START 可选
 ├── packaging/    # lzc-build.yml / lzc-manifest.yml / package.yml / content / resources
 ├── smoke.sh      # 可选冒烟脚本，参数：<镜像引用> <版本号>（IMAGE_REPO 非空才调用）
 └── state.json    # {"lastSeenTag": "vX.Y.Z", "publishedVersion": "X.Y.Z", ...}

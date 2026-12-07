@@ -1,0 +1,33 @@
+application:
+  subdomain: dbx
+  routes:
+    - /=http://dbx.cloud.lazycat.app.dbx.lzcapp:4224/
+  injects:
+    - id: login-autofill
+      on: browser
+      when:
+        - /*
+      do:
+        - src: builtin://simple-inject-password
+          params:
+            password: "{{ .U.dbx_password }}"
+            allowPasswordOnly: true
+            autoSubmit: true
+
+services:
+  dbx:
+    # 发布时由 sync.sh 的 copy-image 改写成带内容 tag 的官方引用
+    image: registry.lazycat.cloud/aixinyin/t8y2/dbx:0.6.77
+    environment:
+      - DBX_DATA_DIR=/app/data
+      - DBX_PORT=4224
+      - DBX_PASSWORD={{ .U.dbx_password }}
+    binds:
+      - /lzcapp/var/data:/app/data
+    healthcheck:
+      test_url: http://localhost:4224/
+      start_period: 60s
+
+usage: >-
+  打开 DBX 后即可管理数据库；登录密码在安装向导里配置，懒猫浏览器会自动填入并登录，
+  也可以在应用详情页查看。数据库连接、查询历史和备份都保存在应用数据目录中。

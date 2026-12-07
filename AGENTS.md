@@ -155,6 +155,9 @@ lzc-cli appstore copy-image --arch amd64 <镜像>:<tag>
 
 **新包版本必须严格大于商店当前版本。** 商店版本看历史页第一个版本 / 旧 LPK。
 
+tag 归一化后不是纯版本号（如上游同时发 `packages-v0.4.149`、`agents-v0.2.169` 这类附属
+release）时，`plan.py` 直接返回 `skip`，不会把库版本当成应用版本发布。
+
 `scripts/plan.py` 产出 `VERSION`（上游版本，用于镜像 tag），`scripts/sync.sh` 再算
 `PKG_VERSION`（写进 package.yml 的包版本）：
 
@@ -209,6 +212,9 @@ IMAGE_MODE=registry          # registry（推荐）或 embed
 # release notes 有双语分段标记时用
 # LANG_MARKER_ZH='<!-- app:lang:zh -->'
 # LANG_MARKER_EN='<!-- app:lang:en -->'
+
+# release notes 顶部有广告/赞助段时，用起始标记把前面内容裁掉（如 dbx）
+# CHANGELOG_START='### 新功能'
 ```
 
 ### 5.2 `packaging/package.yml`
@@ -470,6 +476,7 @@ git push origin main
 | `IMAGE_MODE` | `registry`（默认）或 `embed` |
 | `MARKER_BEGIN` / `GATE_COMPONENT` | release notes 组件门控 |
 | `LANG_MARKER_ZH/EN` | 双语更新日志分段标记 |
+| `CHANGELOG_START` | 更新日志起始标记，命中时丢弃其之前的内容（跳过顶部赞助广告） |
 
 状态语义：
 

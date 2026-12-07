@@ -1,0 +1,32 @@
+package: cloud.lazycat.app.dbx
+version: "0.6.77"
+name: DBX
+description: 轻量级多数据库管理工作台，支持 100+ 数据库、AI SQL 助手与 MCP Server。
+author: t8y2
+license: Apache-2.0
+homepage: https://github.com/t8y2/dbx
+
+min_os_version: "1.5.0"
+
+unsupported_platforms:
+  - ios
+  - android
+  - tvos
+
+locales:
+  zh-CN:
+    name: DBX 数据库工作台
+    description: >-
+      轻量级多数据库管理工作台，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、
+      ClickHouse、SQL Server、达梦等 100+ 数据库，内置 AI SQL 助手与 MCP Server。
+  en-US:
+    name: DBX
+    description: >-
+      Lightweight multi-database workspace for 100+ databases including MySQL,
+      PostgreSQL, SQLite, Redis, MongoDB, ClickHouse, SQL Server and Dameng,
+      with a built-in AI SQL assistant and MCP server.
+
+permissions:
+  required:
+    - net.internet
+    - net.lan
