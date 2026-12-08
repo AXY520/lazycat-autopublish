@@ -17,7 +17,7 @@ application:
 services:
   dbx:
     # 发布时由 sync.sh 的 copy-image 改写成带内容 tag 的官方引用
-    image: registry.lazycat.cloud/aixinyin/t8y2/dbx:b920e50c7a70dd42
+    image: registry.lazycat.cloud/aixinyin/t8y2/dbx:25fc00de7a0de522
     environment:
       - DBX_DATA_DIR=/app/data
       - DBX_PORT=4224
