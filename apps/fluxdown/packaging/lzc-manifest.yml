@@ -52,7 +52,7 @@ application:
 services:
 
   fluxdown:
-    image: registry.lazycat.cloud/aixinyin/zerx-lab/fluxdown-server:2be9b7d72e62e2a1
+    image: registry.lazycat.cloud/aixinyin/zerx-lab/fluxdown-server:8ff27a5e5d5b07ba
     network_mode: host
     binds:
       - /lzcapp/var/data:/lzcapp/var/data
