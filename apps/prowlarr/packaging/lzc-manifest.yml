@@ -6,7 +6,7 @@ application:
 
 services:
   server:
-    image: registry.lazycat.cloud/aixinyin/linuxserver/prowlarr:7f5211de65c7faeb
+    image: registry.lazycat.cloud/aixinyin/linuxserver/prowlarr:26a29d72746442c0
     binds:
       # 旧包路径保持不变：配置/数据库与旧 home 挂载
       - /lzcapp/var/conf:/config

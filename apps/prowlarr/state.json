@@ -1,6 +1,6 @@
 {
-  "lastSeenTag": "v1.30.2.4939",
-  "publishedVersion": "1.30.2-patch2",
-  "lastAction": "publish",
-  "releaseTag": "prowlarr-v1.30.2-patch2"
+  "lastSeenTag": "v3.1.0.5799",
+  "publishedVersion": "3.1.0-5799",
+  "lastAction": "release-only",
+  "releaseTag": "prowlarr-v3.1.0-5799"
 }

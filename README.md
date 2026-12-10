@@ -33,7 +33,7 @@
 | [fluxdown](apps/fluxdown) | 0.6.11 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.11/cloud.lazycat.app.fluxdown-v0.6.11.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.11) |
 | [ipadown](apps/ipadown) | 0.6.32 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
 | [misakadanmu](apps/misakadanmu) | 2.9.3 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.3/peterpig.lzcapp.misakadanmu-v2.9.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.3) |
-| [prowlarr](apps/prowlarr) | 1.30.2-patch2 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v1.30.2-patch2/cloud.lazycat.app.prowlarr-v1.30.2-patch2.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v1.30.2-patch2) |
+| [prowlarr](apps/prowlarr) | 3.1.0-5799 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v3.1.0-5799) |
 | [qbittorrent](apps/qbittorrent) | 5.4.3 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
 
 <!-- lpk-releases:end -->
