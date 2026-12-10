@@ -260,6 +260,8 @@ ext_config:
 - 旧包 V1 的 `background_task`、`gpu_accel: false` 等字段，V2 规范里没有的不要硬塞；
   先查官方 manifest 规范，或直接省略 false 项。
 - `injects` 的 `src: file:///lzcapp/pkg/content/...` 路径要与 content 解包后的路径一致。
+- 播放器/外部系统需要直接调用应用 API 时，用 `application.public_path` 放行必要路径
+  （如 `- /`），并在应用层用 token/签名鉴权；不要只依赖微服登录。
 
 ### 5.4 `packaging/lzc-build.yml`
 
@@ -276,6 +278,14 @@ icon: ./icon.png
 
 旧包有 `deploy_params.yml` 就复制并改名为 `lzc-deploy-params.yml`，参数 id/类型/默认值
 保持不变。构建出的 LPK 顶层会自动变成 `deploy_params.yml`。
+
+需要安装向导时：
+
+- 至少一个参数 `optional: false`，否则平台会直接跳过向导
+- `type` 支持 `string` / `secret` / `bool` / `lzc_uid`
+- `default_value` 支持 `$random(len=24)`（lzcos 1.5.0+）
+- manifest 用 `{{ .U.<id> }}` 或 `{{ index .U "<id>" }}` 引用
+- `locales.zh` / `locales.en` 补齐每个参数的 `name` / `description`
 
 ### 5.6 `packaging/content/`
 
