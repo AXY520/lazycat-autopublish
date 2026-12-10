@@ -118,7 +118,7 @@ apps/<应用名>/
 ├── app.env       # bash 片段：UPSTREAM_REPO / PKG_ID 必填；IMAGE_REPO、IMAGE_MODE、
 │                 # IMAGE_TAG_PREFIX、MARKER_BEGIN、GATE_COMPONENT、TAG_PREFIX、
 │                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN、CHANGELOG_START、
-│                 # RELEASE_SOURCE、DOCKERHUB_REPO 可选
+│                 # RELEASE_SOURCE、DOCKERHUB_REPO、SKIP_STORE_PUBLISH 可选
 ├── packaging/    # lzc-build.yml / lzc-manifest.yml / package.yml / lzc-deploy-params.yml / content / resources
 ├── smoke.sh      # 可选冒烟脚本，参数：<镜像引用> <版本号>（IMAGE_REPO 非空才调用）
 └── state.json    # lastSeenTag / publishedVersion / releaseTag（发布后自动写入）
@@ -161,6 +161,8 @@ GH_TOKEN=<token> scripts/sync.sh <应用名>
 
 - **商店登录只显式做一次**：`sync.sh` 用 `$RUNNER_TEMP/lzc-store-login-<run_id>.ok` 标记本轮
   登录态，第一个需要发布的应用登录后，后续应用复用 `lzc-cli` 已保存的 token，不再逐应用登录。
+- **`SKIP_STORE_PUBLISH=1`**：只构建 + 上传 GitHub Release，不提交商店。用于商店发布权限
+  尚未解决的应用（如 prowlarr）；权限恢复后删掉该行，并用 `FORCE=1` 补发商店。
 - **商店审核是人工的**：本流水线自动「提交审核」，不是自动上架。
 - **每个 LPK 都留 Release**：冒烟通过后先上传 `<应用>-v<版本>` Release，再提交商店；
   Release 上传失败会中止本轮（不落状态，下轮重试），避免出现「商店有包、仓库没包」。

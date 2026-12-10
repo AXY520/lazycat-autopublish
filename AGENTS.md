@@ -219,6 +219,9 @@ IMAGE_MODE=registry          # registry（推荐）或 embed
 
 # release notes 顶部有广告/赞助段时，用起始标记把前面内容裁掉（如 dbx）
 # CHANGELOG_START='### 新功能'
+
+# 只构建 + 上传 GitHub Release、不提交商店（商店发布权限未解决时用）
+# SKIP_STORE_PUBLISH=1
 ```
 
 ### 5.2 `packaging/package.yml`
@@ -336,6 +339,9 @@ icon: ./icon.png
 `releaseTag` 由 `sync.sh` 在上传 GitHub Release 后自动写入；`scripts/update_readme.py`
 只把带 `releaseTag` 的应用列进 README 的「最新 LPK 下载」表。新应用首次发布前没有这个字段。
 
+`SKIP_STORE_PUBLISH=1` 时 `lastAction` 写 `release-only`，`publishedVersion` 表示最新
+已留档 Release 的版本（不是商店版本）；权限恢复后删掉该配置并用 `FORCE=1` 补发商店。
+
 两种初始化方式：
 
 - **手动发布当前版本**后：`lastSeenTag` = 上游最新 tag，`publishedVersion` = 新包版本。
@@ -448,6 +454,8 @@ lzc-cli appstore publish apps/<app>/<pkg-id>-v<版本>.lpk \
 - 商店返回“版本已存在”视为已发布；网关 502/503/超时需要重试（`sync.sh` 已有 5 次退避）。
 - 双语被拒时退回单语言：`lzc-cli appstore publish <lpk> --clang zh -c "$(cat /tmp/changelog.zh.md)"`。
 - `publish` 成功只代表**提交审核**，公开页可能仍显示旧版本；不要因为页面没变就重复提交。
+- 商店发布权限未解决时，在 `app.env` 设 `SKIP_STORE_PUBLISH=1`：仍构建、冒烟、上传 Release、
+  更新 state/README，但跳过登录和 publish；Run 保持成功。
 - 发布后把 `state.json` 的 `lastSeenTag` / `publishedVersion` / `releaseTag` 更新为新版本，并提交回仓库。
 - 手动发布时也要先把 LPK 上传到 `<应用名>-v<包版本>` Release（保持与 ```sync.sh`` 一致）。
 
@@ -502,6 +510,7 @@ git push origin main
 | `PKG_VERSION_FROM_STATE` | 包版本按 state 的 `publishedVersion` patch+1 |
 | `IMAGE_MODE` | `registry`（默认）或 `embed` |
 | `RELEASE_SOURCE` / `DOCKERHUB_REPO` | 版本来源；`dockerhub` 时从 Docker Hub tags 取最高 `x.y.z` |
+| `SKIP_STORE_PUBLISH` | `1` = 只构建/上传 Release，不提交商店（权限未解决时用） |
 | `MARKER_BEGIN` / `GATE_COMPONENT` | release notes 组件门控 |
 | `LANG_MARKER_ZH/EN` | 双语更新日志分段标记 |
 | `CHANGELOG_START` | 更新日志起始标记，命中时丢弃其之前的内容（跳过顶部赞助广告） |
@@ -509,7 +518,7 @@ git push origin main
 状态语义：
 
 - `lastSeenTag`：最近处理过的上游完整 tag；相同则 `uptodate` 跳过。
-- `publishedVersion`：最近一次提交商店的包版本；不是上游版本。
+- `publishedVersion`：最近一次提交商店的包版本；`lastAction=release-only` 时表示最新 Release 版本。
 - `releaseTag`：LPK 留档的 GitHub Release 标签（`<应用名>-v<包版本>`）；README 表只列有它的应用。
 - 发布失败时状态不落盘，下一轮自动重试。
 - 商店已收包但状态没落盘时，下一轮会命中“版本已存在”并补记状态。

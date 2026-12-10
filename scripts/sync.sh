@@ -370,40 +370,38 @@ else
   log "未配置 GH_TOKEN/GITHUB_TOKEN 或缺少 gh：跳过 GitHub Release 上传"
 fi
 
-# ── 8. 发布 ──
-log "发布 $PKG_ID $PKG_VERSION 到商店"
-ensure_store_login || die "商店登录失败"
-CH_ZH="$(plan_get changelog_zh)"
-CH_EN="$(plan_get changelog_en)"
-PUBLISH_ERR="$(mktemp)"
-publish_once() { # 透传给 lzc-cli
-  lzc-cli appstore publish "$LPK" "$@" 2> "$PUBLISH_ERR"
-}
-is_duplicate() { grep -qiE "存在|重复|exists|duplicate" "$PUBLISH_ERR"; }
-# 商店前置网关（Tengine）偶发 502/503/超时，返回 HTML 而非 JSON。
-# 这类是上游临时故障，必须重试——曾因此整版漏发（2026-11-02 的 0.6.6）。
-is_transient() {
-  grep -qiE '<!DOCTYPE|<html|50[234] |ECONNRESET|ETIMEDOUT|socket hang up|fetch failed|network error|timeout' "$PUBLISH_ERR"
-}
-is_lang_rejected() { grep -qiE 'language.*(invalid|not.*support)|语种' "$PUBLISH_ERR"; }
+if [ "${SKIP_STORE_PUBLISH:-0}" = "1" ] && [ -z "$RELEASED_TAG" ]; then
+  die "SKIP_STORE_PUBLISH=1 但 LPK 没有上传到 GitHub Release（缺少 GH_TOKEN/gh）"
+fi
 
-publish_ok=""
-attempt=1
-max_attempts=5
-delay=30
-while [ "$attempt" -le "$max_attempts" ]; do
-  if publish_once --clangs "zh:$CH_ZH" --clangs "en:$CH_EN"; then
-    publish_ok=1
-    break
-  fi
-  if is_duplicate; then
-    log "商店提示该版本已存在，视为已发布"
-    publish_ok=1
-    break
-  fi
-  if is_lang_rejected; then
-    log "商店不接受双语更新日志，改用单语言提交"
-    if publish_once --clang zh -c "$(cat "$CH_ZH")"; then
+# ── 8. 发布 ──
+LAST_ACTION="publish"
+if [ "${SKIP_STORE_PUBLISH:-0}" = "1" ]; then
+  log "SKIP_STORE_PUBLISH=1：跳过商店提交（LPK 已留档 GitHub Release）"
+  LAST_ACTION="release-only"
+else
+  log "发布 $PKG_ID $PKG_VERSION 到商店"
+  ensure_store_login || die "商店登录失败"
+  CH_ZH="$(plan_get changelog_zh)"
+  CH_EN="$(plan_get changelog_en)"
+  PUBLISH_ERR="$(mktemp)"
+  publish_once() { # 透传给 lzc-cli
+    lzc-cli appstore publish "$LPK" "$@" 2> "$PUBLISH_ERR"
+  }
+  is_duplicate() { grep -qiE "存在|重复|exists|duplicate" "$PUBLISH_ERR"; }
+  # 商店前置网关（Tengine）偶发 502/503/超时，返回 HTML 而非 JSON。
+  # 这类是上游临时故障，必须重试——曾因此整版漏发（2026-11-02 的 0.6.6）。
+  is_transient() {
+    grep -qiE '<!DOCTYPE|<html|50[234] |ECONNRESET|ETIMEDOUT|socket hang up|fetch failed|network error|timeout' "$PUBLISH_ERR"
+  }
+  is_lang_rejected() { grep -qiE 'language.*(invalid|not.*support)|语种' "$PUBLISH_ERR"; }
+
+  publish_ok=""
+  attempt=1
+  max_attempts=5
+  delay=30
+  while [ "$attempt" -le "$max_attempts" ]; do
+    if publish_once --clangs "zh:$CH_ZH" --clangs "en:$CH_EN"; then
       publish_ok=1
       break
     fi
@@ -412,30 +410,42 @@ while [ "$attempt" -le "$max_attempts" ]; do
       publish_ok=1
       break
     fi
+    if is_lang_rejected; then
+      log "商店不接受双语更新日志，改用单语言提交"
+      if publish_once --clang zh -c "$(cat "$CH_ZH")"; then
+        publish_ok=1
+        break
+      fi
+      if is_duplicate; then
+        log "商店提示该版本已存在，视为已发布"
+        publish_ok=1
+        break
+      fi
+    fi
+    if is_transient && [ "$attempt" -lt "$max_attempts" ]; then
+      log "商店返回临时故障（第 $attempt 次），${delay}s 后重试"
+      sleep "$delay"
+      delay=$((delay * 2))
+      attempt=$((attempt + 1))
+      continue
+    fi
+    break
+  done
+  if [ -z "$publish_ok" ]; then
+    cat "$PUBLISH_ERR" >&2
+    die "商店发布失败（状态未落盘，下轮调度会自动重试）"
   fi
-  if is_transient && [ "$attempt" -lt "$max_attempts" ]; then
-    log "商店返回临时故障（第 $attempt 次），${delay}s 后重试"
-    sleep "$delay"
-    delay=$((delay * 2))
-    attempt=$((attempt + 1))
-    continue
-  fi
-  break
-done
-if [ -z "$publish_ok" ]; then
-  cat "$PUBLISH_ERR" >&2
-  die "商店发布失败（状态未落盘，下轮调度会自动重试）"
+  log "发布提交成功：$PKG_ID $PKG_VERSION（等待商店审核）"
 fi
-log "发布提交成功：$PKG_ID $PKG_VERSION（等待商店审核）"
 
 # ── 9. 状态落盘 + README + 推送 ──
-python3 - "$STATE" "$TAG" "$PKG_VERSION" "$RELEASED_TAG" <<'PY'
+python3 - "$STATE" "$TAG" "$PKG_VERSION" "$RELEASED_TAG" "$LAST_ACTION" <<'PY'
 import json, sys
-p, t, v, release = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+p, t, v, release, action = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 s = json.load(open(p))
 s["lastSeenTag"] = t
 s["publishedVersion"] = v
-s["lastAction"] = "publish"
+s["lastAction"] = action
 if release:
     s["releaseTag"] = release
 json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
@@ -447,5 +457,9 @@ git -C "$ROOT" -c user.name="github-actions[bot]" \
   -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
   commit -q -m "chore($APP): 发布 $PKG_ID $PKG_VERSION（上游 $TAG）" || true
 git -C "$ROOT" push -q || die "状态推送失败（商店已收包，下轮将命中「版本已存在」兜底）"
-result "已提交 $PKG_VERSION 审核"
+if [ "$LAST_ACTION" = "release-only" ]; then
+  result "已上传 Release（$PKG_VERSION），跳过商店提交"
+else
+  result "已提交 $PKG_VERSION 审核"
+fi
 log "完成"
