@@ -1,5 +1,5 @@
 package: dev.libr.anirss
-version: "3.3.3"
+version: 3.3.8
 name: ANIRSS
 description: 自动番剧下载，支持 qBittorrent、aria2、Transmission。
 author: libr
