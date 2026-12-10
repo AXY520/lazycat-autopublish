@@ -3,3 +3,5 @@
 node_modules/
 logs-*.txt
 apps/*/.version
+__pycache__/
+*.pyc

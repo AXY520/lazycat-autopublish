@@ -48,8 +48,21 @@ if len(ids) != len(set(ids)):
     raise SystemExit(f"smoke: deploy_params.yml 存在重复 id: {ids}")
 PY
 
-docker pull -q "$DB_IMAGE" >/dev/null
-docker pull -q "$APP_IMAGE" >/dev/null
+# 官方仓库引用在 CI 上匿名拉取会 pull access denied（需要平台鉴权）。
+# 主应用回退到同内容的上游镜像；MySQL 是发布者复制进官方仓库的公共镜像，
+# 回退到官方 mysql:8（只用于冒烟，不写进 LPK）。
+if ! docker pull -q "$APP_IMAGE" >/dev/null 2>&1; then
+  UPSTREAM="${1:-l429609201/misaka_danmu_server}"
+  TAG="${IMAGE_TAG:-v$VERSION}"
+  APP_IMAGE="$UPSTREAM:$TAG"
+  echo "smoke: 主应用官方引用不可匿名拉取，改用上游镜像 $APP_IMAGE" >&2
+  docker pull -q "$APP_IMAGE" >/dev/null
+fi
+if ! docker pull -q "$DB_IMAGE" >/dev/null 2>&1; then
+  DB_IMAGE="${SMOKE_MYSQL_IMAGE:-mysql:8.0}"
+  echo "smoke: MySQL 官方引用不可匿名拉取，改用 $DB_IMAGE" >&2
+  docker pull -q "$DB_IMAGE" >/dev/null
+fi
 
 docker network create "$NET" >/dev/null
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # 懒猫应用商店自动同步发布（多应用合集版，应用配置在 apps/<应用名>/app.env）。
 #
-#   scripts/sync.sh <应用名>            常规：检测上游 release → 构建 → 冒烟 → 发布 → 落状态
+#   scripts/sync.sh <应用名>            常规：检测上游 release → 构建 → 冒烟 → GitHub Release
+#                                       → 发布商店 → 落状态 + 刷新 README
 #   FORCE=1  scripts/sync.sh <应用名>    已见过最新版也强制重走发布流程（补发）
-#   DRY_RUN=1 scripts/sync.sh <应用名>   到构建+lint+冒烟为止：不登录、不发布、不落状态，
-#                                       结束后还原工作区（本地演练用）
+#   DRY_RUN=1 scripts/sync.sh <应用名>   到构建+lint+冒烟为止：不登录、不上传 Release、不发布、
+#                                       不落状态，结束后还原工作区（本地演练用）
 #
 # 应用目录约定：
 #   apps/<应用名>/app.env     bash 片段：UPSTREAM_REPO / PKG_ID 必填，IMAGE_REPO、
@@ -13,7 +14,8 @@
 #   apps/<应用名>/state.json  lastSeenTag / publishedVersion
 #   apps/<应用名>/smoke.sh    可选冒烟脚本，参数：镜像引用（IMAGE_REPO 非空时才调用）、版本号
 #
-# 依赖: curl、python3、docker、git、lzc-cli（npm i -g @lazycatcloud/lzc-cli）
+# 依赖: curl、python3、docker、git、lzc-cli（npm i -g @lazycatcloud/lzc-cli）、
+#       gh（上传 GitHub Release；CI 自带，本地发布需 GH_TOKEN）
 # 凭据: GITHUB_TOKEN（可选，API 限速兜底）、LAZYCAT_APPSTORE_USER / _PASS
 set -euo pipefail
 
@@ -52,6 +54,16 @@ DRY_RUN="${DRY_RUN:-0}"
 # IMAGE_MODE=registry（默认推荐）把镜像复制到懒猫官方仓库、lpk 只引用；
 # IMAGE_MODE=embed 把镜像层内嵌进 lpk（体积大，且依赖构建机 docker 导出可靠）。
 IMAGE_MODE="${IMAGE_MODE:-registry}"
+# 版本来源：github（默认，读 releases/latest）或 dockerhub（读镜像仓库 tags，
+# 适合上游不发 GitHub Release、只由 CI 构建 Docker 镜像的项目，如 danmu_api）。
+RELEASE_SOURCE="${RELEASE_SOURCE:-github}"
+DOCKERHUB_REPO="${DOCKERHUB_REPO:-${IMAGE_REPO:-}}"
+REPO_SLUG="${GITHUB_REPOSITORY:-}"
+if [ -z "$REPO_SLUG" ]; then
+  REPO_SLUG="$(git -C "$ROOT" remote get-url origin 2>/dev/null \
+    | sed -E 's#.*github\.com[:/]([^/]+/[^/.]+)(\.git)?$#\1#' || true)"
+fi
+REPO_SLUG="${REPO_SLUG:-AXY520/lazycat-autopublish}"
 # copy-image 前的登录可复用到发布阶段，避免重复登录（无镜像应用只登录一次）
 LOGGED_IN=0
 
@@ -75,7 +87,11 @@ export LANG_MARKER_EN="${LANG_MARKER_EN:-}"
 RELEASE_JSON="$(mktemp)"
 
 # ── 1. 上游最新稳定 release ──
-log "查询 $UPSTREAM_REPO 最新 release"
+if [ "$RELEASE_SOURCE" = "dockerhub" ]; then
+  log "查询 Docker Hub $DOCKERHUB_REPO 最新版本 tag"
+else
+  log "查询 $UPSTREAM_REPO 最新 release"
+fi
 API_URL="https://api.github.com/repos/$UPSTREAM_REPO/releases/latest"
 fetch_release() {
   local auth=()
@@ -97,7 +113,29 @@ fetch_release() {
   fi
   return 1
 }
-fetch_release || die "GitHub API 请求失败"
+
+fetch_release_dockerhub() {
+  local repo="$DOCKERHUB_REPO"
+  [ -n "$repo" ] || die "RELEASE_SOURCE=dockerhub 但未配置 DOCKERHUB_REPO/IMAGE_REPO"
+  python3 - "$repo" > "$RELEASE_JSON" <<'PY'
+import json, re, sys, urllib.request
+repo = sys.argv[1]
+url = f"https://hub.docker.com/v2/repositories/{repo}/tags?page_size=100&ordering=last_updated"
+tags = [t["name"] for t in json.load(urllib.request.urlopen(url, timeout=20)).get("results", [])]
+tags = [t for t in tags if re.fullmatch(r"\d+\.\d+\.\d+", t)]
+if not tags:
+    raise SystemExit(f"Docker Hub {repo} 没有 x.y.z 形式的版本 tag")
+version = max(tags, key=lambda t: tuple(int(x) for x in t.split(".")))
+json.dump({"tag_name": "v" + version, "body": "", "draft": False,
+           "prerelease": False}, sys.stdout)
+PY
+}
+
+if [ "$RELEASE_SOURCE" = "dockerhub" ]; then
+  fetch_release_dockerhub || die "Docker Hub tags 请求失败"
+else
+  fetch_release || die "GitHub API 请求失败"
+fi
 
 # ── 2. 计划 ──
 PLAN="$(python3 "$ROOT/scripts/plan.py" "$STATE" "$RELEASE_JSON" "$FORCE")" || die "计划解析失败"
@@ -272,6 +310,42 @@ if [ "$DRY_RUN" = "1" ]; then
   exit 0
 fi
 
+# ── 7b. 每个构建好的 LPK 都留档到 GitHub Release ──
+# 商店审核可能延迟/失败，Release 是用户拿到 LPK 的另一条稳定通道；
+# 先上传 Release 再提交商店，保证不会出现「商店有包、仓库没包」。
+RELEASED_TAG=""
+if [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ] && command -v gh >/dev/null 2>&1; then
+  CH_ZH="$(plan_get changelog_zh)"
+  release_tag="$APP-v$PKG_VERSION"
+  REL_NOTES="$(mktemp)"
+  {
+    cat "$CH_ZH" 2>/dev/null || true
+    echo
+    if [ "$RELEASE_SOURCE" = "dockerhub" ]; then
+      echo "镜像：https://hub.docker.com/r/$DOCKERHUB_REPO"
+    else
+      echo "上游 release：https://github.com/$UPSTREAM_REPO/releases/tag/$TAG"
+    fi
+  } > "$REL_NOTES"
+  log "上传 LPK 到 GitHub Release：$release_tag"
+  if gh release view "$release_tag" --repo "$REPO_SLUG" >/dev/null 2>&1; then
+    gh release upload "$release_tag" "$LPK" --repo "$REPO_SLUG" --clobber >/dev/null \
+      || die "LPK 上传 GitHub Release 失败（$release_tag）"
+    gh release edit "$release_tag" --repo "$REPO_SLUG" \
+      --title "$APP $PKG_VERSION（上游 $TAG）" --notes-file "$REL_NOTES" >/dev/null \
+      || die "GitHub Release 更新说明失败（$release_tag）"
+  else
+    gh release create "$release_tag" "$LPK" --repo "$REPO_SLUG" --latest=false \
+      --title "$APP $PKG_VERSION（上游 $TAG）" --notes-file "$REL_NOTES" >/dev/null \
+      || die "GitHub Release 创建失败（$release_tag）"
+  fi
+  gh release view "$release_tag" --repo "$REPO_SLUG" --json url --jq .url 2>/dev/null \
+    | sed 's/^/[sync] Release: /' >&2 || true
+  RELEASED_TAG="$release_tag"
+else
+  log "未配置 GH_TOKEN/GITHUB_TOKEN 或缺少 gh：跳过 GitHub Release 上传"
+fi
+
 # ── 8. 发布 ──
 log "发布 $PKG_ID $PKG_VERSION 到商店"
 if [ "$LOGGED_IN" != 1 ]; then
@@ -333,18 +407,21 @@ if [ -z "$publish_ok" ]; then
 fi
 log "发布提交成功：$PKG_ID $PKG_VERSION（等待商店审核）"
 
-# ── 9. 状态落盘 + 推送 ──
-python3 - "$STATE" "$TAG" "$PKG_VERSION" <<'PY'
+# ── 9. 状态落盘 + README + 推送 ──
+python3 - "$STATE" "$TAG" "$PKG_VERSION" "$RELEASED_TAG" <<'PY'
 import json, sys
-p, t, v = sys.argv[1], sys.argv[2], sys.argv[3]
+p, t, v, release = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 s = json.load(open(p))
 s["lastSeenTag"] = t
 s["publishedVersion"] = v
 s["lastAction"] = "publish"
+if release:
+    s["releaseTag"] = release
 json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
 open(p, "a").write("\n")
 PY
-git -C "$ROOT" add "$STATE" "$APP_DIR/packaging"
+python3 "$ROOT/scripts/update_readme.py" || die "README 更新失败"
+git -C "$ROOT" add "$STATE" "$APP_DIR/packaging" "$ROOT/README.md"
 git -C "$ROOT" -c user.name="github-actions[bot]" \
   -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
   commit -q -m "chore($APP): 发布 $PKG_ID $PKG_VERSION（上游 $TAG）" || true

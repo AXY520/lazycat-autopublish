@@ -25,7 +25,15 @@ fi
 IMAGE="$(sed -n 's/^[[:space:]]*image:[[:space:]]*//p' "$WORK/pkg/manifest.yml" | head -1)"
 [ -n "$IMAGE" ] || { echo "smoke: lpk manifest 里没有 image:" >&2; exit 1; }
 
-docker pull -q "$IMAGE" >/dev/null
+# 官方仓库引用在 CI 上匿名拉取会 pull access denied（需要平台鉴权），
+# 回退到同内容的上游镜像；本地盒子上仍优先用已缓存的官方引用。
+if ! docker pull -q "$IMAGE" >/dev/null 2>&1; then
+  UPSTREAM="${1:-lscr.io/linuxserver/prowlarr}"
+  TAG="${IMAGE_TAG:-version-$VERSION}"
+  IMAGE="$UPSTREAM:$TAG"
+  echo "smoke: 官方仓库引用不可匿名拉取，改用上游镜像 $IMAGE" >&2
+  docker pull -q "$IMAGE" >/dev/null
+fi
 
 docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" --network host \

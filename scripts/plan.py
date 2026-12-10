@@ -130,11 +130,15 @@ def main() -> None:
     gated = "0"
     if marker:
         line = next((l for l in body.splitlines() if marker in l), "")
-        m = re.search(r"components=([\w,\-]+).*?docker=(\w+)", line)
-        if m:
+        # components= 与 docker= 分开解析：桌面端/插件单独的 release 往往只有
+        # components=app，没有 docker= 字段，不能因此把没有 server 镜像的版本发出去。
+        comps_m = re.search(r"components=([\w,\-]+)", line)
+        if comps_m:
             gated = "1"
-            comps = m.group(1).split(",")
-            if (gate and gate not in comps) or m.group(2) != "ok":
+            comps = comps_m.group(1).split(",")
+            docker_m = re.search(r"docker=(\w+)", line)
+            docker_ok = docker_m is None or docker_m.group(1) == "ok"
+            if (gate and gate not in comps) or not docker_ok:
                 emit(("action", "seen_only"), ("tag", tag), ("version", version))
                 return
         # 标记缺失（手写 release）：不据此跳过，保守发布

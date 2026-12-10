@@ -196,6 +196,10 @@ PKG_ID=<商店包 id>
 IMAGE_REPO=<镜像仓库>
 IMAGE_MODE=registry          # registry（推荐）或 embed
 
+# 版本来源：默认读 GitHub releases/latest；上游只推镜像、不发 Release 时用 dockerhub
+# RELEASE_SOURCE=dockerhub
+# DOCKERHUB_REPO=<owner/repo>   # 默认同 IMAGE_REPO
+
 # 上游 tag 带前缀时用，例如 release-
 # TAG_PREFIX=release-
 
@@ -314,9 +318,13 @@ icon: ./icon.png
 {
   "lastSeenTag": "<完整上游 tag>",
   "publishedVersion": "<包版本>",
-  "lastAction": "publish"
+  "lastAction": "publish",
+  "releaseTag": "<应用名>-v<包版本>"
 }
 ```
+
+`releaseTag` 由 `sync.sh` 在上传 GitHub Release 后自动写入；`scripts/update_readme.py`
+只把带 `releaseTag` 的应用列进 README 的「最新 LPK 下载」表。新应用首次发布前没有这个字段。
 
 两种初始化方式：
 
@@ -343,6 +351,8 @@ icon: ./icon.png
 - [ ] 旧 `content` 脚本保留（迁移脚本、初始化脚本）
 - [ ] 旧包访问 home 时有 `ext_config.enable_document_access` + document 权限
 - [ ] 新版本号 > 商店当前版本
+- [ ] 构建出的 LPK 已上传 GitHub Release（`<应用名>-v<包版本>`）
+- [ ] README 的「最新 LPK 下载」表已刷新（`scripts/update_readme.py`）
 - [ ] 删掉 `__pycache__` 和调试输出
 
 已验证的例子：
@@ -369,6 +379,9 @@ python3 ../../scripts/verify_lpk.py <pkg-id>-v<版本>.lpk
 
 `verify_lpk.py` 在 registry 模式下会提示“未内嵌镜像，跳过校验”，正常。
 
+`DRY_RUN` 不上传 GitHub Release；本地正式发布需要 `gh` + `GH_TOKEN`（或 CI 的
+`GITHUB_TOKEN`），否则跳过 Release 上传。
+
 ### 7.2 冒烟
 
 ```bash
@@ -385,7 +398,8 @@ bash smoke.sh "" <版本>
 FORCE=1 DRY_RUN=1 scripts/sync.sh <app>
 ```
 
-- 需要 Docker + `lzc-cli`；会拉镜像、构建、lint、verify、冒烟，但不登录、不发布、不落状态。
+- 需要 Docker + `lzc-cli`；会拉镜像、构建、lint、verify、冒烟，但不登录、不上传 Release、
+  不发布、不落状态。
 - `DRY_RUN` 退出时会还原 `package.yml` / `lzc-manifest.yml` / `state.json` / packaging；
   本地先提交自己的改动再演练。
 - 本机没有 Docker 时，可以：
@@ -424,7 +438,8 @@ lzc-cli appstore publish apps/<app>/<pkg-id>-v<版本>.lpk \
 - 商店返回“版本已存在”视为已发布；网关 502/503/超时需要重试（`sync.sh` 已有 5 次退避）。
 - 双语被拒时退回单语言：`lzc-cli appstore publish <lpk> --clang zh -c "$(cat /tmp/changelog.zh.md)"`。
 - `publish` 成功只代表**提交审核**，公开页可能仍显示旧版本；不要因为页面没变就重复提交。
-- 发布后把 `state.json` 的 `lastSeenTag` / `publishedVersion` 更新为新版本，并提交回仓库。
+- 发布后把 `state.json` 的 `lastSeenTag` / `publishedVersion` / `releaseTag` 更新为新版本，并提交回仓库。
+- 手动发布时也要先把 LPK 上传到 `<应用名>-v<包版本>` Release（保持与 ```sync.sh`` 一致）。
 
 ---
 
@@ -432,7 +447,7 @@ lzc-cli appstore publish apps/<app>/<pkg-id>-v<版本>.lpk \
 
 ```bash
 git pull --ff-only
-git add apps/<app> README.md scripts/plan.py scripts/sync.sh   # 按实际改动
+git add apps/<app> README.md scripts/plan.py scripts/sync.sh scripts/update_readme.py   # 按实际改动
 git status --short
 git commit -m "feat(<app>): 接入商店自动更新"
 git push origin main
@@ -451,7 +466,7 @@ git push origin main
 
 ```text
 读取 apps/<app>/app.env
-  → GitHub releases/latest
+  → 版本源：GitHub releases/latest，或 RELEASE_SOURCE=dockerhub 读 Docker Hub tags
   → plan.py：
        action=skip / uptodate / seen_only / publish
        归一化 tag（TAG_PREFIX、去掉 v）
@@ -462,8 +477,10 @@ git push origin main
   → 可选 apps/<app>/pre-build.sh（可改 Dockerfile/版本，写 .version）
   → project build → lpk lint → verify_lpk.py（embed 模式逐层校验）
   → 可选 apps/<app>/smoke.sh
+  → gh release create/upload <应用名>-v<PKG_VERSION>（每个构建好的 LPK 都留档）
   → appstore publish（双语 changelog，重复/临时故障处理）
-  → 更新 state.json（lastSeenTag / publishedVersion）并 commit+push
+  → 更新 state.json（lastSeenTag / publishedVersion / releaseTag）
+    + scripts/update_readme.py 刷新 README，然后 commit+push
 ```
 
 关键变量：
@@ -474,6 +491,7 @@ git push origin main
 | `IMAGE_TAG_PREFIX` | 镜像 tag 前缀，如 `v` |
 | `PKG_VERSION_FROM_STATE` | 包版本按 state 的 `publishedVersion` patch+1 |
 | `IMAGE_MODE` | `registry`（默认）或 `embed` |
+| `RELEASE_SOURCE` / `DOCKERHUB_REPO` | 版本来源；`dockerhub` 时从 Docker Hub tags 取最高 `x.y.z` |
 | `MARKER_BEGIN` / `GATE_COMPONENT` | release notes 组件门控 |
 | `LANG_MARKER_ZH/EN` | 双语更新日志分段标记 |
 | `CHANGELOG_START` | 更新日志起始标记，命中时丢弃其之前的内容（跳过顶部赞助广告） |
@@ -482,6 +500,7 @@ git push origin main
 
 - `lastSeenTag`：最近处理过的上游完整 tag；相同则 `uptodate` 跳过。
 - `publishedVersion`：最近一次提交商店的包版本；不是上游版本。
+- `releaseTag`：LPK 留档的 GitHub Release 标签（`<应用名>-v<包版本>`）；README 表只列有它的应用。
 - 发布失败时状态不落盘，下一轮自动重试。
 - 商店已收包但状态没落盘时，下一轮会命中“版本已存在”并补记状态。
 
@@ -526,6 +545,25 @@ IMAGE_TAG_PREFIX=v
 
 - 上游 tag `v3.3.3` → 版本 `3.3.3`；镜像 tag `v3.3.3`；包版本 `3.3.3`。
 
+### danmu-api（上游不发 Release，从 Docker Hub 跟版本）
+
+- 上游：<https://github.com/huangxd-/danmu_api>
+- 历史：<https://lazycat.cloud/appstore/history/cloud.lazycat.app.danmu-api>
+- 旧包：1.21.5-1（V2，官方镜像 `logvar/danmu-api`）
+- 新包：1.22.2
+- `app.env`：
+
+```bash
+UPSTREAM_REPO=huangxd-/danmu_api
+PKG_ID=cloud.lazycat.app.danmu-api
+RELEASE_SOURCE=dockerhub
+DOCKERHUB_REPO=logvar/danmu-api
+IMAGE_REPO=logvar/danmu-api
+IMAGE_MODE=registry
+```
+
+- Docker Hub tag `1.22.2` → 版本 `1.22.2`；不依赖 GitHub Release。
+
 ---
 
 ## 12. 交付前最小验收
@@ -537,6 +575,7 @@ IMAGE_TAG_PREFIX=v
 - [ ] `smoke.sh` 在真实镜像上通过
 - [ ] 旧包路径/端口/deploy params 保持兼容
 - [ ] 新版本 > 商店当前版本
-- [ ] 如果发布：商店返回“提交成功”，`state.json` 已更新
+- [ ] LPK 已上传 `<应用名>-v<包版本>` GitHub Release，README 表已刷新
+- [ ] 如果发布：商店返回“提交成功”，`state.json` 已更新（含 `releaseTag`）
 - [ ] 代码已提交并 push，`git status` 干净
 - [ ] 交付说明写清楚：包版本、上游版本、镜像 ref、已验证项、未验证项、商店审核状态

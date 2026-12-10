@@ -1,8 +1,8 @@
 # lazycat-autopublish
 
 无上游仓库权限应用的**懒猫微服商店自动发布合集**：每个应用一个 `apps/<应用名>/` 目录，
-共享一套脚本与定时任务，自动跟进上游 GitHub release → 更新打包配置 → 构建 lpk → 冒烟 →
-提交商店审核 → 状态落盘。
+共享一套脚本与定时任务，自动跟进上游 release → 更新打包配置 → 构建 lpk → 冒烟 →
+上传 GitHub Release → 提交商店审核 → 状态落盘并刷新 README。
 
 > 新应用接入自动更新的 AI 操作手册见 [AGENTS.md](AGENTS.md)。
 
@@ -16,6 +16,27 @@
 | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | `cloud.lazycat.app.prowlarr` | 索引器管理器/代理（LinuxServer 镜像；上游四段版本映射为 semver `x.y.z-构建号`） |
 | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务（镜像 tag 带 `v` 前缀，保留旧版 MySQL 与部署参数兼容平滑升级） |
 | [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | `cloud.lazycat.app.dbx` | 轻量级多数据库工作台（官方 Web 镜像；安装向导随机密码 + 浏览器注入自动登录） |
+| [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | `cloud.lazycat.app.danmu-api` | LogVar 弹幕 API（上游不发 GitHub Release，版本从 Docker Hub tag 跟踪） |
+
+## 最新 LPK 下载
+
+每次构建并通过冒烟后，LPK 都会上传到独立的 GitHub Release（标签 `<应用>-v<版本>`）；
+提交商店后本表由 `scripts/update_readme.py` 自动刷新。只想安装、不等商店审核时可直接下载。
+
+<!-- lpk-releases:begin -->
+
+| 应用 | 版本 | LPK |
+|---|---|---|
+| [anirss](apps/anirss) | 3.3.3 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v3.3.3/dev.libr.anirss-v3.3.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v3.3.3) |
+| [danmu-api](apps/danmu-api) | 1.21.5-1 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.21.5-1/cloud.lazycat.app.danmu-api-v1.21.5-1.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.21.5-1) |
+| [dbx](apps/dbx) | 0.6.78 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.78/cloud.lazycat.app.dbx-v0.6.78.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.78) |
+| [fluxdown](apps/fluxdown) | 0.6.11 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.11/cloud.lazycat.app.fluxdown-v0.6.11.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.11) |
+| [ipadown](apps/ipadown) | 0.6.32 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
+| [misakadanmu](apps/misakadanmu) | 2.9.3 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.3/peterpig.lzcapp.misakadanmu-v2.9.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.3) |
+| [prowlarr](apps/prowlarr) | 1.30.2-patch2 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v1.30.2-patch2/cloud.lazycat.app.prowlarr-v1.30.2-patch2.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v1.30.2-patch2) |
+| [qbittorrent](apps/qbittorrent) | 5.4.3 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
+
+<!-- lpk-releases:end -->
 
 ## MoviePilot 的 GitHub Release
 
@@ -41,12 +62,25 @@ MoviePilot 配置放在 `release-apps/`。懒猫官方商店账号仅用于镜�
   ├─ lpk lint            商店上架要求检查
   ├─ verify_lpk.py       内嵌镜像完整性校验（embed 模式拦截断层）
   ├─ smoke.sh            应用自定义冒烟（apps/<应用>/smoke.sh，可选）
+  ├─ gh release          每个构建好的 LPK 上传 GitHub Release（<应用>-v<版本>）
   ├─ appstore publish    --clangs zh/en 双语更新日志；「版本已存在」自动视为已发布
-  └─ state.json          lastSeenTag / publishedVersion 提交回仓库（失败下轮重试）
+  └─ state.json + README  lastSeenTag / publishedVersion / releaseTag 落盘，刷新 LPK 表
 ```
 
 多应用**顺序执行**（避免状态提交互相冲突），单应用失败不拖累其他，Run Summary 里有结果表；
-lpk 留档 artifact。
+LPK 同时留档 workflow artifact 和 GitHub Release。
+
+## 版本来源：GitHub Release 或 Docker Hub
+
+`app.env` 的 `RELEASE_SOURCE` 决定从哪里发现新版本：
+
+| 值 | 行为 | 适用 |
+|---|---|---|
+| `github`（默认） | 读 `releases/latest`；tag 可带 `TAG_PREFIX` | 上游正常发 GitHub Release |
+| `dockerhub` | 读 Docker Hub 仓库 tags，取最高 `x.y.z`（忽略 `latest` / `-test`） | 上游不发 Release、只推镜像（如 danmu-api） |
+
+`dockerhub` 模式仍用 `IMAGE_REPO` 拉镜像；可用 `DOCKERHUB_REPO` 单独指定查询仓库。
+上游没有 release notes 时，更新日志退化为「<版本> 更新」兜底文案。
 
 ## 镜像交付：registry 优先（重要）
 
@@ -82,10 +116,11 @@ lpk 留档 artifact。
 apps/<应用名>/
 ├── app.env       # bash 片段：UPSTREAM_REPO / PKG_ID 必填；IMAGE_REPO、IMAGE_MODE、
 │                 # IMAGE_TAG_PREFIX、MARKER_BEGIN、GATE_COMPONENT、TAG_PREFIX、
-│                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN、CHANGELOG_START 可选
+│                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN、CHANGELOG_START、
+│                 # RELEASE_SOURCE、DOCKERHUB_REPO 可选
 ├── packaging/    # lzc-build.yml / lzc-manifest.yml / package.yml / content / resources
 ├── smoke.sh      # 可选冒烟脚本，参数：<镜像引用> <版本号>（IMAGE_REPO 非空才调用）
-└── state.json    # {"lastSeenTag": "vX.Y.Z", "publishedVersion": "X.Y.Z", ...}
+└── state.json    # lastSeenTag / publishedVersion / releaseTag（发布后自动写入）
 ```
 
 ## 新增一个应用
@@ -97,7 +132,7 @@ apps/<应用名>/
    `PKG_VERSION_FROM_STATE=1`，每次按 `state.json` 的 `publishedVersion` patch+1
 3. `state.json` 的 `lastSeenTag` 初始化为**商店里已发布的最后一个版本**对应的上游 tag（留空则
    首轮直接发布最新版）
-4. 本地演练：`FORCE=1 DRY_RUN=1 scripts/sync.sh <应用名>`
+4. 本地演练：`FORCE=1 DRY_RUN=1 scripts/sync.sh <应用名>`（DRY_RUN 不上传 Release、不发布）
 5. 提交推送即可 —— workflow 自动遍历 `apps/*/`，无需改任何公共文件
 
 ## Secrets（仓库级，全应用共享）
@@ -110,8 +145,11 @@ apps/<应用名>/
 ## 手动操作
 
 ```bash
-# 本地全流程演练（构建+冒烟，不发布、不落状态）
+# 本地全流程演练（构建+冒烟，不上传 Release、不发布、不落状态）
 FORCE=1 DRY_RUN=1 scripts/sync.sh <应用名>
+
+# 本地正式发布：需要 gh CLI + GH_TOKEN（上传 Release 用）
+GH_TOKEN=<token> scripts/sync.sh <应用名>
 
 # GitHub 手动触发：Actions → lazycat-store-publish → Run workflow
 #   app  = all / 单个应用名
@@ -121,6 +159,13 @@ FORCE=1 DRY_RUN=1 scripts/sync.sh <应用名>
 ## 注意事项
 
 - **商店审核是人工的**：本流水线自动「提交审核」，不是自动上架。
+- **每个 LPK 都留 Release**：冒烟通过后先上传 `<应用>-v<版本>` Release，再提交商店；
+  Release 上传失败会中止本轮（不落状态，下轮重试），避免出现「商店有包、仓库没包」。
+- **README 自动同步**：发布成功后 `scripts/update_readme.py` 刷新「最新 LPK 下载」表，
+  与 state.json 一起提交回仓库。新应用没有 `releaseTag` 时不会出现在表里。
+- **smoke 的官方镜像回退**：`registry.lazycat.cloud` 引用在 CI 上匿名拉取会
+  `pull access denied`（copy-image 后需要平台鉴权）。所有 registry 模式的 smoke 都先尝试
+  官方引用，失败时回退到同内容的上游镜像（`$1:$IMAGE_TAG`），避免冒烟误报。
 - **lzc-cli 固定 2.0.10 并打补丁**：2.0.10 的 docker-save 解包器在 runner 上会随机截断 embed 层（同一 commit 每次坏的层不同，`verify_lpk.py` 报 diff_id 不符）。workflow 安装后跑 `scripts/patch_lzc_cli.py`，把解包换成 `tar.x` + 逐文件串行回调；升级 lzc-cli 前先确认上游已修复，否则同步调整补丁。
 - **带镜像的应用必须在 `lzc-build.yml` 写 `builder: local`**：CI runner 没有配对盒子，lzc-cli 默认的 `remote` builder 会立刻失败（`无法连接客户端自动判读盒子名称`）；registry 模式、没有 `images:` 的应用不受影响。
 - **DRY_RUN 会还原脚本改动的文件**（`package.yml` / `lzc-manifest.yml` / `lzc-build.yml` /

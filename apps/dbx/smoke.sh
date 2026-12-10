@@ -30,7 +30,7 @@ IMAGE="$(sed -n 's/^[[:space:]]*image:[[:space:]]*//p' "$WORK/pkg/manifest.yml" 
 docker pull -q "$IMAGE" >/dev/null 2>&1 || {
   UPSTREAM="${1:-t8y2/dbx}"
   [ -n "$UPSTREAM" ] || { echo "smoke: 无法拉取 $IMAGE" >&2; exit 1; }
-  IMAGE="$UPSTREAM:$VERSION"
+  IMAGE="$UPSTREAM:${IMAGE_TAG:-$VERSION}"
   echo "smoke: 官方仓库引用不可用，改用上游镜像 $IMAGE" >&2
   docker pull -q "$IMAGE" >/dev/null
 }
