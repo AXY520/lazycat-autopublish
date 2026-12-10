@@ -482,7 +482,7 @@ git push origin main
        归一化 tag（TAG_PREFIX、去掉 v）
        提取中英更新日志
   → docker pull <IMAGE_REPO>:<IMAGE_TAG_PREFIX><VERSION>
-  → registry 模式：appstore login → copy-image → 改写 manifest image
+  → registry 模式：appstore login（本轮首次）→ copy-image → 改写 manifest image
   → sed package.yml version: <PKG_VERSION>
   → 可选 apps/<app>/pre-build.sh（可改 Dockerfile/版本，写 .version）
   → project build → lpk lint → verify_lpk.py（embed 模式逐层校验）

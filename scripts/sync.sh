@@ -64,8 +64,35 @@ if [ -z "$REPO_SLUG" ]; then
     | sed -E 's#.*github\.com[:/]([^/]+/[^/.]+)(\.git)?$#\1#' || true)"
 fi
 REPO_SLUG="${REPO_SLUG:-AXY520/lazycat-autopublish}"
-# copy-image 前的登录可复用到发布阶段，避免重复登录（无镜像应用只登录一次）
+# 商店登录态：一次 workflow run 只显式登录一次，后续 app 复用 token 与 marker。
+# GitHub runner 是临时的，但同一 job 内 RUNNER_TEMP/GITHUB_RUN_ID 固定，marker 可跨
+# 多次 sync.sh 调用；本地运行落在 /tmp/lzc-store-login-local.ok。
+STORE_LOGIN_MARKER="${STORE_LOGIN_MARKER:-${RUNNER_TEMP:-/tmp}/lzc-store-login-${GITHUB_RUN_ID:-local}.ok}"
 LOGGED_IN=0
+ensure_store_login() {
+  [ "$LOGGED_IN" = 1 ] && return 0
+  if [ "${LAZYCAT_LOGGED_IN:-0}" = 1 ] || [ -f "$STORE_LOGIN_MARKER" ]; then
+    log "复用本轮商店登录态（$STORE_LOGIN_MARKER）"
+    LOGGED_IN=1
+    return 0
+  fi
+  if [ -z "${LAZYCAT_APPSTORE_USER:-}" ] || [ -z "${LAZYCAT_APPSTORE_PASS:-}" ]; then
+    # 本地已手动 lzc-cli appstore login 时，直接用已有 token，不要求再传账号密码
+    if [ -s "$HOME/.config/lazycat/box-config.json" ]; then
+      log "未提供商店账号，复用 lzc-cli 已有登录态"
+      LOGGED_IN=1
+      : > "$STORE_LOGIN_MARKER" 2>/dev/null || true
+      return 0
+    fi
+    log "缺少 LAZYCAT_APPSTORE_USER / LAZYCAT_APPSTORE_PASS，且本地没有 lzc-cli 登录态"
+    return 1
+  fi
+  log "登录商店账号（本轮首次，后续应用复用）"
+  retry_cmd 3 15 lzc-cli appstore login -u "$LAZYCAT_APPSTORE_USER" -p "$LAZYCAT_APPSTORE_PASS"     || return 1
+  LOGGED_IN=1
+  : > "$STORE_LOGIN_MARKER" 2>/dev/null || true
+  return 0
+}
 
 # DRY_RUN：不论成功还是中途失败，退出时都还原脚本改动的文件。
 restore_dry_run() {
@@ -221,10 +248,7 @@ if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "registry" ]; then
   if [ "$DRY_RUN" = "1" ]; then
     log "DRY_RUN：跳过 copy-image，沿用 manifest 里已有的镜像引用"
   else
-    log "登录商店账号（copy-image 需要）"
-    retry_cmd 3 15 lzc-cli appstore login -u "$LAZYCAT_APPSTORE_USER" -p "$LAZYCAT_APPSTORE_PASS" \
-      || die "商店登录失败"
-    LOGGED_IN=1
+    ensure_store_login || die "商店登录失败"
     log "复制镜像到懒猫官方仓库：$IMAGE_REPO:$IMAGE_TAG"
     IMAGE_REF=""
     for i in 1 2 3 4; do
@@ -348,10 +372,7 @@ fi
 
 # ── 8. 发布 ──
 log "发布 $PKG_ID $PKG_VERSION 到商店"
-if [ "$LOGGED_IN" != 1 ]; then
-  retry_cmd 3 15 lzc-cli appstore login -u "$LAZYCAT_APPSTORE_USER" -p "$LAZYCAT_APPSTORE_PASS" \
-    || die "商店登录失败"
-fi
+ensure_store_login || die "商店登录失败"
 CH_ZH="$(plan_get changelog_zh)"
 CH_EN="$(plan_get changelog_en)"
 PUBLISH_ERR="$(mktemp)"

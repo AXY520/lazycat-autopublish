@@ -56,6 +56,7 @@ MoviePilot 配置放在 `release-apps/`。懒猫官方商店账号仅用于镜�
   │                      若标记里写了 docker=，则须为 ok，否则只记状态不发布）+ 双语更新日志提取
   ├─ docker pull         IMAGE_REPO:<版本>（存在性校验 + 冒烟对象）
   ├─ copy-image          镜像复制进 registry.lazycat.cloud，manifest 改写为官方引用
+  │                      （商店登录每轮首次做一次，后续应用复用 token）
   ├─ sed 落版本号        apps/<应用>/packaging/package.yml
   ├─ pre-build.sh        应用自有钩子（可选：改自身版本号/Dockerfile，写回 .version）
   ├─ lzc-cli build       小包（不含镜像层）
@@ -158,6 +159,8 @@ GH_TOKEN=<token> scripts/sync.sh <应用名>
 
 ## 注意事项
 
+- **商店登录只显式做一次**：`sync.sh` 用 `$RUNNER_TEMP/lzc-store-login-<run_id>.ok` 标记本轮
+  登录态，第一个需要发布的应用登录后，后续应用复用 `lzc-cli` 已保存的 token，不再逐应用登录。
 - **商店审核是人工的**：本流水线自动「提交审核」，不是自动上架。
 - **每个 LPK 都留 Release**：冒烟通过后先上传 `<应用>-v<版本>` Release，再提交商店；
   Release 上传失败会中止本轮（不落状态，下轮重试），避免出现「商店有包、仓库没包」。
