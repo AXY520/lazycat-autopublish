@@ -51,9 +51,9 @@ MoviePilot 配置放在 `release-apps/`。懒猫官方商店账号仅用于镜�
 ## 流水线（每 6 小时，或手动 dispatch）
 
 ```
-上游 release（releases/latest，draft / prerelease 忽略）
-  ├─ plan.py             组件门控（MARKER_BEGIN 标记的 components 里须含 GATE_COMPONENT
-  │                      且 docker=ok，否则只记状态不发布）+ 双语更新日志提取
+上游 release（releases/latest，draft / prerelease 忽略；dockerhub 模式改读镜像 tags）
+  ├─ plan.py             组件门控（MARKER_BEGIN 标记的 components 里须含 GATE_COMPONENT；
+  │                      若标记里写了 docker=，则须为 ok，否则只记状态不发布）+ 双语更新日志提取
   ├─ docker pull         IMAGE_REPO:<版本>（存在性校验 + 冒烟对象）
   ├─ copy-image          镜像复制进 registry.lazycat.cloud，manifest 改写为官方引用
   ├─ sed 落版本号        apps/<应用>/packaging/package.yml
@@ -170,8 +170,9 @@ GH_TOKEN=<token> scripts/sync.sh <应用名>
 - **带镜像的应用必须在 `lzc-build.yml` 写 `builder: local`**：CI runner 没有配对盒子，lzc-cli 默认的 `remote` builder 会立刻失败（`无法连接客户端自动判读盒子名称`）；registry 模式、没有 `images:` 的应用不受影响。
 - **DRY_RUN 会还原脚本改动的文件**（`package.yml` / `lzc-manifest.yml` / `lzc-build.yml` /
   `state.json`），本地演练前记得先提交自己的配置改动。
-- **门控组件发布**：release 标记缺 `GATE_COMPONENT`（如 `server`）或 `docker≠ok` → 只记状态
-  不发布（无新镜像可打包）。没有标记约定的应用，不设 `MARKER_BEGIN` 即可（全文做更新日志）。
+- **门控组件发布**：release 标记里 `components=` 缺 `GATE_COMPONENT`（如 `server`），或标记了
+  `docker` 且不是 `ok` → 只记状态不发布（无新镜像可打包）。只有 `components=app`、没有
+  `docker=` 字段的桌面端 release 不会误发。没有标记约定的应用，不设 `MARKER_BEGIN` 即可。
 - **计划任务休眠**：60 天无提交时 GitHub 会停用 schedule；跑一次 dispatch 即恢复。
 - **商店网关抖动会自动重试**：`appstore` 前面的 Tengine 偶发 502/503/超时（返回 HTML 而不是
   JSON）。发布最多重试 5 次（30s/60s/120s/240s 退避），`copy-image` 与 `login` 各 4 次 ——
