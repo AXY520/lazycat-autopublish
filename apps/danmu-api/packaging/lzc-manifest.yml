@@ -13,6 +13,11 @@ usage: |
 
 application:
   subdomain: danmu-api
+  multi_instance: false
+  # 播放器/媒体库需要直接调用弹幕 API，不能走微服登录跳转。
+  # 应用自身用 TOKEN / ADMIN_TOKEN 做业务鉴权，安装向导里可修改。
+  public_path:
+    - /
   upstreams:
     - location: /
       backend: http://danmu.cloud.lazycat.app.danmu-api.lzcapp:9321
@@ -20,7 +25,7 @@ application:
 
 services:
   danmu:
-    image: registry.lazycat.cloud/aixinyin/logvar/danmu-api:latest
+    image: registry.lazycat.cloud/aixinyin/logvar/danmu-api:2b86e25d3fafd6ef
     binds:
       - /lzcapp/var/config:/app/config
       - /lzcapp/var/cache:/app/.cache

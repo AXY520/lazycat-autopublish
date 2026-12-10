@@ -16,7 +16,7 @@
 | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | `cloud.lazycat.app.prowlarr` | 索引器管理器/代理（LinuxServer 镜像；上游四段版本映射为 semver `x.y.z-构建号`） |
 | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务（镜像 tag 带 `v` 前缀，保留旧版 MySQL 与部署参数兼容平滑升级） |
 | [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | `cloud.lazycat.app.dbx` | 轻量级多数据库工作台（官方 Web 镜像；安装向导随机密码 + 浏览器注入自动登录） |
-| [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | `cloud.lazycat.app.danmu-api` | LogVar 弹幕 API（上游不发 GitHub Release，版本从 Docker Hub tag 跟踪） |
+| [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | `cloud.lazycat.app.danmu-api` | LogVar 弹幕 API（版本从 Docker Hub tag 跟踪；安装向导配置 API/管理员令牌，public_path 便于播放器直连） |
 
 ## 最新 LPK 下载
 
@@ -118,7 +118,7 @@ apps/<应用名>/
 │                 # IMAGE_TAG_PREFIX、MARKER_BEGIN、GATE_COMPONENT、TAG_PREFIX、
 │                 # PKG_VERSION_FROM_STATE、LANG_MARKER_ZH/EN、CHANGELOG_START、
 │                 # RELEASE_SOURCE、DOCKERHUB_REPO 可选
-├── packaging/    # lzc-build.yml / lzc-manifest.yml / package.yml / content / resources
+├── packaging/    # lzc-build.yml / lzc-manifest.yml / package.yml / lzc-deploy-params.yml / content / resources
 ├── smoke.sh      # 可选冒烟脚本，参数：<镜像引用> <版本号>（IMAGE_REPO 非空才调用）
 └── state.json    # lastSeenTag / publishedVersion / releaseTag（发布后自动写入）
 ```
