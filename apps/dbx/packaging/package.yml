@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.dbx
-version: 0.6.78
+version: 0.6.79
 name: DBX
 description: 轻量级多数据库管理工作台，支持 100+ 数据库、AI SQL 助手与 MCP Server。
 author: t8y2
