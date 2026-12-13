@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.danmu-api
-version: 1.22.2
+version: 1.22.3
 name: LogVar 弹幕 API
 description: 一个人人都能部署的弹幕 API 服务器，支持爱优腾芒哔咪人韩巴狐乐西埋帆红弹幕获取，兼容弹弹play接口规范，提供 Web 管理界面
 author: huangxd-

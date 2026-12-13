@@ -25,7 +25,7 @@ application:
 
 services:
   danmu:
-    image: registry.lazycat.cloud/aixinyin/logvar/danmu-api:2b86e25d3fafd6ef
+    image: registry.lazycat.cloud/aixinyin/logvar/danmu-api:b43ee86ce8c33abd
     binds:
       - /lzcapp/var/config:/app/config
       - /lzcapp/var/cache:/app/.cache
