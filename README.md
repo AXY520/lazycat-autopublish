@@ -27,7 +27,7 @@
 
 | 应用 | 版本 | LPK |
 |---|---|---|
-| [anirss](apps/anirss) | 3.3.8 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v3.3.8/dev.libr.anirss-v3.3.8.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v3.3.8) |
+| [anirss](apps/anirss) | 3.3.9 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v3.3.9/dev.libr.anirss-v3.3.9.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v3.3.9) |
 | [danmu-api](apps/danmu-api) | 1.22.2 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.2/cloud.lazycat.app.danmu-api-v1.22.2.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.2) |
 | [dbx](apps/dbx) | 0.6.79 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.79/cloud.lazycat.app.dbx-v0.6.79.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.79) |
 | [fluxdown](apps/fluxdown) | 0.6.14 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.14/cloud.lazycat.app.fluxdown-v0.6.14.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.14) |
