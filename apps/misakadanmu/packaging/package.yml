@@ -1,5 +1,5 @@
 package: peterpig.lzcapp.misakadanmu
-version: "2.9.3"
+version: 2.9.4
 name: 御坂网络弹幕服务
 description: |
   功能强大的自托管弹幕（Danmaku）聚合与管理服务，兼容弹弹play API 规范。
