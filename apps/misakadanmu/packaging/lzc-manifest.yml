@@ -17,7 +17,7 @@ application:
 
 services:
   misakadanmu:
-    image: registry.lazycat.cloud/aixinyin/l429609201/misaka_danmu_server:d528ca93b10f58e3
+    image: registry.lazycat.cloud/aixinyin/l429609201/misaka_danmu_server:81797f657a3d3b8b
     user: root
     binds:
       - /lzcapp/var/config:/app/config
