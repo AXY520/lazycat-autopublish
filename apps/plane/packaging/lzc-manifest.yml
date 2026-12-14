@@ -56,6 +56,7 @@ services:
       AMQP_URL: 'amqp://plane:{{ stable_secret "plane-mq" | urlquery }}@plane-mq.cloud.lazycat.app.plane.lzcapp:5672/plane'
       SECRET_KEY: '{{ stable_secret "plane-django" }}'
       LIVE_SERVER_SECRET_KEY: '{{ stable_secret "plane-live" }}'
+      GUNICORN_WORKERS: '1'
       AWS_REGION: us-east-1
       AWS_ACCESS_KEY_ID: plane-storage
       AWS_SECRET_ACCESS_KEY: '{{ stable_secret "plane-storage" }}'

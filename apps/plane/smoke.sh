@@ -27,6 +27,7 @@ fi
 
 "$PYTHON" - "$WORK" "$PKG_ID" "$IMAGE_TAG" "${REGISTRY_IMAGES[@]}" <<'PY'
 import json
+import os
 import pathlib
 import re
 import secrets
@@ -61,7 +62,9 @@ for name, service in manifest["services"].items():
         # Validate the release image from the LPK, with an upstream fallback when the
         # official repository requires a box credential or is still propagating it.
         image_configs[image] = image
-        if image.startswith("registry.lazycat.cloud/") and subprocess.run(
+        if os.environ.get("DRY_RUN") == "1":
+            image_configs[image] = sources[name]
+        elif image.startswith("registry.lazycat.cloud/") and subprocess.run(
             ["timeout", "40", "docker", "pull", "-q", image], stdout=subprocess.DEVNULL, check=False
         ).returncode:
             image_configs[image] = sources[name]
@@ -99,7 +102,7 @@ PY
 
 # A legacy data directory must stop PostgreSQL before it initializes a fresh database.
 printf '16\n' > "$WORK/var/pgdata/PG_VERSION"
-if "${compose[@]}" run --rm --no-deps plane-postgres > "$WORK/legacy.log" 2>&1 ||
+if timeout 45 "${compose[@]}" run --rm --no-deps plane-postgres > "$WORK/legacy.log" 2>&1 ||
    ! grep -q 'Legacy Plane database found' "$WORK/legacy.log"; then
   cat "$WORK/legacy.log" >&2
   exit 1

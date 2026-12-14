@@ -234,16 +234,18 @@ IMAGE_TAG="${IMAGE_TAG:-${IMAGE_TAG_PREFIX:-}${VERSION}}"
 
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
 copy_registry_image() {
-  local source="$1" ref i
+  local source="$1" output ref i
   log "复制镜像到懒猫官方仓库：$source"
   for i in 1 2 3 4; do
-    ref="$(lzc-cli appstore copy-image "$source" --arch amd64 2>&1 \
-      | grep -oE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' | tail -1 || true)"
-    if [ -n "$ref" ]; then
-      log "官方镜像引用：$ref"
-      printf '%s\n' "$ref"
-      return 0
+    if output="$(lzc-cli appstore copy-image "$source" --arch amd64 --trace-level quiet 2>&1)"; then
+      ref="$(grep -xE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' <<< "$output" | tail -1 || true)"
+      if [ -n "$ref" ]; then
+        log "官方镜像引用：$ref"
+        printf '%s\n' "$ref"
+        return 0
+      fi
     fi
+    printf '%s\n' "$output" | tail -5 >&2
     [ "$i" -lt 4 ] || break
     log "copy-image 未返回地址（第 $i 次），$((i * 20))s 后重试"
     sleep $((i * 20))
@@ -271,13 +273,26 @@ if [ -n "${REGISTRY_IMAGES[*]:-}" ]; then
       if [ "$DRY_RUN" != 1 ]; then
         digest_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$source_image")" \
           || die "无法读取 $source_image 的镜像摘要"
+        # Resolve a multi-platform index to its amd64 manifest before asking the store to copy it.
+        amd64_digest="$(docker buildx imagetools inspect --raw "$digest_ref" | jq -er '
+          if has("manifests") then
+            [.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64") | .digest]
+            | select(length == 1) | .[0]
+          else "" end
+        ')" || die "无法确定 $source_image 的 amd64 镜像摘要"
+        if [ -n "$amd64_digest" ]; then
+          digest_ref="${digest_ref%@*}@$amd64_digest"
+        fi
         image_ref="$(copy_registry_image "$digest_ref")" || die "镜像 $source_image 复制失败"
       fi
       copied_images["$source_image"]="$image_ref"
     fi
     service_refs+=("$service=${copied_images[$source_image]}")
   done
-  python3 - "$APP_DIR/packaging/lzc-manifest.yml" "${service_refs[@]}" <<'PY'
+  if [ "$DRY_RUN" = 1 ]; then
+    log "DRY_RUN：跳过 copy-image，沿用 manifest 里已有的镜像引用"
+  else
+    python3 - "$APP_DIR/packaging/lzc-manifest.yml" "${service_refs[@]}" <<'PY'
 import pathlib, re, sys
 
 path = pathlib.Path(sys.argv[1])
@@ -290,6 +305,7 @@ for entry in sys.argv[2:]:
         raise SystemExit(f"lzc-manifest.yml 中应有一个 {service}.image，实际找到 {matches} 个")
 path.write_text(text)
 PY
+  fi
 fi
 
 if [ -n "${IMAGE_REPO:-}" ]; then
@@ -373,7 +389,7 @@ fi
 # ── 6. 冒烟（apps/<应用名>/smoke.sh，可选；无上游镜像的应用传空镜像名） ──
 if [ -f "$APP_DIR/smoke.sh" ]; then
   log "冒烟检查 $APP v$PKG_VERSION"
-  IMAGE_TAG="$IMAGE_TAG" bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
+  DRY_RUN="$DRY_RUN" IMAGE_TAG="$IMAGE_TAG" bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
   log "冒烟通过"
 fi
 
