@@ -57,6 +57,7 @@ services:
       SECRET_KEY: '{{ stable_secret "plane-django" }}'
       LIVE_SERVER_SECRET_KEY: '{{ stable_secret "plane-live" }}'
       GUNICORN_WORKERS: '1'
+      PYTHONUNBUFFERED: '1'
       AWS_REGION: us-east-1
       AWS_ACCESS_KEY_ID: plane-storage
       AWS_SECRET_ACCESS_KEY: '{{ stable_secret "plane-storage" }}'
@@ -70,7 +71,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 24
-      start_period: 30s
+      start_period: 180s
 
   worker:
     image: makeplane/plane-backend:v1.5.1

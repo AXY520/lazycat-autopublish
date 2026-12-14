@@ -109,8 +109,11 @@ if timeout 45 "${compose[@]}" run --rm --no-deps plane-postgres > "$WORK/legacy.
 fi
 rm "$WORK/var/pgdata/PG_VERSION"
 
-if ! "${compose[@]}" up -d --pull never --wait --wait-timeout 240; then
-  "${compose[@]}" logs --tail 40 >&2
+if ! "${compose[@]}" up -d --pull never --wait --wait-timeout 360; then
+  if api_container="$("${compose[@]}" ps -aq api)" && [ -n "$api_container" ]; then
+    docker inspect --format '{{json .State.Health}}' "$api_container" >&2 || true
+  fi
+  "${compose[@]}" logs --tail 80 >&2
   exit 1
 fi
 address="$("${compose[@]}" port plane 80)"
