@@ -92,7 +92,7 @@ for name, service in manifest["services"].items():
     if "setup_script" in service:
         original = json.loads(subprocess.check_output(inspect + [image], text=True))
         config["entrypoint"] = ["/bin/sh", "-ec", render(service["setup_script"]) + '\nexec "$${@}"', "setup"]
-        config["command"] = (original["Entrypoint"] or []) + (original["Cmd"] or [])
+        config["command"] = (original.get("Entrypoint") or []) + (original.get("Cmd") or [])
     services[name] = config
 
 services[proxy]["ports"] = [f"127.0.0.1::{proxy_port.rstrip('/')}"]
