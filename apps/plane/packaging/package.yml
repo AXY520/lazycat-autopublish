@@ -1,0 +1,18 @@
+package: cloud.lazycat.app.plane
+version: "1.5.1"
+name: Plane
+description: 项目管理工具，支持任务跟踪、看板、周期和协作文档。
+author: Plane authors
+license: https://www.gnu.org/licenses/agpl-3.0.en.html
+homepage: https://plane.so/
+min_os_version: "1.5.0"
+permissions:
+  required:
+    - net.internet
+locales:
+  zh-CN:
+    name: Plane
+    description: 项目管理工具，支持任务跟踪、看板、周期和协作文档。
+  en-US:
+    name: Plane
+    description: Project management with issue tracking, boards, cycles, and collaborative documents.

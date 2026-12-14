@@ -17,6 +17,7 @@
 | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务（镜像 tag 带 `v` 前缀，保留旧版 MySQL 与部署参数兼容平滑升级） |
 | [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | `cloud.lazycat.app.dbx` | 轻量级多数据库工作台（官方 Web 镜像；安装向导随机密码 + 浏览器注入自动登录） |
 | [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | `cloud.lazycat.app.danmu-api` | LogVar 弹幕 API（版本从 Docker Hub tag 跟踪；安装向导配置 API/管理员令牌，public_path 便于播放器直连） |
+| [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | `cloud.lazycat.app.plane` | 项目管理工具（上游社区版，GitHub Release 提供全新安装包） |
 
 ## 最新 LPK 下载
 
@@ -91,6 +92,9 @@ LPK 同时留档 workflow artifact 和 GitHub Release。
 |---|---|---|
 | `registry`（默认） | `lzc-cli appstore copy-image` 把镜像推到 `registry.lazycat.cloud/<账号>/...`，manifest 里 `image:` 直接引用；lpk ≈1MB | 有上游 docker 镜像的应用（商店官方推荐做法） |
 | `embed` | 把镜像层内嵌进 lpk（`images:` + `image: embed:<alias>`），lpk 数十 MB | 镜像无法走官方仓库时 |
+
+多服务应用可以用 `REGISTRY_IMAGES` 代替 `IMAGE_REPO`，按 `服务名=镜像引用` 列出 manifest 中的服务。
+`{tag}` 会替换为本轮镜像 tag。多个服务使用同一个上游镜像时只复制一次。
 
 **为什么不默认内嵌**：内嵌依赖构建机 `docker save` 导出的层完整性。GitHub runner
 （docker 28.0.4 + BuildKit）曾**稳定**导出被截断的层——manifest 尺寸对、gzip 完整，

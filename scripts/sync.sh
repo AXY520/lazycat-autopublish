@@ -233,6 +233,65 @@ esac
 IMAGE_TAG="${IMAGE_TAG:-${IMAGE_TAG_PREFIX:-}${VERSION}}"
 
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
+copy_registry_image() {
+  local source="$1" ref i
+  log "复制镜像到懒猫官方仓库：$source"
+  for i in 1 2 3 4; do
+    ref="$(lzc-cli appstore copy-image "$source" --arch amd64 2>&1 \
+      | grep -oE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' | tail -1 || true)"
+    if [ -n "$ref" ]; then
+      log "官方镜像引用：$ref"
+      printf '%s\n' "$ref"
+      return 0
+    fi
+    [ "$i" -lt 4 ] || break
+    log "copy-image 未返回地址（第 $i 次），$((i * 20))s 后重试"
+    sleep $((i * 20))
+  done
+  return 1
+}
+
+if [ -n "${REGISTRY_IMAGES[*]:-}" ]; then
+  [ "$IMAGE_MODE" = registry ] && [ -z "${IMAGE_REPO:-}" ] \
+    || die "REGISTRY_IMAGES 需要 registry 模式，且不能同时设置 IMAGE_REPO"
+  if [ "$DRY_RUN" != 1 ]; then
+    ensure_store_login || die "商店登录失败"
+  fi
+  declare -A copied_images=()
+  service_refs=()
+  for entry in "${REGISTRY_IMAGES[@]}"; do
+    service="${entry%%=*}"
+    source_image="${entry#*=}"
+    source_image="${source_image//\{tag\}/$IMAGE_TAG}"
+    if [ -z "${copied_images[$source_image]:-}" ]; then
+      log "拉取 $source_image"
+      docker pull -q --platform linux/amd64 "$source_image" >/dev/null \
+        || die "镜像 $source_image 拉取失败"
+      image_ref="$source_image"
+      if [ "$DRY_RUN" != 1 ]; then
+        digest_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$source_image")" \
+          || die "无法读取 $source_image 的镜像摘要"
+        image_ref="$(copy_registry_image "$digest_ref")" || die "镜像 $source_image 复制失败"
+      fi
+      copied_images["$source_image"]="$image_ref"
+    fi
+    service_refs+=("$service=${copied_images[$source_image]}")
+  done
+  python3 - "$APP_DIR/packaging/lzc-manifest.yml" "${service_refs[@]}" <<'PY'
+import pathlib, re, sys
+
+path = pathlib.Path(sys.argv[1])
+text = path.read_text()
+for entry in sys.argv[2:]:
+    service, ref = entry.split("=", 1)
+    pattern = rf"(^  {re.escape(service)}:\n(?:^ {{4,}}[^\n]*\n)*?^    image:[ \t]*)\S+[ \t]*$"
+    text, matches = re.subn(pattern, lambda match: match[1] + ref, text, flags=re.M)
+    if matches != 1:
+        raise SystemExit(f"lzc-manifest.yml 中应有一个 {service}.image，实际找到 {matches} 个")
+path.write_text(text)
+PY
+fi
+
 if [ -n "${IMAGE_REPO:-}" ]; then
   log "拉取 $IMAGE_REPO:$IMAGE_TAG"
   docker pull -q "$IMAGE_REPO:$IMAGE_TAG" >/dev/null \
@@ -249,18 +308,8 @@ if [ -n "${IMAGE_REPO:-}" ] && [ "$IMAGE_MODE" = "registry" ]; then
     log "DRY_RUN：跳过 copy-image，沿用 manifest 里已有的镜像引用"
   else
     ensure_store_login || die "商店登录失败"
-    log "复制镜像到懒猫官方仓库：$IMAGE_REPO:$IMAGE_TAG"
-    IMAGE_REF=""
-    for i in 1 2 3 4; do
-      IMAGE_REF="$(lzc-cli appstore copy-image "$IMAGE_REPO:$IMAGE_TAG" 2>&1 \
-        | grep -oE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' | tail -1 || true)"
-      [ -n "$IMAGE_REF" ] && break
-      [ "$i" -lt 4 ] || break
-      log "copy-image 未返回地址（第 $i 次），$((i * 20))s 后重试"
-      sleep $((i * 20))
-    done
-    [ -n "$IMAGE_REF" ] || die "copy-image 未返回官方仓库地址（镜像是否公网可拉取 / 商店网关是否可用？）"
-    log "官方镜像引用：$IMAGE_REF"
+    IMAGE_REF="$(copy_registry_image "$IMAGE_REPO:$IMAGE_TAG")" \
+      || die "copy-image 未返回官方仓库地址（镜像是否公网可拉取 / 商店网关是否可用？）"
     python3 - "$APP_DIR/packaging/lzc-manifest.yml" "$IMAGE_REF" <<'PY'
 import re, sys
 path, ref = sys.argv[1], sys.argv[2]
