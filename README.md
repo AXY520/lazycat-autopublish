@@ -57,20 +57,20 @@
 
 ## ⬇️ 最新 LPK 下载
 
-每次构建并通过冒烟后，LPK 都会上传到独立的 GitHub Release（标签 `<应用>-v<版本>`）；提交商店后本表自动刷新。**只想安装、不等商店审核时可直接下载。**
+每次构建并通过冒烟后，LPK 都会上传到独立的 GitHub Release（标签 `<应用>-v<版本>`）。下表把最新 Release 版本与**懒猫商店当前版本**逐行比对：✅ 商店已同步、⏳ 商店待更新（已提交、审核中）、📦 仅 Release。商店版本由定时 Action 每 6 小时自动查询刷新，审核一通过状态就会自己变。**只想安装、不等商店审核时可直接下载。**
 
 <!-- lpk-releases:begin -->
 
-| 应用 | 版本 | LPK |
-|---|---|---|
-| [anirss](apps/anirss) | 4.0.3 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.3/dev.libr.anirss-v4.0.3.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.3) |
-| [danmu-api](apps/danmu-api) | 1.22.3 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.3/cloud.lazycat.app.danmu-api-v1.22.3.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.3) |
-| [dbx](apps/dbx) | 0.6.80 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.80/cloud.lazycat.app.dbx-v0.6.80.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.80) |
-| [fluxdown](apps/fluxdown) | 0.6.14 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.14/cloud.lazycat.app.fluxdown-v0.6.14.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.14) |
-| [ipadown](apps/ipadown) | 0.6.32 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
-| [misakadanmu](apps/misakadanmu) | 2.9.5 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.5) |
-| [prowlarr](apps/prowlarr) | 3.1.0-5799 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/prowlarr-v3.1.0-5799) |
-| [qbittorrent](apps/qbittorrent) | 5.4.3 | [下载](https://github.com/443/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/443/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
+| 应用 | 最新版本 | 商店版本 | 状态 | LPK |
+|---|---|---|---|---|
+| [anirss](apps/anirss) | 4.0.3 | [3.3.8 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.3/dev.libr.anirss-v4.0.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.3) |
+| [danmu-api](apps/danmu-api) | 1.22.3 | [1.22.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.3/cloud.lazycat.app.danmu-api-v1.22.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.3) |
+| [dbx](apps/dbx) | 0.6.80 | [0.6.79 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.80/cloud.lazycat.app.dbx-v0.6.80.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.80) |
+| [fluxdown](apps/fluxdown) | 0.6.14 | [0.6.14 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.fluxdown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.14/cloud.lazycat.app.fluxdown-v0.6.14.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.14) |
+| [ipadown](apps/ipadown) | 0.6.32 | [0.6.32 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
+| [misakadanmu](apps/misakadanmu) | 2.9.5 | — | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.5) |
+| [prowlarr](apps/prowlarr) | 3.1.0-5799 | [1.30.2-patch2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v3.1.0-5799) |
+| [qbittorrent](apps/qbittorrent) | 5.4.3 | [5.4.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
 
 <!-- lpk-releases:end -->
 
