@@ -387,6 +387,8 @@ fi
 # 商店审核可能延迟/失败，Release 是用户拿到 LPK 的另一条稳定通道；
 # 先上传 Release 再提交商店，保证不会出现「商店有包、仓库没包」。
 RELEASED_TAG=""
+LPK_SHA256=""
+LPK_SIZE=""
 if [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ] && command -v gh >/dev/null 2>&1; then
   CH_ZH="$(plan_get changelog_zh)"
   release_tag="$APP-v$PKG_VERSION"
@@ -415,6 +417,8 @@ if [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ] && command -v gh >/dev/null 2>&1; the
   gh release view "$release_tag" --repo "$REPO_SLUG" --json url --jq .url 2>/dev/null \
     | sed 's/^/[sync] Release: /' >&2 || true
   RELEASED_TAG="$release_tag"
+  LPK_SHA256="$(sha256sum "$LPK" | awk '{print $1}')"
+  LPK_SIZE="$(stat -c %s "$LPK")"
 else
   log "未配置 GH_TOKEN/GITHUB_TOKEN 或缺少 gh：跳过 GitHub Release 上传"
 fi
@@ -487,21 +491,26 @@ else
   log "发布提交成功：$PKG_ID $PKG_VERSION（等待商店审核）"
 fi
 
-# ── 9. 状态落盘 + README + 推送 ──
-python3 - "$STATE" "$TAG" "$PKG_VERSION" "$RELEASED_TAG" "$LAST_ACTION" <<'PY'
+# ── 9. 状态落盘 + README + releases.json + 推送 ──
+python3 - "$STATE" "$TAG" "$PKG_VERSION" "$RELEASED_TAG" "$LAST_ACTION" "$LPK_SHA256" "$LPK_SIZE" <<'PY'
 import json, sys
-p, t, v, release, action = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
+p, t, v, release, action, sha, size = sys.argv[1:8]
 s = json.load(open(p))
 s["lastSeenTag"] = t
 s["publishedVersion"] = v
 s["lastAction"] = action
 if release:
     s["releaseTag"] = release
+    if sha:
+        s["releaseSha256"] = sha
+    if size:
+        s["releaseSize"] = int(size)
 json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
 open(p, "a").write("\n")
 PY
 python3 "$ROOT/scripts/update_readme.py" || die "README 更新失败"
-git -C "$ROOT" add "$STATE" "$APP_DIR/packaging" "$ROOT/README.md"
+python3 "$ROOT/scripts/update_releases_json.py" || die "releases.json 更新失败"
+git -C "$ROOT" add "$STATE" "$APP_DIR/packaging" "$ROOT/README.md" "$ROOT/releases.json"
 git -C "$ROOT" -c user.name="github-actions[bot]" \
   -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
   commit -q -m "chore($APP): 发布 $PKG_ID $PKG_VERSION（上游 $TAG）" || true

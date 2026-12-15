@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-15T03:21:25Z",
+  "apps": [
+    {
+      "name": "misakadanmu",
+      "packageId": "peterpig.lzcapp.misakadanmu",
+      "version": "2.9.5",
+      "upstreamTag": "v2.9.5",
+      "releaseTag": "misakadanmu-v2.9.5",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk",
+      "lpkSha256": "8aa5a34c7fe62f4c8c28743a39a64bd3bef4ca2278f82d47c0a5fa7be9a5c84f",
+      "lpkSize": 25600,
+      "arch": "amd64"
+    },
+    {
+      "name": "moviepilot",
+      "packageId": "org.moviepilot.lazycat",
+      "version": "3.3.4",
+      "upstreamTag": "v3.3.4",
+      "releaseTag": "moviepilot-v3.3.4",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/moviepilot-v3.3.4/MoviePilot-3.3.4-linux-amd64.lpk",
+      "lpkSha256": "0111b05d4385a0d615c1a38657fa7b806c11dcf192ce9a465b1753624d6ee941",
+      "lpkSize": 25088,
+      "arch": "amd64"
+    },
+    {
+      "name": "prowlarr",
+      "packageId": "cloud.lazycat.app.prowlarr",
+      "version": "3.1.0-5799",
+      "upstreamTag": "v3.1.0.5799",
+      "releaseTag": "prowlarr-v3.1.0-5799",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk",
+      "lpkSha256": "b2c9c3950bf2f7646428356aed19ee54cceaa57aa9f3a1aeaab7d444092e305d",
+      "lpkSize": 60928,
+      "arch": "amd64"
+    }
+  ]
+}

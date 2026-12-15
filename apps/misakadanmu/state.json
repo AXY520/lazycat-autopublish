@@ -2,5 +2,7 @@
   "lastSeenTag": "v2.9.5",
   "publishedVersion": "2.9.5",
   "lastAction": "publish",
-  "releaseTag": "misakadanmu-v2.9.5"
+  "releaseTag": "misakadanmu-v2.9.5",
+  "releaseSha256": "8aa5a34c7fe62f4c8c28743a39a64bd3bef4ca2278f82d47c0a5fa7be9a5c84f",
+  "releaseSize": 25600
 }

@@ -19,7 +19,7 @@ permissions:
   contents: write # 发布后把各应用状态提交回仓库
 
 concurrency:
-  group: lazycat-store-publish
+  group: lazycat-autopublish-publish
   cancel-in-progress: false
 
 jobs:

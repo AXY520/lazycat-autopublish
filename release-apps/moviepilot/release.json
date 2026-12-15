@@ -1,0 +1,10 @@
+{
+  "name": "moviepilot",
+  "packageId": "org.moviepilot.lazycat",
+  "version": "3.3.4",
+  "upstreamTag": "v3.3.4",
+  "releaseTag": "moviepilot-v3.3.4",
+  "asset": "MoviePilot-3.3.4-linux-amd64.lpk",
+  "lpkSha256": "0111b05d4385a0d615c1a38657fa7b806c11dcf192ce9a465b1753624d6ee941",
+  "lpkSize": 25088
+}

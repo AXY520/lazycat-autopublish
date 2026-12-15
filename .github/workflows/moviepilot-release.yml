@@ -9,12 +9,13 @@ on:
     paths:
       - .github/workflows/moviepilot-release.yml
       - release-apps/moviepilot/**
+      - '!release-apps/moviepilot/release.json'
 
 permissions:
   contents: write
 
 concurrency:
-  group: moviepilot-release
+  group: lazycat-autopublish-publish
   cancel-in-progress: false
 
 jobs:
@@ -145,14 +146,52 @@ jobs:
           download="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" | jq -er --arg tag "$TAG" --arg asset "$ASSET" '
             select(.tag_name == $tag) | .assets[]
             | select(.name == $asset and .state == "uploaded" and .size > 0)
-            | [.browser_download_url, .digest] | @tsv')"
-          IFS=$'\t' read -r url digest <<< "$download"
+            | [.browser_download_url, .digest, (.size | tostring)] | @tsv')"
+          IFS=$'\t' read -r url digest size <<< "$download"
           [[ "$url" == "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET" ]]
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          [[ "$size" =~ ^[0-9]+$ ]] && [ "$size" -gt 0 ]
           file="$RUNNER_TEMP/moviepilot-release-check.lpk"
           curl -fsSL --retry 3 --max-time 30 "$url" -o "$file"
           printf '%s  %s\n' "${digest#sha256:}" "$file" | sha256sum -c -
-          printf 'url=%s\nsha256=%s\n' "$url" "${digest#sha256:}" >> "$GITHUB_OUTPUT"
+          printf 'url=%s\nsha256=%s\nsize=%s\n' "$url" "${digest#sha256:}" "$size" >> "$GITHUB_OUTPUT"
+
+      - name: Update releases.json
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          ASSET: ${{ steps.plan.outputs.asset }}
+          LPK_SHA256: ${{ steps.published.outputs.sha256 }}
+          LPK_SIZE: ${{ steps.published.outputs.size }}
+        run: |
+          set -euo pipefail
+          python3 - "$VERSION" "$TAG" "$ASSET" "$LPK_SHA256" "$LPK_SIZE" <<'PY'
+          import json, pathlib, sys
+          version, tag, asset, sha, size = sys.argv[1:6]
+          meta = {
+              "name": "moviepilot",
+              "packageId": "org.moviepilot.lazycat",
+              "version": version,
+              "upstreamTag": f"v{version}",
+              "releaseTag": tag,
+              "asset": asset,
+              "lpkSha256": sha,
+              "lpkSize": int(size),
+          }
+          pathlib.Path("release-apps/moviepilot/release.json").write_text(
+              json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+          python3 scripts/update_releases_json.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release-apps/moviepilot/release.json releases.json
+          if git diff --cached --quiet; then
+            echo "releases.json 无需提交"
+            exit 0
+          fi
+          git commit -q -m "chore(moviepilot): 发布 $VERSION 元数据"
+          git push -q
 
       - name: Update MoviePilot in the community store
         id: community

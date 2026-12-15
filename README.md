@@ -39,6 +39,14 @@
 
 <!-- lpk-releases:end -->
 
+## 非商店应用发布清单（releases.json）
+
+只构建 Release、不提交商店的应用（`SKIP_STORE_PUBLISH=1`，以及独立的 MoviePilot）会自动汇总到仓库根目录的 [releases.json](releases.json)，供其他软件拉取最新 LPK：
+
+- 地址：`https://raw.githubusercontent.com/AXY520/lazycat-autopublish/main/releases.json`
+- 字段：`name` / `packageId` / `version` / `upstreamTag` / `releaseTag` / `lpkUrl` / `lpkSha256` / `lpkSize` / `arch`
+- 由 `scripts/update_releases_json.py` 在发布后自动刷新；内容不变时不会改写文件
+
 ## MoviePilot 的 GitHub Release
 
 [MoviePilot](release-apps/moviepilot) 由独立的 `MoviePilot LPK Release` 工作流跟踪[上游稳定版](https://github.com/jxxghp/MoviePilot/releases/latest)。每 6 小时检查一次，也可在 Actions 手动触发。工作流按摘要把 amd64 镜像复制到懒猫官方仓库，验证空缓存启动，然后把小体积 LPK 发布到 `moviepilot-v版本号` 标签并更新 [Latest Release](https://github.com/AXY520/lazycat-autopublish/releases/latest)。

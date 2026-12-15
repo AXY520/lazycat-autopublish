@@ -2,5 +2,7 @@
   "lastSeenTag": "v3.1.0.5799",
   "publishedVersion": "3.1.0-5799",
   "lastAction": "release-only",
-  "releaseTag": "prowlarr-v3.1.0-5799"
+  "releaseTag": "prowlarr-v3.1.0-5799",
+  "releaseSha256": "b2c9c3950bf2f7646428356aed19ee54cceaa57aa9f3a1aeaab7d444092e305d",
+  "releaseSize": 60928
 }
