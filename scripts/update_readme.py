@@ -3,8 +3,9 @@
 
 发布流程在把 LPK 上传 GitHub Release 后调用；另有定时 workflow
 （readme-store-status.yml）每 6 小时调用一次，让商店审核通过后的状态
-也能自动刷新。只列出 state.json 里带 releaseTag 的应用——没有 release
-的条目不展示，避免生成 404 链接。
+也能自动刷新。所有 apps/ 下的应用都列出：已发布 Release 的给下载链接；
+刚接入、还没跑过首轮流水线的（state.json 无 releaseTag）显示
+「⏳ 待首轮构建」，版本取 packaging/package.yml，LPK 列留空不生成 404 链接。
 
 商店版本从详情页 SSR HTML 的「最新版本」字段解析。查询失败（网络抖动、
 页面改版）时保留 README 里上一版的商店版本与状态，避免把好数据刷成
@@ -145,11 +146,28 @@ def main() -> None:
         version = str(state.get("publishedVersion") or "")
         tag = str(state.get("releaseTag") or "")
         pkg_id = env.get("PKG_ID", "")
-        if not version or not tag or not pkg_id:
+        if not pkg_id:
             continue
-        asset = f"{pkg_id}-v{version}.lpk"
-        download = f"https://github.com/{slug}/releases/download/{tag}/{asset}"
-        release = f"https://github.com/{slug}/releases/tag/{tag}"
+        if not tag:
+            # 刚接入未首发：版本以 package.yml 为准（计划版本）
+            pkg_yml = app_dir / "packaging" / "package.yml"
+            if pkg_yml.is_file():
+                m = re.search(
+                    r'^version:\s*"?([^"\s]+)"?',
+                    pkg_yml.read_text(encoding="utf-8"),
+                    re.M,
+                )
+                if m:
+                    version = m.group(1)
+        if not version:
+            continue
+        if tag:
+            asset = f"{pkg_id}-v{version}.lpk"
+            download = f"https://github.com/{slug}/releases/download/{tag}/{asset}"
+            release = f"https://github.com/{slug}/releases/tag/{tag}"
+            lpk_cell = f"[下载]({download}) · [Release]({release})"
+        else:
+            lpk_cell = "—"
 
         store_version = fetch_store_version(pkg_id)
         if store_version is None:
@@ -166,10 +184,11 @@ def main() -> None:
             store_cell = "—"
             status = store_status(version, "", env.get("SKIP_STORE_PUBLISH") == "1")
 
+        if not tag:
+            status = "⏳ 待首轮构建"
         rows.append(
             f"| [{app_dir.name}](apps/{app_dir.name}) | {version} | "
-            f"{store_cell} | {status} | "
-            f"[下载]({download}) · [Release]({release}) |"
+            f"{store_cell} | {status} | {lpk_cell} |"
         )
 
     block = "\n".join(
