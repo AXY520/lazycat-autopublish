@@ -74,7 +74,7 @@ jobs:
 
           接入提交：${commit_url}
 
-          下一轮定时流水线（每 6 小时）会构建、冒烟并提交懒猫商店；之后上游有新 release 会自动跟进。首发结果以商店页面和仓库 \`apps/${apps}/state.json\` 为准。
+          下一轮定时流水线（每 6 小时）会构建、冒烟并发布 GitHub Release。商店推送默认不开启，等待维护者手动把发布账号加入该应用协作者后开启；开启后上游有新 release 会自动跟进商店。进度以仓库 \`apps/${apps}/state.json\` 为准。
 
           ${marker}
           EOF
