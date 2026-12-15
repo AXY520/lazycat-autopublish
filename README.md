@@ -69,7 +69,7 @@
 
 | 应用 | 最新版本 | 商店版本 | 状态 | LPK |
 |---|---|---|---|---|
-| [anirss](apps/anirss) | 4.0.3 | [3.3.8 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.3/dev.libr.anirss-v4.0.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.3) |
+| [anirss](apps/anirss) | 4.0.5 | [3.3.8 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.5/dev.libr.anirss-v4.0.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.5) |
 | [danmu-api](apps/danmu-api) | 1.22.3 | [1.22.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.3/cloud.lazycat.app.danmu-api-v1.22.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.3) |
 | [dbx](apps/dbx) | 0.6.80 | [0.6.79 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.80/cloud.lazycat.app.dbx-v0.6.80.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.80) |
 | [fluxdown](apps/fluxdown) | 0.6.14 | [0.6.14 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.fluxdown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.14/cloud.lazycat.app.fluxdown-v0.6.14.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.14) |

@@ -1,6 +1,8 @@
 {
-  "lastSeenTag": "v4.0.3",
-  "publishedVersion": "4.0.3",
+  "lastSeenTag": "v4.0.5",
+  "publishedVersion": "4.0.5",
   "lastAction": "publish",
-  "releaseTag": "anirss-v4.0.3"
+  "releaseTag": "anirss-v4.0.5",
+  "releaseSha256": "2414cefd4246c3a54eeed7dc39c809d133a6cb7648d8007b1533f85c96704215",
+  "releaseSize": 136704
 }
