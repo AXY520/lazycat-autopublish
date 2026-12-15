@@ -9,7 +9,7 @@
 <br>
 
 [![自动发布流水线](https://img.shields.io/github/actions/workflow/status/AXY520/lazycat-autopublish/auto-publish.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=AUTO%20PUBLISH)](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml)
-[![应用数量](https://img.shields.io/badge/APPS-9%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
+[![应用数量](https://img.shields.io/badge/APPS-10%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
 [![巡检周期](https://img.shields.io/badge/SCHEDULE-EVERY%206%20HOURS-22c55e?style=for-the-badge&logo=clockify&logoColor=white)](#-流水线)
 [![最新 Release](https://img.shields.io/github/v/release/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=LATEST%20RELEASE&color=a855f7)](https://github.com/AXY520/lazycat-autopublish/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=STARS&color=f59e0b)](https://github.com/AXY520/lazycat-autopublish/stargazers)
@@ -55,6 +55,7 @@
 | | [ipadown](apps/ipadown) | [majd/ipatool](https://github.com/majd/ipatool) | [`cloud.lazycat.app.ipadown ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | 登录 Apple ID 下载 App Store 历史版本 IPA | 🏪 商店 |
 | <img src="apps/prowlarr/packaging/icon.png" width="28"> | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | [`cloud.lazycat.app.prowlarr ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 索引器管理器 / 代理（LinuxServer 镜像） | 📦 仅 Release |
 | <img src="apps/misakadanmu/packaging/icon.png" width="28"> | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务 | 📦 仅 Release |
+| <img src="apps/radarr/packaging/icon.png" width="28"> | [radarr](apps/radarr) | [Radarr/Radarr](https://github.com/Radarr/Radarr) | [`cloud.lazycat.app.radarr ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.radarr) | 电影自动搜索与管理 | 📦 仅 Release |
 | <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | [`cloud.lazycat.app.plane ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 项目管理工具（上游社区版） | 🚧 接入中 |
 | | [moviepilot](release-apps/moviepilot) | [jxxghp/MoviePilot](https://github.com/jxxghp/MoviePilot) | `org.moviepilot.lazycat` | 影视自动化管理（独立工作流） | 📦 仅 Release |
 

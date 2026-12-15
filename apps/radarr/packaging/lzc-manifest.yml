@@ -1,0 +1,30 @@
+application:
+  subdomain: radarr
+  multi_instance: false
+  routes:
+    - /=http://server.cloud.lazycat.app.radarr.lzcapp:7878
+
+services:
+  server:
+    # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
+    image: lscr.io/linuxserver/radarr:version-7.0.3.10918
+    binds:
+      # 旧包（商店 v0.0.3）路径保持不变：旧 home 挂到 /data，配置在 /lzcapp/var/conf
+      - /lzcapp/run/mnt/home:/data
+      - /lzcapp/var/conf:/config
+    environment:
+      # 与旧包一致，避免升级后 /config 文件属主变化
+      - PUID=0
+      - PGID=0
+      - UMASK=002
+      - TZ=Asia/Shanghai
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7878/ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+# 旧包绑定 /lzcapp/run/mnt/home，保留对旧 home 的兼容访问
+ext_config:
+  enable_document_access: true

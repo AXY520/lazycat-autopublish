@@ -1,0 +1,32 @@
+package: cloud.lazycat.app.radarr
+version: "7.0.3-10918"
+name: Radarr
+description: >-
+  Radarr 是 Sonarr 的一个分支，可以像 CouchPotato 一样自动搜索、下载和管理电影，
+  与下载客户端和索引器集成，统一管理电影库。
+author: Radarr
+license: GPL-3.0
+homepage: https://github.com/Radarr/Radarr
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: Radarr
+    description: >-
+      Radarr 是 Sonarr 的一个分支，可以像 CouchPotato 一样自动搜索、下载和管理电影，
+      与下载客户端和索引器集成，统一管理电影库。
+  en-US:
+    name: Radarr
+    description: >-
+      Radarr is a fork of Sonarr that automatically searches, downloads and
+      manages movies like CouchPotato, integrating with download clients and
+      indexers to manage your movie library in one place.
+
+permissions:
+  required:
+    - net.internet
+    - document.read
+    - document.write
+  optional:
+    - net.lan
