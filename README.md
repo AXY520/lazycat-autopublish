@@ -42,15 +42,15 @@
 
 | | 应用 | 上游 | 商店包 id | 说明 | 状态 |
 |---|---|---|---|---|---|
-| <img src="apps/fluxdown/packaging/icon.png" width="28"> | [fluxdown](apps/fluxdown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) | `cloud.lazycat.app.fluxdown` | 多协议下载管理器 | 🏪 商店 |
-| <img src="apps/qbittorrent/packaging/icon.png" width="28"> | [qbittorrent](apps/qbittorrent) | [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent) | `cloud.lazycat.app.qbittorrent` | BitTorrent 客户端（LinuxServer 镜像） | 🏪 商店 |
-| <img src="apps/anirss/packaging/icon.png" width="28"> | [anirss](apps/anirss) | [wushuo894/ani-rss](https://github.com/wushuo894/ani-rss) | `dev.libr.anirss` | 自动追番 / RSS 下载 | 🏪 商店 |
-| <img src="apps/dbx/packaging/icon.png" width="28"> | [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | `cloud.lazycat.app.dbx` | 轻量级多数据库工作台 | 🏪 商店 |
-| <img src="apps/danmu-api/packaging/icon.png" width="28"> | [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | `cloud.lazycat.app.danmu-api` | LogVar 弹幕 API | 🏪 商店 |
-| | [ipadown](apps/ipadown) | [majd/ipatool](https://github.com/majd/ipatool) | `cloud.lazycat.app.ipadown` | 登录 Apple ID 下载 App Store 历史版本 IPA | 🏪 商店 |
-| <img src="apps/prowlarr/packaging/icon.png" width="28"> | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | `cloud.lazycat.app.prowlarr` | 索引器管理器 / 代理（LinuxServer 镜像） | 📦 仅 Release |
+| <img src="apps/fluxdown/packaging/icon.png" width="28"> | [fluxdown](apps/fluxdown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) | [`cloud.lazycat.app.fluxdown ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.fluxdown) | 多协议下载管理器 | 🏪 商店 |
+| <img src="apps/qbittorrent/packaging/icon.png" width="28"> | [qbittorrent](apps/qbittorrent) | [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent) | [`cloud.lazycat.app.qbittorrent ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | BitTorrent 客户端（LinuxServer 镜像） | 🏪 商店 |
+| <img src="apps/anirss/packaging/icon.png" width="28"> | [anirss](apps/anirss) | [wushuo894/ani-rss](https://github.com/wushuo894/ani-rss) | [`dev.libr.anirss ↗`](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | 自动追番 / RSS 下载 | 🏪 商店 |
+| <img src="apps/dbx/packaging/icon.png" width="28"> | [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | [`cloud.lazycat.app.dbx ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | 轻量级多数据库工作台 | 🏪 商店 |
+| <img src="apps/danmu-api/packaging/icon.png" width="28"> | [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | [`cloud.lazycat.app.danmu-api ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | LogVar 弹幕 API | 🏪 商店 |
+| | [ipadown](apps/ipadown) | [majd/ipatool](https://github.com/majd/ipatool) | [`cloud.lazycat.app.ipadown ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | 登录 Apple ID 下载 App Store 历史版本 IPA | 🏪 商店 |
+| <img src="apps/prowlarr/packaging/icon.png" width="28"> | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | [`cloud.lazycat.app.prowlarr ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 索引器管理器 / 代理（LinuxServer 镜像） | 📦 仅 Release |
 | <img src="apps/misakadanmu/packaging/icon.png" width="28"> | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务 | 📦 仅 Release |
-| <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | `cloud.lazycat.app.plane` | 项目管理工具（上游社区版） | 🚧 接入中 |
+| <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | [`cloud.lazycat.app.plane ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 项目管理工具（上游社区版） | 🚧 接入中 |
 | | [moviepilot](release-apps/moviepilot) | [jxxghp/MoviePilot](https://github.com/jxxghp/MoviePilot) | `org.moviepilot.lazycat` | 影视自动化管理（独立工作流） | 📦 仅 Release |
 
 各应用的版本映射小技巧（tag 前缀、包版本独立递增、四段版本映射等）写在各自的 `app.env` 与 [AGENTS.md](AGENTS.md) 里。
