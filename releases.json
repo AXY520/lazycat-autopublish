@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T03:21:25Z",
+  "updatedAt": "2026-12-15T14:21:16Z",
   "apps": [
     {
       "name": "misakadanmu",
@@ -33,6 +33,17 @@
       "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk",
       "lpkSha256": "b2c9c3950bf2f7646428356aed19ee54cceaa57aa9f3a1aeaab7d444092e305d",
       "lpkSize": 60928,
+      "arch": "amd64"
+    },
+    {
+      "name": "radarr",
+      "packageId": "cloud.lazycat.app.radarr",
+      "version": "7.0.3-10918",
+      "upstreamTag": "v7.0.3.10918",
+      "releaseTag": "radarr-v7.0.3-10918",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/radarr-v7.0.3-10918/cloud.lazycat.app.radarr-v7.0.3-10918.lpk",
+      "lpkSha256": "a7c802b89bd7e0101d2d0e974233fa1944c5a64670ca77c56f91137c79aeb483",
+      "lpkSize": 11264,
       "arch": "amd64"
     }
   ]

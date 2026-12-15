@@ -1,4 +1,8 @@
 {
-  "lastSeenTag": "",
-  "publishedVersion": "0.0.3"
+  "lastSeenTag": "v7.0.3.10918",
+  "publishedVersion": "7.0.3-10918",
+  "lastAction": "release-only",
+  "releaseTag": "radarr-v7.0.3-10918",
+  "releaseSha256": "a7c802b89bd7e0101d2d0e974233fa1944c5a64670ca77c56f91137c79aeb483",
+  "releaseSize": 11264
 }
