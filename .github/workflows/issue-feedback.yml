@@ -1,0 +1,84 @@
+name: issue-feedback
+
+# 新应用接入提交到 main 后，自动回复提交信息里引用的 issue（Refs #<编号>）。
+# 用仓库自己的 GITHUB_TOKEN 评论，不依赖任何外部授权。
+# 只在 apps/ 有变更且提交信息带 Refs #<编号> 时触发；流水线回写 state 的提交
+# 不带 Refs 引用，不会重复评论。同一提交重复运行时靠评论里的标记去重。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: issue-feedback-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Comment on referenced issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          COMMITS_JSON: ${{ toJson(github.event.commits) }}
+        run: |
+          set -euo pipefail
+
+          # 从本次 push 的提交信息里提取 Refs #<编号>
+          issues=$(printf '%s' "$COMMITS_JSON" \
+            | grep -oiE 'refs[[:space:]]+#[0-9]+' \
+            | grep -oE '[0-9]+' | sort -u || true)
+          if [ -z "$issues" ]; then
+            echo "No Refs #<issue> in commit messages, nothing to do."
+            exit 0
+          fi
+
+          # 本次变更涉及的应用目录
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            changed=$(git diff-tree --no-commit-id --name-only -r "$AFTER_SHA")
+          else
+            changed=$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA")
+          fi
+          apps=$(printf '%s\n' "$changed" \
+            | sed -nE 's#^apps/([^/]+)/.*#\1#p' | sort -u | paste -sd '、' -)
+          if [ -z "$apps" ]; then
+            echo "No apps/ changes, nothing to do."
+            exit 0
+          fi
+
+          marker="<!-- issue-feedback:$AFTER_SHA -->"
+          commit_url="https://github.com/${GITHUB_REPOSITORY}/commit/${AFTER_SHA}"
+
+          for n in $issues; do
+            # 去重：同一提交已经评论过就跳过
+            if gh issue view "$n" --json comments \
+                 --jq '.comments[].body' | grep -qF "$marker"; then
+              echo "Issue #$n already commented for $AFTER_SHA, skip."
+              continue
+            fi
+            body=$(cat <<EOF
+          已接入自动更新：**${apps}**
+
+          接入提交：${commit_url}
+
+          下一轮定时流水线（每 6 小时）会构建、冒烟并提交懒猫商店；之后上游有新 release 会自动跟进。首发结果以商店页面和仓库 \`apps/${apps}/state.json\` 为准。
+
+          ${marker}
+          EOF
+          )
+            gh issue comment "$n" --body "$body"
+            echo "Commented on issue #$n."
+          done
