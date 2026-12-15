@@ -1,18 +1,24 @@
 <div align="center">
 
-# 🐱 lazycat-autopublish
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=lazycat-autopublish&fontSize=52&fontColor=ffffff&fontAlignY=38&desc=%E6%87%92%E7%8C%AB%E5%BE%AE%E6%9C%8D%E5%95%86%E5%BA%97%20%C2%B7%20%E8%87%AA%E5%8A%A8%E5%8F%91%E5%B8%83%E5%90%88%E9%9B%86&descSize=18&descAlignY=58&animation=fadeIn" width="100%" alt="lazycat-autopublish">
 
-**懒猫微服商店自动发布合集**
+<a href="https://github.com/AXY520/lazycat-autopublish">
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=20&pause=900&color=38BDF8&center=true&vCenter=true&width=720&lines=%E8%87%AA%E5%8A%A8%E8%B7%9F%E8%BF%9B%E4%B8%8A%E6%B8%B8+Release%EF%BC%8C%E6%97%A0%E9%9C%80%E4%BA%BA%E5%B7%A5%E5%AE%88%E5%80%99;%E6%9E%84%E5%BB%BA+LPK+%C2%B7+%E5%86%92%E7%83%9F%E6%B5%8B%E8%AF%95+%C2%B7+%E6%8F%90%E4%BA%A4%E5%95%86%E5%BA%97%E5%AE%A1%E6%A0%B8;%E6%AF%8F+6+%E5%B0%8F%E6%97%B6%E5%B7%A1%E6%A3%80%E4%B8%80%E8%BD%AE%EF%BC%8C%E5%A4%B1%E8%B4%A5%E8%87%AA%E5%8A%A8%E9%87%8D%E8%AF%95" alt="自动跟进上游 Release，构建 LPK、冒烟测试、提交商店审核">
+</a>
 
-为没有上游仓库权限的应用自动跟进新版本：<br>
-上游发版 → 构建 LPK → 冒烟测试 → 上传 Release → 提交商店审核，全程无人值守。
+<br>
 
-[![自动发布流水线](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml/badge.svg)](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml)
-[![应用数量](https://img.shields.io/badge/apps-9%20%2B%20MoviePilot-blue)](#-应用索引)
-[![巡检周期](https://img.shields.io/badge/schedule-every%206%20hours-green)](#-流水线)
-[![最新 Release](https://img.shields.io/github/v/release/AXY520/lazycat-autopublish?label=latest%20release)](https://github.com/AXY520/lazycat-autopublish/releases/latest)
+[![自动发布流水线](https://img.shields.io/github/actions/workflow/status/AXY520/lazycat-autopublish/auto-publish.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=AUTO%20PUBLISH)](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml)
+[![应用数量](https://img.shields.io/badge/APPS-9%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
+[![巡检周期](https://img.shields.io/badge/SCHEDULE-EVERY%206%20HOURS-22c55e?style=for-the-badge&logo=clockify&logoColor=white)](#-流水线)
+[![最新 Release](https://img.shields.io/github/v/release/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=LATEST%20RELEASE&color=a855f7)](https://github.com/AXY520/lazycat-autopublish/releases/latest)
+[![Stars](https://img.shields.io/github/stars/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=STARS&color=f59e0b)](https://github.com/AXY520/lazycat-autopublish/stargazers)
 
-[应用索引](#-应用索引) · [最新 LPK 下载](#️-最新-lpk-下载) · [流水线](#-流水线) · [新增应用](#-新增一个应用) · [进阶细节](#-进阶细节)
+<img src="https://skillicons.dev/icons?i=githubactions,docker,python,bash,linux&theme=dark" alt="GitHub Actions · Docker · Python · Bash · Linux">
+
+<br>
+
+[📦 应用索引](#-应用索引) · [⬇️ 最新 LPK 下载](#️-最新-lpk-下载) · [🔄 流水线](#-流水线) · [🛠 新增应用](#-新增一个应用) · [📚 进阶细节](#-进阶细节)
 
 </div>
 
@@ -73,6 +79,7 @@
 每 6 小时自动运行，也可在 Actions 手动 dispatch（指定单个应用 / 强制重走发布）。
 
 ```mermaid
+%%{init: {'theme':'dark','themeVariables':{'primaryColor':'#0f2027','primaryTextColor':'#e2e8f0','primaryBorderColor':'#38bdf8','lineColor':'#38bdf8','fontFamily':'monospace'}}}%%
 flowchart LR
     A[上游 release] --> B[plan.py<br/>门控 + 更新日志]
     B --> C[copy-image<br/>镜像进官方仓库]
@@ -244,10 +251,24 @@ GH_TOKEN=<token> scripts/sync.sh <应用名>
 
 </details>
 
+## 📊 仓库状态
+
+<div align="center">
+
+<a href="https://github.com/AXY520/lazycat-autopublish">
+<img src="https://github-readme-stats.vercel.app/api/pin/?username=AXY520&repo=lazycat-autopublish&theme=tokyonight&hide_border=true" alt="lazycat-autopublish 仓库卡片">
+</a>
+
+<img src="https://api.star-history.com/svg?repos=AXY520/lazycat-autopublish&type=Date&theme=dark" width="640" alt="Star History">
+
+</div>
+
 ---
 
 <div align="center">
 
 由 GitHub Actions 每 6 小时自动巡检发布 · 商店审核为人工审核，提交后请耐心等待
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer&animation=fadeIn" width="100%" alt="">
 
 </div>
