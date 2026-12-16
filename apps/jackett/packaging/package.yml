@@ -1,0 +1,23 @@
+package: cloud.lazycat.app.jackett
+version: "0.25.176"
+name: Jackett
+description: 对您最喜爱的 torrent trackers 的 API 支持
+author: Jackett
+license: https://choosealicense.com/licenses/gpl-2.0
+homepage: https://github.com/Jackett/Jackett
+min_os_version: "1.5.0"
+locales:
+  zh-CN:
+    name: Jackett
+    description: 'Jackett 是一款开源软件，它提供了 API 支持，可以让你在常见的种子搜索引擎和 tracker 之间进行搜索。
+
+      '
+  en-US:
+    name: Jackett
+    description: Jackett is open-source software that provides API support, allowing
+      you to search across common torrent search engines and trackers.
+permissions:
+  required:
+  - net.internet
+  optional:
+  - net.lan

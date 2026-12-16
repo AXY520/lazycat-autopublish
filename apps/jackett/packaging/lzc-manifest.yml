@@ -1,0 +1,15 @@
+application:
+  subdomain: jackett
+  public_path:
+  - /api/v2.0/indexers/
+  background_task: true
+  routes:
+  - /=http://server.cloud.lazycat.app.jackett.lzcapp:9117
+services:
+  server:
+    # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
+    image: linuxserver/jackett:0.25.176
+    user: root
+    binds:
+    - /lzcapp/var/home/.config:/config
+    - /lzcapp/var/jackett/blackhole:/downloads
