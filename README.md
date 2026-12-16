@@ -154,6 +154,8 @@ MoviePilot 配置放在 `release-apps/`。懒猫官方商店账号仅用于镜�
 4. 本地演练：`FORCE=1 DRY_RUN=1 scripts/sync.sh <应用名>`（DRY_RUN 不上传 Release、不发布）
 5. 提交推送即可 —— workflow 自动遍历 `apps/*/`，无需改任何公共文件
 
+> 🤖 **自动巡查 / 半自动接入**：提一个 [新应用接入 Issue](https://github.com/AXY520/lazycat-autopublish/issues/new?template=app-request.yml)，或用 `scripts/onboard.py` 的 `search-store` / `fetch-old-lpk` / `inspect-lpk` / `scaffold` / `check-compat` 子命令完成查商店旧版本、下载并分析旧 LPK、生成接入草稿和兼容性检查；完整流程与安全护栏见 [docs/ai-patrol.md](docs/ai-patrol.md)。
+>
 > 🤖 用 AI agent 接入时，让它先读 [AGENTS.md](AGENTS.md)：里面有找包 id、分析旧 LPK、平滑升级检查清单等完整流程。
 
 ## 📚 进阶细节
@@ -248,7 +250,7 @@ GH_TOKEN=<token> scripts/sync.sh <应用名>
 - **`SKIP_STORE_PUBLISH=1`**：只构建 + 上传 GitHub Release，不提交商店。用于商店发布权限尚未解决的应用（如 prowlarr）；权限恢复后删掉该行，并用 `FORCE=1` 补发商店。
 - **商店审核是人工的**：本流水线自动「提交审核」，不是自动上架。
 - **每个 LPK 都留 Release**：冒烟通过后先上传 `<应用>-v<版本>` Release，再提交商店；Release 上传失败会中止本轮（不落状态，下轮重试），避免出现「商店有包、仓库没包」。
-- **README 自动同步**：发布成功后 `scripts/update_readme.py` 刷新「最新 LPK 下载」表，与 state.json 一起提交回仓库。新应用没有 `releaseTag` 时不会出现在表里。
+- **README 自动同步**：发布成功后 `scripts/update_readme.py` 刷新「最新 LPK 下载」表，与 state.json 一起提交回仓库。刚接入、尚未首发的应用也会列出（没有 `releaseTag` 时显示「⏳ 待首轮构建」，不生成下载链接）。
 - **smoke 的官方镜像回退**：`registry.lazycat.cloud` 引用在 CI 上匿名拉取会 `pull access denied`（copy-image 后需要平台鉴权）。所有 registry 模式的 smoke 都先尝试官方引用，失败时回退到同内容的上游镜像（`$1:$IMAGE_TAG`），避免冒烟误报。
 - **lzc-cli 固定 2.0.10 并打补丁**：2.0.10 的 docker-save 解包器在 runner 上会随机截断 embed 层（同一 commit 每次坏的层不同，`verify_lpk.py` 报 diff_id 不符）。workflow 安装后跑 `scripts/patch_lzc_cli.py`，把解包换成 `tar.x` + 逐文件串行回调；升级 lzc-cli 前先确认上游已修复，否则同步调整补丁。
 - **带镜像的应用必须在 `lzc-build.yml` 写 `builder: local`**：CI runner 没有配对盒子，lzc-cli 默认的 `remote` builder 会立刻失败（`无法连接客户端自动判读盒子名称`）；registry 模式、没有 `images:` 的应用不受影响。

@@ -41,6 +41,21 @@ retry_cmd() {
 result() { log "RESULT: $*"; }
 die() { log "失败: $*"; result "失败：$*"; exit 1; }
 
+# 推送提交；远端被其他 workflow 更新时 rebase 后重试。
+push_commits() {
+  local i branch
+  branch="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)"
+  for i in 1 2 3; do
+    if git -C "$ROOT" push -q; then return 0; fi
+    if [ "$i" -lt 3 ]; then
+      log "推送失败（第 $i 次），rebase 远端后重试"
+      git -C "$ROOT" pull --rebase --autostash -q origin "$branch" || true
+      sleep $((i * 3))
+    fi
+  done
+  return 1
+}
+
 [ -n "$APP" ] || die "用法: scripts/sync.sh <应用名>"
 [ -f "$APP_DIR/app.env" ] || die "apps/$APP/app.env 不存在"
 # shellcheck source=/dev/null
@@ -95,13 +110,30 @@ ensure_store_login() {
 }
 
 # DRY_RUN：不论成功还是中途失败，退出时都还原脚本改动的文件。
+# 用临时备份而不是 git checkout，未跟踪的新应用（如刚接入的 apps/<app>/）也能还原。
+DRY_RUN_BACKUP=""
+prepare_dry_run_backup() {
+  [ "$DRY_RUN" = "1" ] || return 0
+  DRY_RUN_BACKUP="$(mktemp -d)"
+  cp -a "$STATE" "$DRY_RUN_BACKUP/state.json"
+  if [ -d "$APP_DIR/packaging" ]; then
+    cp -a "$APP_DIR/packaging" "$DRY_RUN_BACKUP/packaging"
+  fi
+}
 restore_dry_run() {
   [ "$DRY_RUN" = "1" ] || return 0
-  # 钩子可能改 Dockerfile 等任何打包文件，整个 packaging 一起还原
-  git -C "$ROOT" checkout -q -- "$STATE" "$APP_DIR/packaging" 2>/dev/null || true
+  if [ -n "${DRY_RUN_BACKUP:-}" ] && [ -d "$DRY_RUN_BACKUP" ]; then
+    cp -a "$DRY_RUN_BACKUP/state.json" "$STATE" 2>/dev/null || true
+    if [ -d "$DRY_RUN_BACKUP/packaging" ]; then
+      rm -rf "$APP_DIR/packaging"
+      cp -a "$DRY_RUN_BACKUP/packaging" "$APP_DIR/packaging"
+    fi
+    rm -rf "$DRY_RUN_BACKUP"
+  fi
   rm -f "$APP_DIR/.version"
 }
 trap restore_dry_run EXIT
+prepare_dry_run_backup
 
 # 导出给 plan.py 的 release 解析配置
 export MARKER_BEGIN="${MARKER_BEGIN:-}"
@@ -193,12 +225,12 @@ json.dump(s, open(p, "w"), ensure_ascii=False, indent=2)
 open(p, "a").write("\n")
 PY
   result "$TAG 无组件变更，跳过"
-  [ "$DRY_RUN" = "1" ] && { git -C "$ROOT" checkout -q -- "$STATE" || true; exit 0; }
+  if [ "$DRY_RUN" = "1" ]; then exit 0; fi
   git -C "$ROOT" add "$STATE"
   git -C "$ROOT" -c user.name="github-actions[bot]" \
     -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
     commit -q -m "chore($APP): 跳过 $TAG（无门控组件变更）"
-  git -C "$ROOT" push -q || die "状态推送失败"
+  push_commits || die "状态推送失败"
   exit 0
   ;;
 publish) ;;
@@ -232,18 +264,60 @@ esac
 # app.env 可用 IMAGE_TAG=latest 直接覆盖（上游只发布 latest、没有版本号 tag 时）。
 IMAGE_TAG="${IMAGE_TAG:-${IMAGE_TAG_PREFIX:-}${VERSION}}"
 
+# 发布前防降级：新包版本不得低于商店当前版本（查询失败时放行，不阻塞流水线）。
+guard_store_version() {
+  [ "${SKIP_STORE_PUBLISH:-0}" = "1" ] && return 0
+  [ "$DRY_RUN" = "1" ] && return 0
+  local msg rc=0
+  msg="$(python3 - "$PKG_ID" "$PKG_VERSION" <<'PY'
+import re, sys, urllib.request
+pkg, new = sys.argv[1:3]
+try:
+    req = urllib.request.Request(
+        f"https://lazycat.cloud/appstore/detail/{pkg}",
+        headers={"User-Agent": "lazycat-autopublish sync"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        html = resp.read().decode("utf-8", "replace")
+    m = re.search(r'最新版本</p><p class="value">([^<]+)</p>', html)
+    if not m:
+        raise SystemExit(0)
+    store = m.group(1).strip()
+    if store in ("", "-", "--"):
+        raise SystemExit(0)
+    def key(v):
+        core = v.strip().lstrip("vV").split("-")[0].split("+")[0]
+        return tuple(int(x) for x in re.findall(r"\d+", core)) or (0,)
+    if key(new) < key(store):
+        print(f"新包版本 {new} 低于商店当前版本 {store}")
+        raise SystemExit(2)
+except SystemExit:
+    raise
+except Exception:
+    raise SystemExit(0)
+PY
+)" || rc=$?
+  if [ "$rc" = 2 ]; then
+    die "$msg（如确需降级，请先手动处理商店版本）"
+  fi
+  return 0
+}
+guard_store_version
+
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
 copy_registry_image() {
-  local source="$1" ref i
+  local source="$1" output ref i
   log "复制镜像到懒猫官方仓库：$source"
   for i in 1 2 3 4; do
-    ref="$(lzc-cli appstore copy-image "$source" --arch amd64 2>&1 \
-      | grep -oE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' | tail -1 || true)"
-    if [ -n "$ref" ]; then
-      log "官方镜像引用：$ref"
-      printf '%s\n' "$ref"
-      return 0
+    if output="$(lzc-cli appstore copy-image "$source" --arch amd64 --trace-level quiet 2>&1)"; then
+      ref="$(grep -xE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' <<< "$output" | tail -1 || true)"
+      if [ -n "$ref" ]; then
+        log "官方镜像引用：$ref"
+        printf '%s\n' "$ref"
+        return 0
+      fi
     fi
+    printf '%s\n' "$output" | tail -5 >&2
     [ "$i" -lt 4 ] || break
     log "copy-image 未返回地址（第 $i 次），$((i * 20))s 后重试"
     sleep $((i * 20))
@@ -271,13 +345,26 @@ if [ -n "${REGISTRY_IMAGES[*]:-}" ]; then
       if [ "$DRY_RUN" != 1 ]; then
         digest_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$source_image")" \
           || die "无法读取 $source_image 的镜像摘要"
+        # Resolve a multi-platform index to its amd64 manifest before asking the store to copy it.
+        amd64_digest="$(docker buildx imagetools inspect --raw "$digest_ref" | jq -er '
+          if has("manifests") then
+            [.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64") | .digest]
+            | select(length == 1) | .[0]
+          else "" end
+        ')" || die "无法确定 $source_image 的 amd64 镜像摘要"
+        if [ -n "$amd64_digest" ]; then
+          digest_ref="${digest_ref%@*}@$amd64_digest"
+        fi
         image_ref="$(copy_registry_image "$digest_ref")" || die "镜像 $source_image 复制失败"
       fi
       copied_images["$source_image"]="$image_ref"
     fi
     service_refs+=("$service=${copied_images[$source_image]}")
   done
-  python3 - "$APP_DIR/packaging/lzc-manifest.yml" "${service_refs[@]}" <<'PY'
+  if [ "$DRY_RUN" = 1 ]; then
+    log "DRY_RUN：跳过 copy-image，沿用 manifest 里已有的镜像引用"
+  else
+    python3 - "$APP_DIR/packaging/lzc-manifest.yml" "${service_refs[@]}" <<'PY'
 import pathlib, re, sys
 
 path = pathlib.Path(sys.argv[1])
@@ -290,6 +377,7 @@ for entry in sys.argv[2:]:
         raise SystemExit(f"lzc-manifest.yml 中应有一个 {service}.image，实际找到 {matches} 个")
 path.write_text(text)
 PY
+  fi
 fi
 
 if [ -n "${IMAGE_REPO:-}" ]; then
@@ -373,7 +461,7 @@ fi
 # ── 6. 冒烟（apps/<应用名>/smoke.sh，可选；无上游镜像的应用传空镜像名） ──
 if [ -f "$APP_DIR/smoke.sh" ]; then
   log "冒烟检查 $APP v$PKG_VERSION"
-  IMAGE_TAG="$IMAGE_TAG" bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
+  DRY_RUN="$DRY_RUN" IMAGE_TAG="$IMAGE_TAG" bash "$APP_DIR/smoke.sh" "${IMAGE_REPO:-}" "$PKG_VERSION" || die "冒烟未通过"
   log "冒烟通过"
 fi
 
@@ -441,7 +529,9 @@ else
   publish_once() { # 透传给 lzc-cli
     lzc-cli appstore publish "$LPK" "$@" 2> "$PUBLISH_ERR"
   }
-  is_duplicate() { grep -qiE "存在|重复|exists|duplicate" "$PUBLISH_ERR"; }
+  is_duplicate() {
+    grep -qiE '版本[[:space:]]*(已)?[[:space:]]*(存在|重复|冲突)|version[^a-z0-9]{0,12}(already[ _-]?)?exists?|duplicate[ _-]?(version|release|package|pkg)' "$PUBLISH_ERR"
+  }
   # 商店前置网关（Tengine）偶发 502/503/超时，返回 HTML 而非 JSON。
   # 这类是上游临时故障，必须重试——曾因此整版漏发（2026-11-02 的 0.6.6）。
   is_transient() {
@@ -511,10 +601,12 @@ PY
 python3 "$ROOT/scripts/update_readme.py" || die "README 更新失败"
 python3 "$ROOT/scripts/update_releases_json.py" || die "releases.json 更新失败"
 git -C "$ROOT" add "$STATE" "$APP_DIR/packaging" "$ROOT/README.md" "$ROOT/releases.json"
-git -C "$ROOT" -c user.name="github-actions[bot]" \
-  -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-  commit -q -m "chore($APP): 发布 $PKG_ID $PKG_VERSION（上游 $TAG）" || true
-git -C "$ROOT" push -q || die "状态推送失败（商店已收包，下轮将命中「版本已存在」兜底）"
+if ! git -C "$ROOT" diff --cached --quiet; then
+  git -C "$ROOT" -c user.name="github-actions[bot]" \
+    -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+    commit -q -m "chore($APP): 发布 $PKG_ID $PKG_VERSION（上游 $TAG）"
+fi
+push_commits || die "状态推送失败（商店已收包，下轮将命中「版本已存在」兜底）"
 if [ "$LAST_ACTION" = "release-only" ]; then
   result "已上传 Release（$PKG_VERSION），跳过商店提交"
 else

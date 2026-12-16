@@ -1,0 +1,68 @@
+name: 新应用接入 / 自动更新请求
+description: 提交上游仓库，巡查流程会查懒猫商店旧版本、分析旧 LPK 并生成接入草稿
+title: "[app-request] "
+labels:
+  - app-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量填写上游仓库和懒猫商店信息。自动化流程只会生成草稿 PR / 分析结果，
+        合并与商店发布仍需维护者确认。
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: 请求类型
+      options:
+        - 新应用接入自动更新
+        - 已有应用版本 / 配置修正
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: app_name
+    attributes:
+      label: 应用名称
+      placeholder: 例如 qBittorrent / ANI-RSS
+    validations:
+      required: true
+
+  - type: input
+    id: upstream_repo
+    attributes:
+      label: 上游仓库 URL
+      description: 优先填写 GitHub 仓库地址；没有 GitHub 仓库时填写官方发布页
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: input
+    id: store_package
+    attributes:
+      label: 懒猫商店包 id 或详情页链接（可选）
+      description: 不确定可以留空，巡查会通过商店搜索接口查找候选包
+      placeholder: cloud.lazycat.app.xxx 或 https://lazycat.cloud/appstore/detail/cloud.lazycat.app.xxx
+
+  - type: input
+    id: old_version
+    attributes:
+      label: 已知旧版本 / 历史页链接（可选）
+      description: 如果你知道商店当前版本或历史版本页面，请贴在这里
+      placeholder: https://lazycat.cloud/appstore/history/cloud.lazycat.app.xxx
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明
+      description: 特殊登录方式、持久化目录、旧包定制补丁、镜像来源等
+      placeholder: 例如：旧包使用懒猫 OIDC 登录，或镜像只提供 latest tag
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认提交的是公开可访问的上游仓库/发布页，并同意自动化流程下载和分析旧 LPK 与上游镜像
+          required: true

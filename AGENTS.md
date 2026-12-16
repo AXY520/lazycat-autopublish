@@ -15,6 +15,10 @@ LPK），要求“把这个应用加入自动更新”。目标是把应用接�
 > 不要提交 `*.lpk`。不要提交 `pending-apps/`（本地暂存目录，已在
 > `.git/info/exclude` 忽略）。发布商店是远端副作用，用户没有明确要求时先构建/测试，
 > 发布前确认。
+>
+> 工具：`python3 scripts/onboard.py --help` 提供 `search-store` / `fetch-old-lpk` /
+> `inspect-lpk` / `scaffold` / `check-compat` 子命令，可把第 2、5 节的手工步骤自动化；
+> AI 巡查流程与安全护栏见 `docs/ai-patrol.md`，issue 模板在 `.github/ISSUE_TEMPLATE/app-request.yml`。
 
 ---
 
@@ -336,8 +340,9 @@ icon: ./icon.png
 }
 ```
 
-`releaseTag` 由 `sync.sh` 在上传 GitHub Release 后自动写入；`scripts/update_readme.py`
-只把带 `releaseTag` 的应用列进 README 的「最新 LPK 下载」表。新应用首次发布前没有这个字段。
+`releaseTag` 由 `sync.sh` 在上传 GitHub Release 后自动写入。`scripts/update_readme.py`
+会列出所有 `apps/` 下的应用：带 `releaseTag` 的给下载链接，首次发布前没有这个字段的
+显示「⏳ 待首轮构建」。
 
 `SKIP_STORE_PUBLISH=1` 时 `lastAction` 写 `release-only`，`publishedVersion` 表示最新
 已留档 Release 的版本（不是商店版本）；权限恢复后删掉该配置并用 `FORCE=1` 补发商店。
@@ -523,7 +528,7 @@ git push origin main
 
 - `lastSeenTag`：最近处理过的上游完整 tag；相同则 `uptodate` 跳过。
 - `publishedVersion`：最近一次提交商店的包版本；`lastAction=release-only` 时表示最新 Release 版本。
-- `releaseTag`：LPK 留档的 GitHub Release 标签（`<应用名>-v<包版本>`）；README 表只列有它的应用。
+- `releaseTag`：LPK 留档的 GitHub Release 标签（`<应用名>-v<包版本>`）；README 表会列出所有应用，没有它的显示「⏳ 待首轮构建」。
 - 发布失败时状态不落盘，下一轮自动重试。
 - 商店已收包但状态没落盘时，下一轮会命中“版本已存在”并补记状态。
 

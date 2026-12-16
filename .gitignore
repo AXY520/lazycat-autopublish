@@ -5,3 +5,4 @@ logs-*.txt
 apps/*/.version
 __pycache__/
 *.pyc
+/pending-apps/

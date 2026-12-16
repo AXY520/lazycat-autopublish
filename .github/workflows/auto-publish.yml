@@ -30,11 +30,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       GITHUB_TOKEN: ${{ github.token }}
-      LAZYCAT_APPSTORE_USER: ${{ secrets.LAZYCAT_APPSTORE_USER }}
-      LAZYCAT_APPSTORE_PASS: ${{ secrets.LAZYCAT_APPSTORE_PASS }}
       FORCE: ${{ inputs.force && '1' || '0' }}
       SELECTED_APP: ${{ inputs.app || 'all' }}
     steps:
@@ -59,8 +57,15 @@ jobs:
           df -h /var/lib/docker /tmp | tail -3
 
       - name: Sync apps
+        env:
+          LAZYCAT_APPSTORE_USER: ${{ secrets.LAZYCAT_APPSTORE_USER }}
+          LAZYCAT_APPSTORE_PASS: ${{ secrets.LAZYCAT_APPSTORE_PASS }}
         run: |
           set -o pipefail
+          if [ "$SELECTED_APP" != all ] && [ ! -d "apps/$SELECTED_APP" ]; then
+            echo "::error::未知应用: $SELECTED_APP"
+            exit 1
+          fi
           echo "| 应用 | 结果 | 说明 |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
           fail=0
@@ -68,7 +73,7 @@ jobs:
             app="$(basename "$d")"
             if [ "$SELECTED_APP" != all ] && [ "$SELECTED_APP" != "$app" ]; then continue; fi
             log="logs-$app.txt"
-            if scripts/sync.sh "$app" 2>&1 | tee "$log"; then
+            if timeout -k 30s 15m scripts/sync.sh "$app" 2>&1 | tee "$log"; then
               st="✅"
             else
               st="❌"; fail=1
@@ -84,4 +89,12 @@ jobs:
         with:
           name: lpk-${{ github.run_id }}
           path: "apps/*/*.lpk"
+          if-no-files-found: ignore
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ github.run_id }}
+          path: logs-*.txt
           if-no-files-found: ignore
