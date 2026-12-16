@@ -1,4 +1,7 @@
 {
   "lastSeenTag": "",
-  "publishedVersion": "0.24.1008"
+  "publishedVersion": "0.24.1008",
+  "copiedImages": {
+    "linuxserver/jackett:0.25.188": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:97d519d6491ccd23"
+  }
 }

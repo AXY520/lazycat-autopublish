@@ -91,6 +91,15 @@ ensure_store_login() {
     LOGGED_IN=1
     return 0
   fi
+  # 跨轮复用：workflow 从加密缓存恢复 box-config.json 到 ~/.config/lazycat/，
+  # 先用 my-images 校验 token 是否还有效，有效直接复用，失效才走账号密码登录。
+  if [ -s "$HOME/.config/lazycat/box-config.json" ] && \
+     timeout 30 lzc-cli appstore my-images >/dev/null 2>&1; then
+    log "复用已保存的商店 token（校验有效）"
+    LOGGED_IN=1
+    : > "$STORE_LOGIN_MARKER" 2>/dev/null || true
+    return 0
+  fi
   if [ -z "${LAZYCAT_APPSTORE_USER:-}" ] || [ -z "${LAZYCAT_APPSTORE_PASS:-}" ]; then
     # 本地已手动 lzc-cli appstore login 时，直接用已有 token，不要求再传账号密码
     if [ -s "$HOME/.config/lazycat/box-config.json" ]; then
@@ -306,13 +315,25 @@ guard_store_version
 
 # ── 3. 镜像：校验存在（并作为冒烟对象） ──
 copy_registry_image() {
-  local source="$1" output ref i
+  local source="$1" output ref i cached
+  cached="$(python3 -c 'import json,sys
+try: print(json.load(open(sys.argv[1])).get("copiedImages",{}).get(sys.argv[2],""))
+except Exception: print("")' "$STATE" "$source")"
+  if [ -n "$cached" ]; then
+    log "镜像已复制过，复用官方引用：$source -> $cached"
+    printf '%s\n' "$cached"
+    return 0
+  fi
   log "复制镜像到懒猫官方仓库：$source"
   for i in 1 2 3 4; do
     if output="$(lzc-cli appstore copy-image "$source" --arch amd64 --trace-level quiet 2>&1)"; then
       ref="$(grep -xE 'registry\.lazycat\.cloud/[A-Za-z0-9._/-]+:[A-Za-z0-9._-]+' <<< "$output" | tail -1 || true)"
       if [ -n "$ref" ]; then
         log "官方镜像引用：$ref"
+        python3 -c 'import json,sys
+p,src,ref=sys.argv[1:4]
+s=json.load(open(p)); s.setdefault("copiedImages",{})[src]=ref
+json.dump(s,open(p,"w"),ensure_ascii=False,indent=2); open(p,"a").write("\n")' "$STATE" "$source" "$ref"
         printf '%s\n' "$ref"
         return 0
       fi

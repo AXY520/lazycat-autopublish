@@ -56,6 +56,35 @@ jobs:
           docker info 2>/dev/null | grep -iE "storage driver|snapshotter" || true
           df -h /var/lib/docker /tmp | tail -3
 
+      # 商店 token 跨轮复用：加密缓存 box-config.json（密钥用商店密码 secret，
+      # 公开仓库的 cache 本身不含明文 token）。sync.sh 会先校验 token，
+      # 失效才重新登录；本轮结束后 always 步骤把最新 token 加密回缓存。
+      - name: Restore store token cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/lzc-token
+          key: lzc-token-${{ github.run_id }}
+          restore-keys: |
+            lzc-token-
+
+      - name: Decrypt store token
+        env:
+          LAZYCAT_APPSTORE_PASS: ${{ secrets.LAZYCAT_APPSTORE_PASS }}
+        run: |
+          if [ -s ~/.cache/lzc-token/box-config.json.enc ]; then
+            mkdir -p ~/.config/lazycat
+            if openssl enc -d -aes-256-cbc -pbkdf2 -pass env:LAZYCAT_APPSTORE_PASS \
+                 -in ~/.cache/lzc-token/box-config.json.enc \
+                 -out ~/.config/lazycat/box-config.json 2>/dev/null; then
+              echo "已恢复缓存的商店 token（sync 时校验有效性）"
+            else
+              echo "缓存 token 解密失败，本轮重新登录"
+              rm -f ~/.config/lazycat/box-config.json
+            fi
+          else
+            echo "无缓存 token，本轮登录后保存"
+          fi
+
       - name: Sync apps
         env:
           LAZYCAT_APPSTORE_USER: ${{ secrets.LAZYCAT_APPSTORE_USER }}
@@ -82,6 +111,36 @@ jobs:
             echo "| $app | $st | ${note:--} |" >> "$GITHUB_STEP_SUMMARY"
           done
           exit "$fail"
+
+      - name: Save store token cache
+        if: always()
+        env:
+          LAZYCAT_APPSTORE_PASS: ${{ secrets.LAZYCAT_APPSTORE_PASS }}
+        run: |
+          if [ -s ~/.config/lazycat/box-config.json ]; then
+            mkdir -p ~/.cache/lzc-token
+            openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:LAZYCAT_APPSTORE_PASS \
+              -in ~/.config/lazycat/box-config.json \
+              -out ~/.cache/lzc-token/box-config.json.enc
+            echo "商店 token 已加密保存到缓存"
+          fi
+
+      # copy-image 缓存（state.json copiedImages）即使本轮冒烟/发布失败也要落盘，
+      # 否则下轮重复复制同一镜像。只提交 state.json，不碰其他半成品改动。
+      - name: Persist image copy cache
+        if: always()
+        run: |
+          git add apps/*/state.json
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -q -m "chore: 保存镜像复制缓存（失败轮次也落盘，避免重复 copy-image）"
+            for i in 1 2 3; do
+              git push && break
+              git pull --rebase || true
+              sleep 5
+            done
+          fi
 
       - name: Upload lpk artifacts
         if: always()
