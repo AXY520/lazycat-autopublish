@@ -1,5 +1,5 @@
 name: 新应用接入 / 自动更新请求
-description: 提交上游仓库，巡查流程会查懒猫商店旧版本、分析旧 LPK 并生成接入草稿
+description: 提交上游仓库，巡查流程会查懒猫商店旧版本、分析旧 LPK 并直接接入自动更新
 title: "[app-request] "
 labels:
   - app-request
@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        请尽量填写上游仓库和懒猫商店信息。自动化流程只会生成草稿 PR / 分析结果，
-        合并与商店发布仍需维护者确认。
+        请尽量填写上游仓库和懒猫商店信息。自动化流程验证通过后会直接接入自动更新；
+        商店发布仍需维护者确认协作者后开启。
 
   - type: dropdown
     id: request_type
