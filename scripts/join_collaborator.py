@@ -123,14 +123,19 @@ def main() -> None:
     dev_id = str(json.loads(body)["id"])
 
     status, body = call("GET", f"{API}/app/{app_id}", token)
-    if status != 200:
+    if status == 200:
+        app = json.loads(body)
+        package = app.get("package") or package
+        if dev_id in developer_ids(app):
+            print(f"已是协作者: {package} (app_id={app_id})，无需操作")
+            return
+        print(f"尚未加入: {package} (app_id={app_id})，当前 developer_ids={developer_ids(app)}")
+    elif status == 403:
+        # 非协作者可能连应用详情都无权看（如 jackett，2026-12-16 实测）；
+        # 详情 403 不代表不能加入，直接发 POST create 试。
+        print(f"应用详情 403（非协作者无权查看），直接尝试加入: {package} (app_id={app_id})")
+    else:
         raise SystemExit(f"应用详情失败: HTTP {status}")
-    app = json.loads(body)
-    package = app.get("package") or package
-    if dev_id in developer_ids(app):
-        print(f"已是协作者: {package} (app_id={app_id})，无需操作")
-        return
-    print(f"尚未加入: {package} (app_id={app_id})，当前 developer_ids={developer_ids(app)}")
     if args.check:
         print("--check 模式，不发 POST")
         return
