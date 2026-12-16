@@ -7,7 +7,9 @@
 刚接入、还没跑过首轮流水线的（state.json 无 releaseTag）显示
 「⏳ 待首轮构建」，版本取 packaging/package.yml，LPK 列留空不生成 404 链接。
 
-商店版本从详情页 SSR HTML 的「最新版本」字段解析。查询失败（网络抖动、
+商店版本优先从商店搜索 API（search.lazycat.cloud，version.name）取，
+详情页 SSR HTML 的「最新版本」字段会滞后（实测 anirss 详情页 3.3.8、
+API 已 4.0.5），只作 API 查不到时的回退。查询失败（网络抖动、
 页面改版）时保留 README 里上一版的商店版本与状态，避免把好数据刷成
 「查询失败」造成无意义提交。设 UPDATE_README_OFFLINE=1 可跳过商店查询
 （本地测试用，此时商店列全部沿用旧值）。
@@ -21,6 +23,7 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -64,10 +67,35 @@ def read_app_env(path: Path) -> dict[str, str]:
     return values
 
 
+def fetch_store_version_api(pkg_id: str) -> str | None:
+    """从商店搜索 API 查当前版本（version.name）。无此包 ''，失败 None。"""
+    keyword = pkg_id.rsplit(".", 1)[-1]
+    url = "https://search.lazycat.cloud/api/v1/app?" + urllib.parse.urlencode(
+        {"keyword": keyword, "page": 0, "size": 20}
+    )
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "Mozilla/5.0 (lazycat-autopublish readme updater)"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.load(resp)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return None
+    items = (data.get("data") or {}).get("items") or []
+    for item in items:
+        if item.get("package") == pkg_id:
+            name = ((item.get("version") or {}).get("name") or "").strip()
+            return name or None
+    return ""
+
+
 def fetch_store_version(pkg_id: str) -> str | None:
     """查商店当前版本。返回版本号；商店无此包返回 ''；查询失败返回 None。"""
     if os.environ.get("UPDATE_README_OFFLINE") == "1":
         return None
+    version = fetch_store_version_api(pkg_id)
+    if version is not None:
+        return version
     req = urllib.request.Request(
         STORE_DETAIL.format(pkg_id=pkg_id),
         headers={"User-Agent": "Mozilla/5.0 (lazycat-autopublish readme updater)"},
