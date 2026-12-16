@@ -158,6 +158,7 @@ def previous_store_cells(text: str) -> dict[str, tuple[str, str]]:
 def main() -> None:
     slug = repo_slug()
     text = README.read_text(encoding="utf-8")
+    original = text
     if BEGIN not in text or END not in text:
         raise SystemExit(f"{README} 缺少 {BEGIN} / {END} 标记")
     previous = previous_store_cells(text)
@@ -220,7 +221,7 @@ def main() -> None:
             f"{store_cell} | {status} | {lpk_cell} |"
         )
 
-    # 定时任务下次执行时间（北京时间，全部整点；GitHub schedule 可能延迟）
+    # 定时任务下次执行时间（北京时间，分钟错开整点防丢轮；GitHub schedule 可能延迟）
     tz = datetime.timezone(datetime.timedelta(hours=8))
     now = datetime.datetime.now(tz)
     schedules = [
@@ -233,8 +234,8 @@ def main() -> None:
     lines = []
     for name, hours in schedules:
         nxt = min(
-            now.replace(hour=h, minute=0, second=0, microsecond=0)
-            + (datetime.timedelta(days=1) if h <= now.hour else datetime.timedelta())
+            now.replace(hour=h, minute=7, second=0, microsecond=0)
+            + (datetime.timedelta(days=1) if (h, 7) <= (now.hour, now.minute) else datetime.timedelta())
             for h in hours
         )
         lines.append(f"{name} {nxt:%m-%d %H:%M}")
@@ -264,7 +265,7 @@ def main() -> None:
     new = re.sub(
         re.escape(BEGIN) + r".*?" + re.escape(END), block, text, flags=re.S
     )
-    if new != text:
+    if new != original:
         README.write_text(new, encoding="utf-8")
         print(f"README 已更新（{len(rows)} 个应用）")
     else:

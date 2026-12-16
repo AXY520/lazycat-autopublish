@@ -7,8 +7,8 @@ name: readme-store-status
 
 on:
   schedule:
-    # 北京时间 04/10/16/22 点（cron 为 UTC），在发布轮之后刷新
-    - cron: "0 2,8,14,20 * * *"
+    # 北京时间 04:07/10:07/16:07/22:07（cron 为 UTC），在发布轮之后刷新
+    - cron: "7 2,8,14,20 * * *"
   workflow_dispatch:
   workflow_run:
     workflows: [lazycat-store-publish]
