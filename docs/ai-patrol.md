@@ -44,7 +44,7 @@ python3 scripts/onboard.py check-compat \
    `app.env` 的 `IMAGE_REPO`、`TAG_PREFIX`、`IMAGE_TAG_PREFIX`、`PKG_VERSION_FROM_STATE`
    等版本/镜像映射，并补充 `smoke.sh`。
 6. 本地跑构建、lint、verify、DRY_RUN 冒烟和 `check-compat`，全部通过后直接提交
-   main（提交信息带 `Refs #<issue 编号>`，issue-feedback workflow 自动评论结果）。
+   main（提交信息带 `Refs #<issue 编号>`，issue-feedback workflow 自动评论结果并关闭 issue）。
 7. 现有定时流水线接管后续上游更新并默认提交商店审核；发布账号需是该应用协作者，不是时 publish 会失败并在汇报中提示加入。
 
 ## 安全护栏

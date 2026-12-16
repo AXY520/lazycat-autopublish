@@ -1,6 +1,6 @@
 name: issue-feedback
 
-# 新应用接入提交到 main 后，自动回复提交信息里引用的 issue（Refs #<编号>）。
+# 新应用接入提交到 main 后，自动回复并关闭提交信息里引用的 issue（Refs #<编号>）。
 # 用仓库自己的 GITHUB_TOKEN 评论，不依赖任何外部授权。
 # 只在 apps/ 有变更且提交信息带 Refs #<编号> 时触发；流水线回写 state 的提交
 # 不带 Refs 引用，不会重复评论。同一提交重复运行时靠评论里的标记去重。
@@ -66,9 +66,8 @@ jobs:
             # 去重：同一提交已经评论过就跳过
             if gh issue view "$n" --json comments \
                  --jq '.comments[].body' | grep -qF "$marker"; then
-              echo "Issue #$n already commented for $AFTER_SHA, skip."
-              continue
-            fi
+              echo "Issue #$n already commented for $AFTER_SHA, skip comment."
+            else
             body=$(cat <<EOF
           已接入自动更新：**${apps}**
 
@@ -81,4 +80,11 @@ jobs:
           )
             gh issue comment "$n" --body "$body"
             echo "Commented on issue #$n."
+            fi
+            # 接入完成直接关闭（维护者要求）；已关闭则跳过
+            state=$(gh issue view "$n" --json state --jq .state)
+            if [ "$state" = "OPEN" ]; then
+              gh issue close "$n" --reason completed
+              echo "Closed issue #$n."
+            fi
           done
