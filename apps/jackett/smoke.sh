@@ -9,6 +9,7 @@ WORK="$(mktemp -d)"; NAME="jackett-smoke-$$"
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; rm -rf "$WORK" 2>/dev/null || true; }
 trap cleanup EXIT
 mkdir -p "$WORK/pkg" "$WORK/config" "$WORK/downloads"
+chmod 755 "$WORK"
 chmod -R 777 "$WORK/config" "$WORK/downloads"
 tar -xf "$LPK" -C "$WORK/pkg"
 IMAGE="$(sed -n 's/^[[:space:]]*image:[[:space:]]*//p' "$WORK/pkg/manifest.yml" | head -1)"
@@ -22,7 +23,7 @@ docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" --network host \
   -v "$WORK/config":/config -v "$WORK/downloads":/downloads \
   -v "$WORK/pkg":/lzcapp/pkg:ro \
-  -e PUID=0 -e PGID=0 -e TZ=Asia/Shanghai "$IMAGE" >/dev/null
+  -e HOME=/config -e AUTO_UPDATE=false -e TZ=Asia/Shanghai "$IMAGE" >/dev/null
 ok=0
 for _ in $(seq 1 60); do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:9117/ 2>/dev/null || true)"
