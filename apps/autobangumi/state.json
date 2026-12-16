@@ -1,7 +1,11 @@
 {
-  "lastSeenTag": "3.1.19",
-  "publishedVersion": "3.1.19",
+  "lastSeenTag": "4.0.0",
+  "publishedVersion": "4.0.0",
   "copiedImages": {
     "estrellaxd/auto_bangumi:4.0.0": "registry.lazycat.cloud/aixinyin/estrellaxd/auto_bangumi:0a8470b6a2c533ef"
-  }
+  },
+  "lastAction": "publish",
+  "releaseTag": "autobangumi-v4.0.0",
+  "releaseSha256": "6b70ec9ac9b7af88d3da60eb6fd887a3fd4c37354d72c4753adf0ca5adee65fc",
+  "releaseSize": 19456
 }

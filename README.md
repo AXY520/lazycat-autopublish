@@ -78,7 +78,7 @@
 | 应用 | 最新版本 | 商店版本 | 状态 | LPK |
 |---|---|---|---|---|
 | [anirss](apps/anirss) | 4.0.5 | [4.0.5 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.5/dev.libr.anirss-v4.0.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.5) |
-| [autobangumi](apps/autobangumi) | 4.0.0 | [3.1.19 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.autobangumi) | ⏳ 待首轮构建 | — |
+| [autobangumi](apps/autobangumi) | 4.0.0 | [3.1.19 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.autobangumi) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/autobangumi-v4.0.0/cloud.lazycat.app.autobangumi-v4.0.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/autobangumi-v4.0.0) |
 | [danmu-api](apps/danmu-api) | 1.22.3 | [1.22.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.3/cloud.lazycat.app.danmu-api-v1.22.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.3) |
 | [dbx](apps/dbx) | 0.6.82 | [0.6.82 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.82/cloud.lazycat.app.dbx-v0.6.82.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.82) |
 | [deeptutor](apps/deeptutor) | 1.7.5 | [1.7.5 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.deeptutor) | ⏳ 待首轮构建 | — |
