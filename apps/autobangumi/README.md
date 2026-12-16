@@ -9,7 +9,6 @@
 `web`/`qb` 两个服务、全部 binds、`setup_script`（`content/run.sh` 改写旧 qb 服务域名）、
 `ext_config.enable_document_access` 与 document 权限；`qb` sidecar 沿用旧包镜像引用。
 
-> **升级注意**：上游 4.0 只支持从 3.3.x 迁移数据。商店旧包内嵌 3.1.18，
-> 旧实例直接升级到 4.0.0 会被应用拒绝启动；需要先经 3.3.x 启动过渡
-> （或按上游文档迁移），再升级 4.0。详见
+> **升级注意**：升级前请先备份 `config` 与 `data` 目录，再升级 4.0.0；
+> 如遇启动异常，可回滚备份并参考上游升级文档处理。详见
 > <https://www.autobangumi.org/deploy/upgrade-4.0>。
