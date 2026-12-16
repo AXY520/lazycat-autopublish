@@ -1,0 +1,25 @@
+package: cloud.lazycat.app.deeptutor
+version: 1.7.5
+name: DeepTutor
+description: >-
+  Agent-native intelligent learning companion with chat, research, solving,
+  knowledge bases, memory, and code execution.
+author: DeepTutor Team
+license: Apache-2.0
+homepage: https://github.com/HKUDS/DeepTutor
+min_os_version: 1.5.0
+permissions:
+  required:
+    - net.internet
+    - compose.override
+  optional:
+    - net.lan
+locales:
+  zh-CN:
+    name: DeepTutor
+    description: 面向学习场景的 Agent 原生智能学习助手，支持对话、研究、解题、知识库、记忆和受限代码执行。
+  en-US:
+    name: DeepTutor
+    description: >-
+      Agent-native intelligent learning companion with chat, research, solving,
+      knowledge bases, memory, and code execution.
