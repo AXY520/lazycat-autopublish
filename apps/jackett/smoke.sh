@@ -26,7 +26,7 @@ docker run -d --name "$NAME" --network host \
   -e PUID="$(id -u)" -e PGID="$(id -g)" -e TZ=Asia/Shanghai "$IMAGE" >/dev/null
 ok=0
 for _ in $(seq 1 60); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:9117/ 2>/dev/null || true)"
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:9117/UI/Dashboard 2>/dev/null || true)"
   case "$code" in 200|302|401|403) ok=1; break ;; esac
   [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null || echo false)" = true ] || break
   sleep 2
