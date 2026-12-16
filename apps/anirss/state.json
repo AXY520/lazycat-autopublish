@@ -1,8 +1,11 @@
 {
-  "lastSeenTag": "v4.0.5",
-  "publishedVersion": "4.0.5",
+  "lastSeenTag": "v4.0.6",
+  "publishedVersion": "4.0.6",
   "lastAction": "publish",
-  "releaseTag": "anirss-v4.0.5",
-  "releaseSha256": "2414cefd4246c3a54eeed7dc39c809d133a6cb7648d8007b1533f85c96704215",
-  "releaseSize": 136704
+  "releaseTag": "anirss-v4.0.6",
+  "releaseSha256": "5f385665610263d8bb0403bbf3e963c7e4263aaa5ad57d5b0ed00b27458054bd",
+  "releaseSize": 136704,
+  "copiedImages": {
+    "wushuo894/ani-rss:v4.0.6": "registry.lazycat.cloud/aixinyin/wushuo894/ani-rss:0a918e12d8ff8343"
+  }
 }
