@@ -1,7 +1,11 @@
 {
-  "lastSeenTag": "v4.5.1",
-  "publishedVersion": "4.5.1",
+  "lastSeenTag": "v8.4.0",
+  "publishedVersion": "8.4.0",
   "copiedImages": {
     "jason5ng32/myip:v8.4.0": "registry.lazycat.cloud/aixinyin/jason5ng32/myip:2441b3ca14e90dd2"
-  }
+  },
+  "lastAction": "publish",
+  "releaseTag": "myip-v8.4.0",
+  "releaseSha256": "f0250c8727af9cdd6042ab6601acc5a20b3fd20ddad5a026cbd58127cfa01992",
+  "releaseSize": 28160
 }
