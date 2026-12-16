@@ -16,7 +16,7 @@
 
   scaffold --app <名> --repo <owner/repo> --package <包id> --old-lpk <路径>
            [--apps-dir 目录] [--force]
-      以旧 LPK 为基线生成 apps/<app>/ 草稿（默认 SKIP_STORE_PUBLISH=1）。
+      以旧 LPK 为基线生成 apps/<app>/ 草稿（默认推送商店，不写 SKIP_STORE_PUBLISH）。
 
   check-compat --old-lpk <路径> --app-dir <apps/app>
       对比旧 LPK 与新 packaging，检查平滑升级关键字段是否保留。
@@ -603,7 +603,7 @@ def cmd_scaffold(args) -> int:
         f"PKG_ID={args.package}",
         "IMAGE_REPO=",
         "IMAGE_MODE=registry",
-        "SKIP_STORE_PUBLISH=1",
+        "# 默认推送商店；发布权限未解决时才加 SKIP_STORE_PUBLISH=1",
         "# TODO: 根据旧包/上游镜像补全 IMAGE_REPO、TAG_PREFIX、IMAGE_TAG_PREFIX、PKG_VERSION_FROM_STATE 等",
     ]
     if images:

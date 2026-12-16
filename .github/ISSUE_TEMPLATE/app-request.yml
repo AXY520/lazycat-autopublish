@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        请尽量填写上游仓库和懒猫商店信息。自动化流程验证通过后会直接接入自动更新；
-        商店发布仍需维护者确认协作者后开启。
+        请尽量填写上游仓库和懒猫商店信息。自动化流程验证通过后会直接接入自动更新，
+        并默认推送商店。
 
   - type: dropdown
     id: request_type
