@@ -60,7 +60,7 @@ jobs:
       # 公开仓库的 cache 本身不含明文 token）。sync.sh 会先校验 token，
       # 失效才重新登录；本轮结束后 always 步骤把最新 token 加密回缓存。
       - name: Restore store token cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/lzc-token
           key: lzc-token-${{ github.run_id }}
@@ -127,6 +127,15 @@ jobs:
 
       # copy-image 缓存（state.json copiedImages）即使本轮冒烟/发布失败也要落盘，
       # 否则下轮重复复制同一镜像。只提交 state.json，不碰其他半成品改动。
+      # actions/cache 的自动保存只在 job 成功时执行，失败轮次 token 就丢了
+      # （2026-12-16 #134/#135/#136 连续未命中）；显式 save + always 保证落盘。
+      - name: Persist store token cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/lzc-token
+          key: lzc-token-${{ github.run_id }}
+
       - name: Persist image copy cache
         if: always()
         run: |
