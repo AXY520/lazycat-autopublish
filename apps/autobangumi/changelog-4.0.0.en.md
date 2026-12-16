@@ -1,0 +1,1 @@
+Upgrade note: the existing LazyCat package embeds AutoBangumi 3.1.18, while 4.0 only migrates data from 3.3.x and refuses older data. Back up config/data and start 3.3.x (e.g. the 3.3.7 image) once to migrate before upgrading to 4.0.0.

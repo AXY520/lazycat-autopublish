@@ -1,0 +1,20 @@
+package: jason5ng32.myip
+version: 8.4.0
+name: MyIP
+description: A Better IP Toolbox
+author: jason5ng32
+license: https://github.com/jason5ng32/MyIP?tab=MIT-1-ov-file
+homepage: https://ipcheck.ing
+min_os_version: "1.5.0"
+locales:
+  zh-CN:
+    name: MyIP
+    description: 全能的 IP 工具箱：查看本机与代理 IP、网络连通性、DNS 泄漏、WebRTC 等。
+  en-US:
+    name: MyIP
+    description: A better IP toolbox with IP lookup, connectivity, DNS leak, WebRTC and more.
+permissions:
+  required:
+  - net.internet
+  optional:
+  - net.lan

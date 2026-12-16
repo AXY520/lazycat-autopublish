@@ -1,0 +1,22 @@
+package: cloud.lazycat.app.autobangumi
+version: 4.0.0
+name: AutoBangumi
+description: AutoBangumi V2 实现了全自动化的追番场景：一次配置，永久使用。当番剧更新后，自动下载更新并整理，最终自动出现在媒体库中。而你所需要做的，就是打开媒体库，看番。
+author: "admin@linakesi.com"
+license: MIT
+homepage: https://github.com/EstrellaXD/Auto_Bangumi
+min_os_version: "1.5.0"
+locales:
+  zh-CN:
+    name: AutoBangumi
+    description: AutoBangumi 实现了全自动化的追番场景：一次配置，永久使用。当番剧更新后，自动下载更新并整理，最终自动出现在媒体库中。
+  en-US:
+    name: AutoBangumi
+    description: AutoBangumi automates anime following and downloading, organizing new episodes into your media library.
+permissions:
+  required:
+  - net.internet
+  - document.read
+  - document.write
+  optional:
+  - net.lan

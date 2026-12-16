@@ -155,6 +155,18 @@ def main() -> None:
     en = clean(strip_noise(section(body, en_m, ""))) if en_m else ""
     if not en:
         en = zh
+    # 可选：apps/<app>/changelog-<version>.<lang>.md 仅对该版本追加说明
+    # （如旧商店包跨大版本升级的迁移提示），不影响后续版本。
+    app_dir = pathlib.Path(state_file).parent
+    for lang in ("zh", "en"):
+        note_file = app_dir / f"changelog-{version}.{lang}.md"
+        if note_file.is_file():
+            note = note_file.read_text(encoding="utf-8").strip()
+            if note:
+                if lang == "zh":
+                    zh = f"{note}\n\n{zh or f'{version} 更新'}"
+                else:
+                    en = f"{note}\n\n{en or f'{version} update'}"
     pathlib.Path("/tmp/changelog.zh.md").write_text(zh or f"{version} 更新")
     pathlib.Path("/tmp/changelog.en.md").write_text(en or f"{version} update")
     emit(("action", "publish"), ("tag", tag), ("version", version), ("gated", gated),

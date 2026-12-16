@@ -9,7 +9,7 @@
 <br>
 
 [![自动发布流水线](https://img.shields.io/github/actions/workflow/status/AXY520/lazycat-autopublish/auto-publish.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=AUTO%20PUBLISH)](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml)
-[![应用数量](https://img.shields.io/badge/APPS-13%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
+[![应用数量](https://img.shields.io/badge/APPS-15%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
 [![巡检周期](https://img.shields.io/badge/SCHEDULE-EVERY%206%20HOURS-22c55e?style=for-the-badge&logo=clockify&logoColor=white)](#-流水线)
 [![最新 Release](https://img.shields.io/github/v/release/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=LATEST%20RELEASE&color=a855f7)](https://github.com/AXY520/lazycat-autopublish/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=STARS&color=f59e0b)](https://github.com/AXY520/lazycat-autopublish/stargazers)
@@ -54,11 +54,13 @@
 | <img src="apps/fluxdown/packaging/icon.png" width="28"> | [fluxdown](apps/fluxdown) | [zerx-lab/FluxDown](https://github.com/zerx-lab/FluxDown) | [`cloud.lazycat.app.fluxdown ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.fluxdown) | 多协议下载管理器 | 🏪 商店 |
 | <img src="apps/qbittorrent/packaging/icon.png" width="28"> | [qbittorrent](apps/qbittorrent) | [qbittorrent/qBittorrent](https://github.com/qbittorrent/qBittorrent) | [`cloud.lazycat.app.qbittorrent ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | BitTorrent 客户端（LinuxServer 镜像） | 🏪 商店 |
 | <img src="apps/anirss/packaging/icon.png" width="28"> | [anirss](apps/anirss) | [wushuo894/ani-rss](https://github.com/wushuo894/ani-rss) | [`dev.libr.anirss ↗`](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | 自动追番 / RSS 下载 | 🏪 商店 |
+| <img src="apps/autobangumi/packaging/icon.png" width="28"> | [autobangumi](apps/autobangumi) | [EstrellaXD/Auto_Bangumi](https://github.com/EstrellaXD/Auto_Bangumi) | [`cloud.lazycat.app.autobangumi ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.autobangumi) | 一键全自动追番 | 🚧 接入中 |
 | <img src="apps/dbx/packaging/icon.png" width="28"> | [dbx](apps/dbx) | [t8y2/dbx](https://github.com/t8y2/dbx) | [`cloud.lazycat.app.dbx ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | 轻量级多数据库工作台 | 🏪 商店 |
 | <img src="apps/danmu-api/packaging/icon.png" width="28"> | [danmu-api](apps/danmu-api) | [huangxd-/danmu_api](https://github.com/huangxd-/danmu_api) | [`cloud.lazycat.app.danmu-api ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | LogVar 弹幕 API | 🏪 商店 |
 | | [ipadown](apps/ipadown) | [majd/ipatool](https://github.com/majd/ipatool) | [`cloud.lazycat.app.ipadown ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | 登录 Apple ID 下载 App Store 历史版本 IPA | 🏪 商店 |
 | <img src="apps/prowlarr/packaging/icon.png" width="28"> | [prowlarr](apps/prowlarr) | [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | [`cloud.lazycat.app.prowlarr ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 索引器管理器 / 代理（LinuxServer 镜像） | 📦 仅 Release |
 | <img src="apps/misakadanmu/packaging/icon.png" width="28"> | [misakadanmu](apps/misakadanmu) | [l429609201/misaka_danmu_server](https://github.com/l429609201/misaka_danmu_server) | `peterpig.lzcapp.misakadanmu` | 御坂网络弹幕服务 | 📦 仅 Release |
+| <img src="apps/myip/packaging/icon.png" width="28"> | [myip](apps/myip) | [jason5ng32/MyIP](https://github.com/jason5ng32/MyIP) | [`jason5ng32.myip ↗`](https://lazycat.cloud/appstore/detail/jason5ng32.myip) | 全能 IP 工具箱 | 🚧 接入中 |
 | <img src="apps/radarr/packaging/icon.png" width="28"> | [radarr](apps/radarr) | [Radarr/Radarr](https://github.com/Radarr/Radarr) | [`cloud.lazycat.app.radarr ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.radarr) | 电影自动搜索与管理 | 📦 仅 Release |
 | <img src="apps/go-novel-dl/packaging/icon.png" width="28"> | [go-novel-dl](apps/go-novel-dl) | [guohuiyuan/go-novel-dl](https://github.com/guohuiyuan/go-novel-dl) | [`cloud.lazycat.app.go-novel-dl ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.go-novel-dl) | 多源小说搜索、阅读与下载 | 📦 仅 Release |
 | <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | [`cloud.lazycat.app.plane ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 项目管理工具（上游社区版） | 🚧 接入中 |
@@ -76,6 +78,7 @@
 | 应用 | 最新版本 | 商店版本 | 状态 | LPK |
 |---|---|---|---|---|
 | [anirss](apps/anirss) | 4.0.5 | [4.0.5 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.5/dev.libr.anirss-v4.0.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.5) |
+| [autobangumi](apps/autobangumi) | 4.0.0 | [3.1.19 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.autobangumi) | ⏳ 待首轮构建 | — |
 | [danmu-api](apps/danmu-api) | 1.22.3 | [1.22.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.3/cloud.lazycat.app.danmu-api-v1.22.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.3) |
 | [dbx](apps/dbx) | 0.6.82 | [0.6.82 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.82/cloud.lazycat.app.dbx-v0.6.82.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.82) |
 | [deeptutor](apps/deeptutor) | 1.7.5 | [1.7.5 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.deeptutor) | ⏳ 待首轮构建 | — |
@@ -84,6 +87,7 @@
 | [ipadown](apps/ipadown) | 0.6.32 | [0.6.32 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
 | [jackett](apps/jackett) | 0.25.188 | [0.24.1008 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jackett-v0.25.188/cloud.lazycat.app.jackett-v0.25.188.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jackett-v0.25.188) |
 | [misakadanmu](apps/misakadanmu) | 2.9.5 | — | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.5) |
+| [myip](apps/myip) | 8.4.0 | [4.5.1 ↗](https://lazycat.cloud/appstore/detail/jason5ng32.myip) | ⏳ 待首轮构建 | — |
 | [plane](apps/plane) | 1.5.1 | [0.0.2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | ⏳ 待首轮构建 | — |
 | [prowlarr](apps/prowlarr) | 3.1.0-5799 | [1.30.2-patch2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v3.1.0-5799) |
 | [qbittorrent](apps/qbittorrent) | 5.4.3 | [5.4.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |

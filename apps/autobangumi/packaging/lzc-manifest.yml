@@ -1,0 +1,41 @@
+application:
+  background_task: true
+  multi_instance: true
+  routes:
+  - /=http://web.cloud.lazycat.app.autobangumi.lzcapp:7892
+  - /qb/=http://qb:8080
+  subdomain: autobangumi
+services:
+  web:
+    # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
+    image: registry.lazycat.cloud/aixinyin/estrellaxd/auto_bangumi:0a8470b6a2c533ef
+    environment:
+    - TZ=Asia/Shanghai
+    - PGID=0
+    - PUID=0
+    - AB_DOWNLOADER_HOST=http://qb:8080
+    - PYTHON_QBITTORRENTAPI_DO_NOT_VERIFY_WEBUI_CERTIFICATE=1
+    - USER=admin
+    - PASSWORD=adminadmin
+    binds:
+    - /lzcapp/var/config:/app/config
+    - /lzcapp/var/data:/app/data
+    setup_script: 'bash -c  "/lzcapp/pkg/content/run.sh"
+
+      '
+    depends_on:
+    - qb
+  qb:
+    image: registry.lazycat.cloud/superng6/qbittorrent:4.6.0.10-1
+    environment:
+    - TZ=Asia/Shanghai
+    - TemPath=/downloads
+    - SavePath=/downloads
+    - PGID=0
+    - PUID=0
+    - PYTHON_QBITTORRENTAPI_DO_NOT_VERIFY_WEBUI_CERTIFICATE=1
+    binds:
+    - /lzcapp/run/mnt/home/autobangumi:/downloads
+    - /lzcapp/var/qBconfig:/config
+ext_config:
+  enable_document_access: true
