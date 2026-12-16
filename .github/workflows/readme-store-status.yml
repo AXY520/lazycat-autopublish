@@ -7,8 +7,8 @@ name: readme-store-status
 
 on:
   schedule:
-    # 与 auto-publish（23 分）错开，整点后 47 分
-    - cron: "47 */6 * * *"
+    # 北京时间 04/10/16/22 点（cron 为 UTC），在发布轮之后刷新
+    - cron: "0 2,8,14,20 * * *"
   workflow_dispatch:
   workflow_run:
     workflows: [lazycat-store-publish]

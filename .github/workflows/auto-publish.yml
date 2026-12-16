@@ -2,13 +2,12 @@ name: lazycat-store-publish
 
 on:
   schedule:
-    # 每 6 小时检查一次各应用上游 release（分钟值错开整点）
-    - cron: "23 */6 * * *"
-    # 冗余轮次：错开 90 分钟。GitHub schedule 会延迟甚至整轮丢弃
-    # （2026-12 实测约六成轮次没跑），多一条独立触发把漏检窗口从
-    # 6 小时压到 1.5 小时；无新版本时 plan 判定 uptodate 直接跳过，
+    # 每 6 小时整点检查（北京时间 02/08/14/20 点，cron 为 UTC）
+    - cron: "0 0,6,12,18 * * *"
+    # 冗余轮次：主轮后 1 小时（北京时间 03/09/15/21 点）。GitHub schedule
+    # 会延迟甚至整轮丢弃，多一条独立触发兜底；无新版本时 uptodate 跳过，
     # concurrency 保证两轮不会并发跑。
-    - cron: "53 1,7,13,19 * * *"
+    - cron: "0 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       app:

@@ -17,6 +17,7 @@ API 已 4.0.5），只作 API 查不到时的回退。查询失败（网络抖�
 用法: python3 scripts/update_readme.py [README 路径]
 """
 
+import datetime
 import json
 import os
 import re
@@ -218,6 +219,36 @@ def main() -> None:
             f"| [{app_dir.name}](apps/{app_dir.name}) | {version} | "
             f"{store_cell} | {status} | {lpk_cell} |"
         )
+
+    # 定时任务下次执行时间（北京时间，全部整点；GitHub schedule 可能延迟）
+    tz = datetime.timezone(datetime.timedelta(hours=8))
+    now = datetime.datetime.now(tz)
+    schedules = [
+        ("🤖 Issue 巡检", [1, 7, 13, 19]),
+        ("📦 构建发布", [2, 8, 14, 20]),
+        ("📦 构建冗余轮", [3, 9, 15, 21]),
+        ("📄 README 刷新", [4, 10, 16, 22]),
+        ("🎬 MoviePilot", [5, 11, 17, 23]),
+    ]
+    lines = []
+    for name, hours in schedules:
+        nxt = min(
+            now.replace(hour=h, minute=0, second=0, microsecond=0)
+            + (datetime.timedelta(days=1) if h <= now.hour else datetime.timedelta())
+            for h in hours
+        )
+        lines.append(f"{name} {nxt:%m-%d %H:%M}")
+    sched_block = (
+        "<!-- schedule:begin -->\n> ⏰ **下次执行（北京时间）**："
+        + " · ".join(lines)
+        + "\n> <!-- schedule:end -->"
+    )
+    text = re.sub(
+        r"<!-- schedule:begin -->.*?<!-- schedule:end -->",
+        sched_block,
+        text,
+        flags=re.S,
+    )
 
     block = "\n".join(
         [
