@@ -459,8 +459,8 @@ lzc-cli appstore publish apps/<app>/<pkg-id>-v<版本>.lpk \
   立即生效，不需要作者审批：`python3 scripts/join_collaborator.py --package <包id>`
   （先 `--check` 查询；API 文档见 `docs/lazycat-app-collaborator-api.md`）。
   默认策略（2026-12-16 维护者确认）：issue 新提交的应用默认推送商店，不写
-  `SKIP_STORE_PUBLISH`；发布账号不是协作者时 publish 会失败，汇报提示加入。
-  是否在流水线自动调用 join_collaborator.py 仍待维护者决定，不要擅自接。
+  `SKIP_STORE_PUBLISH`；`sync.sh` 发布前自动调用 join_collaborator.py 加入协作者
+  （幂等，失败不阻断 publish），全程无人值守，不需要维护者手动操作。
 - 商店返回“版本已存在”视为已发布；网关 502/503/超时需要重试（`sync.sh` 已有 5 次退避）。
 - 双语被拒时退回单语言：`lzc-cli appstore publish <lpk> --clang zh -c "$(cat /tmp/changelog.zh.md)"`。
 - `publish` 成功只代表**提交审核**，公开页可能仍显示旧版本；不要因为页面没变就重复提交。

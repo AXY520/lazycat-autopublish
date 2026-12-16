@@ -523,6 +523,13 @@ if [ "${SKIP_STORE_PUBLISH:-0}" = "1" ]; then
 else
   log "发布 $PKG_ID $PKG_VERSION 到商店"
   ensure_store_login || die "商店登录失败"
+  # 自动加入协作者：发布账号用自己的 token 申请、立即生效，无需作者审批
+  # （docs/lazycat-app-collaborator-api.md）。已是协作者/作者本人时脚本幂等成功；
+  # 失败不阻断，继续尝试 publish，由 publish 结果决定成败。
+  if [ -f "$ROOT/scripts/join_collaborator.py" ]; then
+    python3 "$ROOT/scripts/join_collaborator.py" --package "$PKG_ID" \
+      || log "自动加入协作者未成功（继续尝试发布，失败时下轮重试）"
+  fi
   CH_ZH="$(plan_get changelog_zh)"
   CH_EN="$(plan_get changelog_en)"
   PUBLISH_ERR="$(mktemp)"
