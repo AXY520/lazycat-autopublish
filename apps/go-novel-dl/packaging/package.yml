@@ -1,0 +1,22 @@
+package: cloud.lazycat.app.go-novel-dl
+version: "1.0.24"
+name: Go Novel DL
+description: 多源小说搜索、阅读与下载工具，提供 Web 界面、任务队列和 TXT/HTML/EPUB 导出。
+author: guohuiyuan
+license: AGPL-3.0
+homepage: https://github.com/guohuiyuan/go-novel-dl
+admin_only: false
+min_os_version: "1.5.0"
+locales:
+  zh-CN:
+    name: Go Novel DL 小说下载器
+    description: 多源小说搜索、阅读与下载工具，提供 Web 界面、任务队列和 TXT/HTML/EPUB 导出。
+  en-US:
+    name: Go Novel DL
+    description: >-
+      Multi-source novel search, reading, and downloading with a Web UI and
+      TXT/HTML/EPUB export.
+permissions:
+  required:
+    - net.internet
+    - document.private

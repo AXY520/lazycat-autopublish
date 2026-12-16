@@ -1,0 +1,31 @@
+application:
+  subdomain: go-novel-dl
+  multi_instance: true
+  routes:
+    - /=http://novel-dl:8080
+
+usage: |
+  Go Novel DL 已启动，直接使用微服账号访问 Web 界面即可。
+
+  下载好的小说保存在当前实例用户的应用文稿目录里，
+  可以在懒猫网盘中直接浏览、整理和取用，卸载应用也不会被清掉。
+
+services:
+  novel-dl:
+    # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
+    image: guohuiyuan/go-novel-dl:1.0.24
+    binds:
+      # 只挂应用自己的数据子目录；/lzcapp/documents 由系统按 document.private 权限自动挂载，
+      # 清单里不能再手动 bind 它的子路径
+      - /lzcapp/var/raw_data:/home/appuser/data/raw_data
+      - /lzcapp/var/novel_cache:/home/appuser/data/novel_cache
+      - /lzcapp/var/logs:/home/appuser/data/logs
+      - /lzcapp/var/db:/home/appuser/data/db
+    environment:
+      - TZ=Asia/Shanghai
+      - NOVEL_DL_SITE_DB=/home/appuser/data/db/site_catalog.db
+    # 下载目录指向当前实例用户的应用文稿目录。容器内代码固定写 /home/appuser/data/downloads，
+    # 这里用软链把它接到文稿目录。
+    # 必须写成单行：打包时清单会被重新序列化，多行块会被折成一行而破坏脚本语义。
+    setup_script: DOCS="/lzcapp/documents/{{ .S.DeployUID }}"; mkdir -p "$DOCS" /home/appuser/data/raw_data /home/appuser/data/novel_cache /home/appuser/data/logs /home/appuser/data/db; if [ -d /home/appuser/data/downloads ] && [ ! -L /home/appuser/data/downloads ]; then rmdir /home/appuser/data/downloads 2>/dev/null || mv /home/appuser/data/downloads /home/appuser/data/downloads.local; fi; ln -sfn "$DOCS" /home/appuser/data/downloads
+
