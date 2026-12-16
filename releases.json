@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T07:29:46Z",
+  "updatedAt": "2026-12-16T08:18:00Z",
   "apps": [
     {
       "name": "misakadanmu",
@@ -16,11 +16,11 @@
     {
       "name": "moviepilot",
       "packageId": "org.moviepilot.lazycat",
-      "version": "3.3.4",
-      "upstreamTag": "v3.3.4",
-      "releaseTag": "moviepilot-v3.3.4",
-      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/moviepilot-v3.3.4/MoviePilot-3.3.4-linux-amd64.lpk",
-      "lpkSha256": "0111b05d4385a0d615c1a38657fa7b806c11dcf192ce9a465b1753624d6ee941",
+      "version": "3.3.5",
+      "upstreamTag": "v3.3.5",
+      "releaseTag": "moviepilot-v3.3.5",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/moviepilot-v3.3.5/MoviePilot-3.3.5-linux-amd64.lpk",
+      "lpkSha256": "42f6764123430336da3bf3ab282a48d9b9588d4ed318303a86aeba851ad0cd84",
       "lpkSize": 25088,
       "arch": "amd64"
     },
