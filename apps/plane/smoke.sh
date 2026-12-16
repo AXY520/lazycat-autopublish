@@ -65,6 +65,8 @@ for name, service in manifest["services"].items():
             ["timeout", "40", "docker", "pull", "-q", image], stdout=subprocess.DEVNULL, check=False
         ).returncode:
             image_configs[image] = sources[name]
+            # 回退到上游镜像后必须先拉取，否则后面的 inspect / compose --pull never 都会失败
+            subprocess.run(["docker", "pull", "-q", sources[name]], check=True)
     image = image_configs[image]
     config = {
         "image": image,
@@ -89,7 +91,7 @@ for name, service in manifest["services"].items():
     if "setup_script" in service:
         original = json.loads(subprocess.check_output(inspect + [image], text=True))
         config["entrypoint"] = ["/bin/sh", "-ec", render(service["setup_script"]) + '\nexec "$${@}"', "setup"]
-        config["command"] = (original["Entrypoint"] or []) + (original["Cmd"] or [])
+        config["command"] = (original.get("Entrypoint") or []) + (original.get("Cmd") or [])
     services[name] = config
 
 services[proxy]["ports"] = [f"127.0.0.1::{proxy_port.rstrip('/')}"]

@@ -18,6 +18,9 @@ trap cleanup EXIT
 
 mkdir -p "$WORK/pkg" "$WORK/var/raw_data" "$WORK/var/novel_cache" \
   "$WORK/var/logs" "$WORK/var/db" "$WORK/documents"
+# CI 上 mktemp 目录属主是 runner，容器内 appuser 写不进会让 SQLite 报
+# "unable to open database file: out of memory (14)"；真实部署权限由平台给。
+chmod -R 777 "$WORK/var" "$WORK/documents"
 tar -xf "$LPK" -C "$WORK/pkg"
 IMAGE="$(sed -n 's/^[[:space:]]*image:[[:space:]]*//p' "$WORK/pkg/manifest.yml" | head -1)"
 [ -n "$IMAGE" ] || { echo "smoke: lpk manifest 里没有 image:" >&2; exit 1; }
