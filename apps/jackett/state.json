@@ -1,7 +1,11 @@
 {
-  "lastSeenTag": "",
-  "publishedVersion": "0.24.1008",
+  "lastSeenTag": "v0.25.188",
+  "publishedVersion": "0.25.188",
   "copiedImages": {
     "linuxserver/jackett:0.25.188": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:97d519d6491ccd23"
-  }
+  },
+  "lastAction": "publish",
+  "releaseTag": "jackett-v0.25.188",
+  "releaseSha256": "2623939af8b63386d2bc9c92a09b0a7663d6e9935072a22022411466ed533fed",
+  "releaseSize": 10752
 }
