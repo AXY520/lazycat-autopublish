@@ -1,8 +1,8 @@
 {
-  "lastSeenTag": "v0.6.81",
-  "publishedVersion": "0.6.81",
+  "lastSeenTag": "v0.6.82",
+  "publishedVersion": "0.6.82",
   "lastAction": "publish",
-  "releaseTag": "dbx-v0.6.81",
-  "releaseSha256": "89638c3cf52b6466c6409abc88edccaad72cad2d13b52f73405e055e46911112",
+  "releaseTag": "dbx-v0.6.82",
+  "releaseSha256": "5ee2d004beab8d92dafffad55a7faee704778a6a3fda9d261434aca6573dcfed",
   "releaseSize": 150528
 }
