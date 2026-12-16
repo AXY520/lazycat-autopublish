@@ -23,7 +23,7 @@ docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d --name "$NAME" --network host \
   -v "$WORK/config":/config -v "$WORK/downloads":/downloads \
   -v "$WORK/pkg":/lzcapp/pkg:ro \
-  -e HOME=/config -e AUTO_UPDATE=false -e TZ=Asia/Shanghai "$IMAGE" >/dev/null
+  -e PUID="$(id -u)" -e PGID="$(id -g)" -e TZ=Asia/Shanghai "$IMAGE" >/dev/null
 ok=0
 for _ in $(seq 1 60); do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:9117/ 2>/dev/null || true)"
@@ -33,6 +33,9 @@ for _ in $(seq 1 60); do
 done
 if [ "$ok" != 1 ]; then
   echo "smoke: Jackett WebUI 9117 未就绪" >&2
+  curl -s -i --max-time 3 http://127.0.0.1:9117/UI/Dashboard 2>/dev/null | head -20 >&2 || true
+  find "$WORK/config" -maxdepth 3 >&2 || true
+  tail -50 "$WORK"/config/Jackett/log.txt "$WORK"/config/.config/Jackett/log.txt 2>/dev/null >&2 || true
   docker logs --tail 120 "$NAME" >&2 || true
   exit 1
 fi
