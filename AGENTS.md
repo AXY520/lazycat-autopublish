@@ -608,3 +608,26 @@ IMAGE_MODE=registry
 - [ ] 如果发布：商店返回“提交成功”，`state.json` 已更新（含 `releaseTag`）
 - [ ] 代码已提交并 push，`git status` 干净
 - [ ] 交付说明写清楚：包版本、上游版本、镜像 ref、已验证项、未验证项、商店审核状态
+
+---
+
+## 13. 实测教训（2026-12-16 jackett 接入，run #132–#137）
+
+- **LinuxServer 镜像冒烟必须对齐 PUID/PGID**：冒烟容器 `-e PUID="$(id -u)" -e PGID="$(id -g)"`。
+  PUID=0 或默认 911 与 CI mktemp 挂载目录属主不一致时，应用写不了 /config，
+  WebUI 直接回 HTTP 500（容器日志却显示启动成功）。go-novel-dl 的 db 权限失败同类。
+- **冒烟探针探真实页面，不要只探根路径**：Jackett 根路径 `/` 回 500，
+  `/UI/Dashboard` 回 302 跳登录页才是正常。探针路径按应用实际 UI 入口选，
+  接受 200/302/401/403。
+- **协作者加入：应用详情 403 也要直接 POST**：非协作者可能连
+  `GET /app/{id}` 都无权（jackett 实测），`join_collaborator.py` 已改
+  详情 403 时直接 `POST /app/{id}/collaborator/create`。
+- **copy-image 结果缓存**：`state.json` 的 `copiedImages`（源镜像 → 官方引用）
+  跨轮复用；workflow 的 always 步骤在失败轮次也提交 state.json，
+  否则失败后下轮重复复制同一镜像。
+- **商店 token 跨轮复用**：加密（商店密码 secret，AES-256）存 Actions cache，
+  每轮恢复后 `my-images` 校验、失效才重新登录。注意 actions/cache 自动保存
+  只在 job 成功时执行，必须用显式 `cache/save` + `if: always()`，
+  否则失败轮次 token 丢失、每轮重新登录。
+- **手动触发后要盯结果**：dispatch 后设一次性核查（或等巡检），
+  以 state.json `lastAction=publish` 回写为提交商店的证据，不要触发完就不管。
