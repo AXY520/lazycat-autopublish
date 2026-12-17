@@ -8,7 +8,7 @@ application:
 services:
   server:
     # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
-    image: registry.lazycat.cloud/aixinyin/linuxserver/jackett:97d519d6491ccd23
+    image: registry.lazycat.cloud/aixinyin/linuxserver/jackett:2bd9e496cb8e9385
     user: root
     binds:
     - /lzcapp/var/home/.config:/config
