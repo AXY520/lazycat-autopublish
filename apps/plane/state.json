@@ -1,4 +1,16 @@
 {
   "lastSeenTag": "",
-  "publishedVersion": "0.0.2"
+  "publishedVersion": "0.0.2",
+  "copiedImages": {
+    "makeplane/plane-proxy@sha256:591c138c26f848502a60135609ddf23a77fbcc992517b495045c9af74cd7e586": "registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:dd745cae34598c96",
+    "makeplane/plane-frontend@sha256:84610cddf7d2dc0456c465056f25895746206b324ea06ce2bdf9a4ed78f56355": "registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:6bfd27ff5f3bbd0d",
+    "makeplane/plane-space@sha256:32270a86d3034c05a35cad352d4b68976ea07a03115e2a6ff9aaff51f520d35d": "registry.lazycat.cloud/aixinyin/makeplane/plane-space:337d43f158f4c831",
+    "makeplane/plane-admin@sha256:b14f47638213917731e457343be459c9118dd29076f3b190c70ee9c9e64b594e": "registry.lazycat.cloud/aixinyin/makeplane/plane-admin:e09df09054551b6c",
+    "makeplane/plane-live@sha256:55427e257d17817d4b1c3ce5d03f13cd38df5b4f66139f192b20960fa49045d7": "registry.lazycat.cloud/aixinyin/makeplane/plane-live:1c11af252e116ef5",
+    "makeplane/plane-backend@sha256:2c5e4d623c9670bbfc19d5533020726c722a420c764504e99c57cd7434ea33c5": "registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18",
+    "postgres@sha256:4941ef97aaa2633ce9808f7766f8b8d746dd039ce8c51ca6da185c3dc63ab579": "registry.lazycat.cloud/aixinyin/library/postgres:ae2a844190ce1690",
+    "valkey/valkey@sha256:4c8d459cc26a2a7f55109fcafea181df38eb63c3ea193c0db21263dd4d6240d9": "registry.lazycat.cloud/aixinyin/valkey/valkey:87d1dcb8ca7d00ca",
+    "rabbitmq@sha256:567378bee7c4b7401bc5165e3ff406c4481ae3cbd9daed4ad3c2821bd97ae3f4": "registry.lazycat.cloud/aixinyin/library/rabbitmq:12b02a3aea4bddb7",
+    "pgsty/silo@sha256:39aab3c365848e32aca7b76c5b57f86d1cbca02d7b8f24e1fd1feff9fedddae5": "registry.lazycat.cloud/aixinyin/pgsty/silo:3b97ff2af0492eb5"
+  }
 }

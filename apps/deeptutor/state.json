@@ -1,4 +1,7 @@
 {
   "lastSeenTag": "v1.7.5",
-  "publishedVersion": "1.7.5"
+  "publishedVersion": "1.7.5",
+  "copiedImages": {
+    "ghcr.io/hkuds/deeptutor:1.7.7": "registry.lazycat.cloud/aixinyin/hkuds/deeptutor:d4f9e7d1317f79f6"
+  }
 }

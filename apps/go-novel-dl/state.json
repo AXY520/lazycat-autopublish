@@ -1,4 +1,7 @@
 {
   "lastSeenTag": "v1.0.17",
-  "publishedVersion": "1.0.17"
+  "publishedVersion": "1.0.17",
+  "copiedImages": {
+    "guohuiyuan/go-novel-dl:1.0.24": "registry.lazycat.cloud/aixinyin/guohuiyuan/go-novel-dl:2aeb09432e6ffcea"
+  }
 }
