@@ -28,7 +28,7 @@
 > 本仓库由 **Muse** 每 6 小时自动巡检 Issue（北京时间 01:07/07:07/13:07/19:07，赶在构建轮之前，处理完直接打包）：新应用接入自动更新的请求会被自动处理——查上游、核商店包、构建验证后直接提交并在 Issue 下回复结果（默认推送商店）；普通问题会分类汇总给维护者。想新增应用，提一个 Issue 附上上游仓库链接即可，剩下的交给巡检。
 >
 > <!-- schedule:begin -->
-> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-17 13:07 · 📦 构建发布 12-17 14:07 · 📦 构建冗余轮 12-17 15:07 · 📄 README 刷新 12-17 10:07 · 🎬 MoviePilot 12-17 11:07
+> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-17 19:07 · 📦 构建发布 12-17 14:07 · 📦 构建冗余轮 12-17 15:07 · 📄 README 刷新 12-17 16:07 · 🎬 MoviePilot 12-17 17:07
 > <!-- schedule:end -->
 
 ---
@@ -77,17 +77,17 @@
 
 | 应用 | 最新版本 | 商店版本 | 状态 | LPK |
 |---|---|---|---|---|
-| [anirss](apps/anirss) | 4.0.6 | [4.0.5 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.6/dev.libr.anirss-v4.0.6.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.6) |
+| [anirss](apps/anirss) | 4.0.6 | [4.0.6 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.0.6/dev.libr.anirss-v4.0.6.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.0.6) |
 | [autobangumi](apps/autobangumi) | 4.0.0 | [4.0.0 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.autobangumi) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/autobangumi-v4.0.0/cloud.lazycat.app.autobangumi-v4.0.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/autobangumi-v4.0.0) |
 | [danmu-api](apps/danmu-api) | 1.22.3 | [1.22.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.3/cloud.lazycat.app.danmu-api-v1.22.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.3) |
-| [dbx](apps/dbx) | 0.6.82 | [0.6.82 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.82/cloud.lazycat.app.dbx-v0.6.82.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.82) |
+| [dbx](apps/dbx) | 0.6.83 | [0.6.82 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.83/cloud.lazycat.app.dbx-v0.6.83.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.83) |
 | [deeptutor](apps/deeptutor) | 1.7.5 | [1.7.5 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.deeptutor) | ⏳ 待首轮构建 | — |
 | [fluxdown](apps/fluxdown) | 0.6.14 | [0.6.14 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.fluxdown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/fluxdown-v0.6.14/cloud.lazycat.app.fluxdown-v0.6.14.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/fluxdown-v0.6.14) |
 | [go-novel-dl](apps/go-novel-dl) | 1.0.24 | [1.0.17 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.go-novel-dl) | ⏳ 待首轮构建 | — |
 | [ipadown](apps/ipadown) | 0.6.32 | [0.6.32 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
-| [jackett](apps/jackett) | 0.25.188 | [0.24.1008 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jackett-v0.25.188/cloud.lazycat.app.jackett-v0.25.188.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jackett-v0.25.188) |
+| [jackett](apps/jackett) | 0.25.188 | [0.25.188 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jackett-v0.25.188/cloud.lazycat.app.jackett-v0.25.188.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jackett-v0.25.188) |
 | [misakadanmu](apps/misakadanmu) | 2.9.5 | — | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.5) |
-| [myip](apps/myip) | 8.4.0 | [4.5.1 ↗](https://lazycat.cloud/appstore/detail/jason5ng32.myip) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/myip-v8.4.0/jason5ng32.myip-v8.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/myip-v8.4.0) |
+| [myip](apps/myip) | 8.4.0 | [8.4.0 ↗](https://lazycat.cloud/appstore/detail/jason5ng32.myip) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/myip-v8.4.0/jason5ng32.myip-v8.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/myip-v8.4.0) |
 | [plane](apps/plane) | 1.5.1 | [0.0.2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | ⏳ 待首轮构建 | — |
 | [prowlarr](apps/prowlarr) | 3.1.0-5799 | [1.30.2-patch2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v3.1.0-5799) |
 | [qbittorrent](apps/qbittorrent) | 5.4.3 | [5.4.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
