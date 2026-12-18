@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.jackett
-version: 0.25.204
+version: 0.25.212
 name: Jackett
 description: 对您最喜爱的 torrent trackers 的 API 支持
 author: Jackett
