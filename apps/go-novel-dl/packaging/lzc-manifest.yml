@@ -13,7 +13,7 @@ usage: |
 services:
   novel-dl:
     # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
-    image: guohuiyuan/go-novel-dl:1.0.24
+    image: registry.lazycat.cloud/aixinyin/guohuiyuan/go-novel-dl:2aeb09432e6ffcea
     binds:
       # 只挂应用自己的数据子目录；/lzcapp/documents 由系统按 document.private 权限自动挂载，
       # 清单里不能再手动 bind 它的子路径

@@ -1,7 +1,11 @@
 {
-  "lastSeenTag": "v1.0.17",
-  "publishedVersion": "1.0.17",
+  "lastSeenTag": "v1.0.24",
+  "publishedVersion": "1.0.24",
   "copiedImages": {
     "guohuiyuan/go-novel-dl:1.0.24": "registry.lazycat.cloud/aixinyin/guohuiyuan/go-novel-dl:2aeb09432e6ffcea"
-  }
+  },
+  "lastAction": "publish",
+  "releaseTag": "go-novel-dl-v1.0.24",
+  "releaseSha256": "7357ac9bf864fce3749a29c1734cd6c974b3f3bc90baf5197d7504080599a6a1",
+  "releaseSize": 108544
 }
