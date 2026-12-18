@@ -6,7 +6,7 @@ application:
 
 services:
   plane:
-    image: makeplane/plane-proxy:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:dd745cae34598c96
     depends_on:
       - web
       - space
@@ -23,16 +23,16 @@ services:
       sed -i -E 's/(reverse_proxy [^[:space:]]+ )((space|admin|live|api|plane-minio|web)):([0-9]+)/\1\2.cloud.lazycat.app.plane.lzcapp:\4/' /etc/caddy/Caddyfile
 
   web:
-    image: makeplane/plane-frontend:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:6bfd27ff5f3bbd0d
 
   space:
-    image: makeplane/plane-space:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-space:337d43f158f4c831
 
   admin:
-    image: makeplane/plane-admin:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-admin:e09df09054551b6c
 
   live:
-    image: makeplane/plane-live:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-live:1c11af252e116ef5
     depends_on:
       - api
     environment:
@@ -41,7 +41,7 @@ services:
       LIVE_SERVER_SECRET_KEY: '{{ stable_secret "plane-live" }}'
 
   api:
-    image: makeplane/plane-backend:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18
     command: /bin/sh -ec './bin/docker-entrypoint-migrator.sh && exec ./bin/docker-entrypoint-api.sh'
     depends_on:
       - plane-postgres
@@ -74,21 +74,21 @@ services:
       start_period: 180s
 
   worker:
-    image: makeplane/plane-backend:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18
     command: ./bin/docker-entrypoint-worker.sh
     depends_on:
       - api
     environment: *backend
 
   beat-worker:
-    image: makeplane/plane-backend:v1.5.1
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18
     command: ./bin/docker-entrypoint-beat.sh
     depends_on:
       - api
     environment: *backend
 
   plane-postgres:
-    image: postgres:16.13-alpine
+    image: registry.lazycat.cloud/aixinyin/library/postgres:ae2a844190ce1690
     user: root
     environment:
       POSTGRES_USER: plane
@@ -109,7 +109,7 @@ services:
       retries: 20
 
   plane-redis:
-    image: valkey/valkey:7.2.11-alpine
+    image: registry.lazycat.cloud/aixinyin/valkey/valkey:87d1dcb8ca7d00ca
     binds:
       - /lzcapp/var/redis:/data
     healthcheck:
@@ -119,7 +119,7 @@ services:
       retries: 20
 
   plane-mq:
-    image: rabbitmq:3.13.6-management-alpine
+    image: registry.lazycat.cloud/aixinyin/library/rabbitmq:12b02a3aea4bddb7
     environment:
       RABBITMQ_DEFAULT_USER: plane
       RABBITMQ_DEFAULT_PASS: '{{ stable_secret "plane-mq" }}'
@@ -134,7 +134,7 @@ services:
       retries: 20
 
   plane-minio:
-    image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    image: registry.lazycat.cloud/aixinyin/pgsty/silo:3b97ff2af0492eb5
     command: 'server /export --console-address :9090'
     environment:
       MINIO_ROOT_USER: plane-storage

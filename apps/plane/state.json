@@ -1,6 +1,6 @@
 {
-  "lastSeenTag": "",
-  "publishedVersion": "0.0.2",
+  "lastSeenTag": "v1.5.2",
+  "publishedVersion": "1.5.2",
   "copiedImages": {
     "makeplane/plane-proxy@sha256:591c138c26f848502a60135609ddf23a77fbcc992517b495045c9af74cd7e586": "registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:dd745cae34598c96",
     "makeplane/plane-frontend@sha256:84610cddf7d2dc0456c465056f25895746206b324ea06ce2bdf9a4ed78f56355": "registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:6bfd27ff5f3bbd0d",
@@ -12,5 +12,9 @@
     "valkey/valkey@sha256:4c8d459cc26a2a7f55109fcafea181df38eb63c3ea193c0db21263dd4d6240d9": "registry.lazycat.cloud/aixinyin/valkey/valkey:87d1dcb8ca7d00ca",
     "rabbitmq@sha256:567378bee7c4b7401bc5165e3ff406c4481ae3cbd9daed4ad3c2821bd97ae3f4": "registry.lazycat.cloud/aixinyin/library/rabbitmq:12b02a3aea4bddb7",
     "pgsty/silo@sha256:39aab3c365848e32aca7b76c5b57f86d1cbca02d7b8f24e1fd1feff9fedddae5": "registry.lazycat.cloud/aixinyin/pgsty/silo:3b97ff2af0492eb5"
-  }
+  },
+  "lastAction": "release-only",
+  "releaseTag": "plane-v1.5.2",
+  "releaseSha256": "c4ee8f5d286267452d8358a8e748243e74fa6f3fc8fbc0451357e7fc9f4f4d99",
+  "releaseSize": 11264
 }

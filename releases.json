@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T09:48:17Z",
+  "updatedAt": "2026-12-18T05:20:32Z",
   "apps": [
     {
       "name": "misakadanmu",
@@ -22,6 +22,17 @@
       "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/moviepilot-v3.3.6/MoviePilot-3.3.6-linux-amd64.lpk",
       "lpkSha256": "212159ea0e2c21416c05587ecac45406d6010433454415a060c1d74440b1783b",
       "lpkSize": 25088,
+      "arch": "amd64"
+    },
+    {
+      "name": "plane",
+      "packageId": "cloud.lazycat.app.plane",
+      "version": "1.5.2",
+      "upstreamTag": "v1.5.2",
+      "releaseTag": "plane-v1.5.2",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/plane-v1.5.2/cloud.lazycat.app.plane-v1.5.2.lpk",
+      "lpkSha256": "c4ee8f5d286267452d8358a8e748243e74fa6f3fc8fbc0451357e7fc9f4f4d99",
+      "lpkSize": 11264,
       "arch": "amd64"
     },
     {

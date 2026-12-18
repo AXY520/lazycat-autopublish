@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.plane
-version: "1.5.1"
+version: 1.5.2
 name: Plane
 description: 项目管理工具，支持任务跟踪、看板、周期和协作文档。
 author: Plane authors
