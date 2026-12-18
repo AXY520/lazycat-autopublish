@@ -6,7 +6,7 @@ application:
 
 services:
   ani-rss:
-    image: registry.lazycat.cloud/aixinyin/wushuo894/ani-rss:306cca16072045c6
+    image: registry.lazycat.cloud/aixinyin/wushuo894/ani-rss:16f6386192e06da9
     environment:
       - PORT=7789
       - CONFIG=/config
