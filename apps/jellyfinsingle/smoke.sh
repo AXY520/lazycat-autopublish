@@ -55,8 +55,8 @@ docker run -d --name "$NAME" --network host \
 
 ok=0
 for _ in $(seq 1 90); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:8096/health 2>/dev/null || true)"
-  if [ "$code" = "200" ]; then
+  body="$(curl -fsS --max-time 3 http://127.0.0.1:8096/health 2>/dev/null || true)"
+  if [ "$body" = "Healthy" ]; then
     ok=1
     break
   fi
@@ -64,19 +64,24 @@ for _ in $(seq 1 90); do
   sleep 2
 done
 if [ "$ok" != 1 ]; then
-  echo "smoke: Jellyfin /health (8096) 未就绪" >&2
+  echo "smoke: Jellyfin /health (8096) 未就绪（最后状态：${body:-无响应}）" >&2
   docker logs --tail 120 "$NAME" >&2 || true
   exit 1
 fi
 
-web_code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:8096/web/ 2>/dev/null || true)"
-case "$web_code" in
-  200|302) ;;
-  *)
-    echo "smoke: Jellyfin /web/ 返回异常状态码 $web_code" >&2
-    docker logs --tail 80 "$NAME" >&2 || true
-    exit 1
-    ;;
-esac
+web_ok=0
+web_code=""
+for _ in $(seq 1 30); do
+  web_code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:8096/web/ 2>/dev/null || true)"
+  case "$web_code" in
+    200|302) web_ok=1; break ;;
+  esac
+  sleep 2
+done
+if [ "$web_ok" != 1 ]; then
+  echo "smoke: Jellyfin /web/ 返回异常状态码 ${web_code:-无响应}" >&2
+  docker logs --tail 80 "$NAME" >&2 || true
+  exit 1
+fi
 
 echo "smoke: Jellyfin 正常（$VERSION，/health=200，/web/=$web_code，5 项自动注入均保留）"
