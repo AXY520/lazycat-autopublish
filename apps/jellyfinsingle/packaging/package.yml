@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.jellyfinsingle
-version: "10.10.11"
+version: 12.4.0
 name: Jellyfin
 description: 一套多媒体应用程序软件套装
 author: Jellyfin

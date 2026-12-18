@@ -1,8 +1,11 @@
 {
-  "lastSeenTag": "v10.10.11",
-  "publishedVersion": "10.10.11",
+  "lastSeenTag": "v12.4",
+  "publishedVersion": "12.4.0",
   "lastAction": "publish",
   "copiedImages": {
     "jellyfin/jellyfin:12.4": "registry.lazycat.cloud/aixinyin/jellyfin/jellyfin:f2efb92fb6ed0381"
-  }
+  },
+  "releaseTag": "jellyfinsingle-v12.4.0",
+  "releaseSha256": "1f307c4bf09431ec609ab7bbaf1e8c155589630ed389ed615cd48bda461ccb2a",
+  "releaseSize": 29184
 }

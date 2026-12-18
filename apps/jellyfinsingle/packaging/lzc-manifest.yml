@@ -106,7 +106,7 @@ application:
 
 services:
   jellyfin:
-    image: registry.lazycat.cloud/nyanmisaka/jellyfin:250503-amd64
+    image: registry.lazycat.cloud/aixinyin/jellyfin/jellyfin:f2efb92fb6ed0381
     binds:
       - /lzcapp/var/config:/config
       - /lzcapp/var/cache:/cache
