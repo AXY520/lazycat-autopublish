@@ -64,13 +64,14 @@ docker run -d --name "$NAME" --network host \
 
 ok=0
 for _ in $(seq 1 90); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:3782/ 2>/dev/null || true)"
-  case "$code" in 200|302|401|403) ok=1; break ;; esac
+  # Next.js 根路径会重定向到 /chat（HTTP 307），跟随跳转验证实际页面。
+  code="$(curl -sL --max-redirs 5 -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:3782/ 2>/dev/null || true)"
+  case "$code" in 200|401|403) ok=1; break ;; esac
   [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null || echo false)" = true ] || break
   sleep 2
 done
 if [ "$ok" != 1 ]; then
-  echo "smoke: Web 界面 3782 未就绪" >&2
+  echo "smoke: Web 界面 3782 未就绪（HTTP $code）" >&2
   docker logs --tail 120 "$NAME" >&2 || true
   exit 1
 fi

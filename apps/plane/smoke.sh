@@ -27,6 +27,7 @@ fi
 
 "$PYTHON" - "$WORK" "$PKG_ID" "$IMAGE_TAG" "${REGISTRY_IMAGES[@]}" <<'PY'
 import json
+import os
 import pathlib
 import re
 import secrets
@@ -61,12 +62,15 @@ for name, service in manifest["services"].items():
         # Validate the release image from the LPK, with an upstream fallback when the
         # official repository requires a box credential or is still propagating it.
         image_configs[image] = image
-        if image.startswith("registry.lazycat.cloud/") and subprocess.run(
+        if os.environ.get("DRY_RUN") == "1":
+            image_configs[image] = sources[name]
+        elif image.startswith("registry.lazycat.cloud/") and subprocess.run(
             ["timeout", "40", "docker", "pull", "-q", image], stdout=subprocess.DEVNULL, check=False
         ).returncode:
             image_configs[image] = sources[name]
-            # 回退到上游镜像后必须先拉取，否则后面的 inspect / compose --pull never 都会失败
-            subprocess.run(["docker", "pull", "-q", sources[name]], check=True)
+        resolved = image_configs[image]
+        if subprocess.run(inspect + [resolved], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+            subprocess.run(["docker", "pull", "-q", "--platform", "linux/amd64", resolved], check=True)
     image = image_configs[image]
     config = {
         "image": image,
@@ -101,15 +105,18 @@ PY
 
 # A legacy data directory must stop PostgreSQL before it initializes a fresh database.
 printf '16\n' > "$WORK/var/pgdata/PG_VERSION"
-if "${compose[@]}" run --rm --no-deps plane-postgres > "$WORK/legacy.log" 2>&1 ||
+if timeout 45 "${compose[@]}" run --rm --no-deps plane-postgres > "$WORK/legacy.log" 2>&1 ||
    ! grep -q 'Legacy Plane database found' "$WORK/legacy.log"; then
   cat "$WORK/legacy.log" >&2
   exit 1
 fi
 rm "$WORK/var/pgdata/PG_VERSION"
 
-if ! "${compose[@]}" up -d --pull never --wait --wait-timeout 240; then
-  "${compose[@]}" logs --tail 40 >&2
+if ! "${compose[@]}" up -d --pull never --wait --wait-timeout 360; then
+  if api_container="$("${compose[@]}" ps -aq api)" && [ -n "$api_container" ]; then
+    docker inspect --format '{{json .State.Health}}' "$api_container" >&2 || true
+  fi
+  "${compose[@]}" logs --tail 80 >&2
   exit 1
 fi
 address="$("${compose[@]}" port plane 80)"

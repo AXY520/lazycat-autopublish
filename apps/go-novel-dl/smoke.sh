@@ -51,13 +51,14 @@ docker run -d --name "$NAME" --network host \
 
 ok=0
 for _ in $(seq 1 60); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:8080/novel 2>/dev/null || true)"
+  # Gin 的页面路由是 /novel/，不带末尾斜杠会返回 HTTP 301。
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:8080/novel/ 2>/dev/null || true)"
   case "$code" in 200|302|401|403) ok=1; break ;; esac
   [ "$(docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null || echo false)" = true ] || break
   sleep 2
 done
 if [ "$ok" != 1 ]; then
-  echo "smoke: Web 界面 /novel 未就绪" >&2
+  echo "smoke: Web 界面 /novel/ 未就绪（HTTP $code）" >&2
   docker logs --tail 120 "$NAME" >&2 || true
   exit 1
 fi
