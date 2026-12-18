@@ -1,5 +1,8 @@
 {
   "lastSeenTag": "v10.10.11",
   "publishedVersion": "10.10.11",
-  "lastAction": "publish"
+  "lastAction": "publish",
+  "copiedImages": {
+    "jellyfin/jellyfin:12.4": "registry.lazycat.cloud/aixinyin/jellyfin/jellyfin:f2efb92fb6ed0381"
+  }
 }
