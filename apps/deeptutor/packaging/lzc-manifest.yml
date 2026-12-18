@@ -19,7 +19,7 @@ application:
               fileInput: true
 services:
   deeptutor:
-    image: ghcr.io/hkuds/deeptutor:1.7.7
+    image: registry.lazycat.cloud/aixinyin/hkuds/deeptutor:d4f9e7d1317f79f6
     environment:
       - TZ=Asia/Shanghai
       - >-

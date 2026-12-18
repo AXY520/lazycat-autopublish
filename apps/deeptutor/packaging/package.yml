@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.deeptutor
-version: 1.7.5
+version: 1.7.7
 name: DeepTutor
 description: >-
   Agent-native intelligent learning companion with chat, research, solving,

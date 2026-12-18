@@ -1,7 +1,11 @@
 {
-  "lastSeenTag": "v1.7.5",
-  "publishedVersion": "1.7.5",
+  "lastSeenTag": "v1.7.7",
+  "publishedVersion": "1.7.7",
   "copiedImages": {
     "ghcr.io/hkuds/deeptutor:1.7.7": "registry.lazycat.cloud/aixinyin/hkuds/deeptutor:d4f9e7d1317f79f6"
-  }
+  },
+  "lastAction": "publish",
+  "releaseTag": "deeptutor-v1.7.7",
+  "releaseSha256": "b556d239de5d7344340ef3330dee18ac456a5261415431106d336410cbee6531",
+  "releaseSize": 1245696
 }
