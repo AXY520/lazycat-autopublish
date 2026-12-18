@@ -1,0 +1,117 @@
+application:
+  subdomain: jellyfinsingle
+  background_task: true
+  gpu_accel: true
+  public_path:
+    - /
+  routes:
+    - /=http://jellyfin.cloud.lazycat.app.jellyfinsingle.lzcapp:8096
+  injects:
+    - id: jellyfin-logout
+      auth_required: false
+      "on": response
+      when:
+        - /Sessions/Logout
+      do: |
+        ctx.persist.del("jellyfin.password");
+    - id: jellyfin-capture-password
+      auth_required: false
+      "on": request
+      when:
+        - /Startup/User
+        - /Users/*
+      unless:
+        - /Users/AuthenticateByName
+      do: |
+        const path = String(ctx.request.path || "");
+        const method = String(ctx.request.method || "").toUpperCase();
+
+        const isSetup = path === "/Startup/User" && method === "POST";
+        const isUserAuth = /^\/Users\/AuthenticateByName$/i.test(path) && method === "POST";
+        const isPasswordUpdate = /^\/Users\/[^/]+\/(Password|EasyPassword)$/i.test(path) && (method === "POST" || method === "PUT");
+        if (!isSetup && !isUserAuth && !isPasswordUpdate) return;
+
+        let payload = null;
+        try {
+          payload = ctx.body.getJSON();
+        } catch {
+          payload = null;
+        }
+        if (!payload || typeof payload !== "object") return;
+
+        const pickString = (...values) => values.find((v) => typeof v === "string" && v.length > 0) ?? "";
+        const username = pickString(payload.Name, payload.Username, payload.UserName, payload.userName);
+        const password = pickString(
+          payload.NewPw,
+          payload.NewPassword,
+          payload.newPw,
+          payload.newPassword,
+          payload.Password,
+          payload.password,
+          payload.Pw,
+          payload.pw,
+        );
+
+        if (username) ctx.flow.set("jf_pending_username", username);
+        if (password) ctx.flow.set("jf_pending_password", password);
+
+    - id: jellyfin-commit-password
+      auth_required: false
+      "on": response
+      when:
+        - /Startup/User
+        - /Users/*
+      unless:
+        - /Users/AuthenticateByName
+      do: |
+        if (ctx.status < 200 || ctx.status >= 300) return;
+
+        const username = ctx.flow.get("jf_pending_username");
+        const password = ctx.flow.get("jf_pending_password");
+        if (typeof username === "string" && username.length > 0) {
+          ctx.persist.set("jellyfin.username", username);
+        }
+        if (typeof password === "string" && password.length > 0) {
+          ctx.persist.set("jellyfin.password", password);
+        }
+
+    - id: jellyfin-login-autofill
+      when:
+        - /web/*#/login.html*
+        - /web/*#/startup/login*
+        - /web/*#/login
+        - /web/*#/login?*
+      do:
+        - src: builtin://simple-inject-password
+          params:
+            user:
+              $persist: jellyfin.username
+            password:
+              $persist: jellyfin.password
+            userSelector: "#txtManualName"
+            passwordSelector: "#txtManualPassword"
+
+    - id: jellyfin-userprofile-current-password
+      when:
+        - /web/*#/userprofile.html*
+        - /web/*#/userprofile
+        - /web/*#/userprofile?*
+      do:
+        - src: builtin://simple-inject-password
+          params:
+            password:
+              $persist: jellyfin.password
+            passwordSelector: "#txtCurrentPassword"
+            autoSubmit: false
+
+services:
+  jellyfin:
+    image: registry.lazycat.cloud/nyanmisaka/jellyfin:250503-amd64
+    binds:
+      - /lzcapp/var/config:/config
+      - /lzcapp/var/cache:/cache
+      - /lzcapp/run/mnt/media:/media/
+
+ext_config:
+  enable_document_access: true
+  enable_media_access: true

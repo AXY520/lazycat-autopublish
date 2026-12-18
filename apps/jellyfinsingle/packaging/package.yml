@@ -1,0 +1,28 @@
+package: cloud.lazycat.app.jellyfinsingle
+version: "10.10.11"
+name: Jellyfin
+description: 一套多媒体应用程序软件套装
+author: Jellyfin
+license: GPL-2.0
+homepage: https://jellyfin.org
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: Jellyfin
+    description: 一套多媒体应用程序软件套装
+  en-US:
+    name: Jellyfin
+    description: A suite of multimedia applications
+
+permissions:
+  required:
+    - net.internet
+    - media.read
+    - document.read
+  optional:
+    - net.lan
+    - media.write
+    - document.write
+    - device.dri.render
