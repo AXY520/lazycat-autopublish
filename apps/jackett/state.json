@@ -1,13 +1,14 @@
 {
-  "lastSeenTag": "v0.25.212",
-  "publishedVersion": "0.25.212",
+  "lastSeenTag": "v0.25.221",
+  "publishedVersion": "0.25.221",
   "copiedImages": {
     "linuxserver/jackett:0.25.188": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:97d519d6491ccd23",
     "linuxserver/jackett:0.25.204": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:2bd9e496cb8e9385",
-    "linuxserver/jackett:0.25.212": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:27ec7c2e92d01df1"
+    "linuxserver/jackett:0.25.212": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:27ec7c2e92d01df1",
+    "linuxserver/jackett:0.25.221": "registry.lazycat.cloud/aixinyin/linuxserver/jackett:8e5699855c103a59"
   },
   "lastAction": "publish",
-  "releaseTag": "jackett-v0.25.212",
-  "releaseSha256": "13d0192bebcabe1f69e814446aab74577aedb41c94e3643cb881e13248bf6bd5",
+  "releaseTag": "jackett-v0.25.221",
+  "releaseSha256": "219d6dc874ccf73ccd4bd0772f7fa4e46377f2b81af0069243a3f4fec858762f",
   "releaseSize": 10752
 }
