@@ -107,7 +107,7 @@ jobs:
             else
               st="❌"; fail=1
             fi
-            note="$(grep -oE 'RESULT: .*' "$log" | tail -1 | sed 's/^RESULT: //' | cut -c1-120 | sed 's/|/∣/g')"
+            note="$(grep -oE 'RESULT: .*' "$log" | tail -1 | sed 's/^RESULT: //' | cut -c1-120 | sed 's/|/∣/g' || true)"
             echo "| $app | $st | ${note:--} |" >> "$GITHUB_STEP_SUMMARY"
           done
           exit "$fail"
