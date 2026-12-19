@@ -28,7 +28,7 @@
 > 本仓库由 **Muse** 每 6 小时自动巡检 Issue（北京时间 01:07/07:07/13:07/19:07，赶在构建轮之前，处理完直接打包）：新应用接入自动更新的请求会被自动处理——查上游、核商店包、构建验证后直接提交并在 Issue 下回复结果（默认推送商店）；普通问题会分类汇总给维护者。想新增应用，提一个 Issue 附上上游仓库链接即可，剩下的交给巡检。
 >
 > <!-- schedule:begin -->
-> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-20 01:07 · 📦 构建发布 12-19 20:07 · 📦 构建冗余轮 12-19 21:07 · 📄 README 刷新 12-19 22:07 · 🎬 MoviePilot 12-19 23:07
+> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-20 01:07 · 📦 构建发布 12-20 02:07 · 📦 构建冗余轮 12-19 21:07 · 📄 README 刷新 12-19 22:07 · 🎬 MoviePilot 12-19 23:07
 > <!-- schedule:end -->
 
 ---
@@ -65,7 +65,7 @@
 | <img src="apps/go-novel-dl/packaging/icon.png" width="28"> | [go-novel-dl](apps/go-novel-dl) | [guohuiyuan/go-novel-dl](https://github.com/guohuiyuan/go-novel-dl) | [`cloud.lazycat.app.go-novel-dl ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.go-novel-dl) | 多源小说搜索、阅读与下载 | 📦 仅 Release |
 | <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | [`cloud.lazycat.app.plane ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 项目管理工具（上游社区版） | 🚧 接入中 |
 | <img src="apps/jackett/packaging/icon.png" width="28"> | [jackett](apps/jackett) | [Jackett/Jackett](https://github.com/Jackett/Jackett) | [`cloud.lazycat.app.jackett ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | 种子 tracker 索引器代理（LinuxServer 镜像） | 🚧 接入中 |
-| <img src="apps/jellyfinsingle/packaging/icon.png" width="28"> | [jellyfinsingle](apps/jellyfinsingle) | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | [`cloud.lazycat.app.jellyfinsingle ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jellyfinsingle) | 媒体服务器（官方镜像，保留自动登录注入） | 🚧 接入中 |
+| <img src="apps/jellyfinsingle/packaging/icon.png" width="28"> | [jellyfinsingle](apps/jellyfinsingle) | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | [`cloud.lazycat.app.jellyfinsingle ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jellyfinsingle) | 媒体服务器（官方镜像，保留自动登录注入） | 🏪 商店 |
 | | [moviepilot](release-apps/moviepilot) | [jxxghp/MoviePilot](https://github.com/jxxghp/MoviePilot) | `org.moviepilot.lazycat` | 影视自动化管理（独立工作流） | 📦 仅 Release |
 
 各应用的版本映射小技巧（tag 前缀、包版本独立递增、四段版本映射等）写在各自的 `app.env` 与 [AGENTS.md](AGENTS.md) 里。
@@ -87,7 +87,7 @@
 | [go-novel-dl](apps/go-novel-dl) | 1.1.0 | [1.0.17 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.go-novel-dl) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/go-novel-dl-v1.1.0/cloud.lazycat.app.go-novel-dl-v1.1.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/go-novel-dl-v1.1.0) |
 | [ipadown](apps/ipadown) | 0.6.32 | [0.6.32 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.ipadown) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/ipadown-v0.6.32/cloud.lazycat.app.ipadown-v0.6.32.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/ipadown-v0.6.32) |
 | [jackett](apps/jackett) | 0.25.221 | [0.25.204 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jackett-v0.25.221/cloud.lazycat.app.jackett-v0.25.221.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jackett-v0.25.221) |
-| [jellyfinsingle](apps/jellyfinsingle) | 12.4.0 | — | 📦 商店无包 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jellyfinsingle-v12.4.0/cloud.lazycat.app.jellyfinsingle-v12.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jellyfinsingle-v12.4.0) |
+| [jellyfinsingle](apps/jellyfinsingle) | 12.4.0 | [12.4.0 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jellyfinsingle) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jellyfinsingle-v12.4.0/cloud.lazycat.app.jellyfinsingle-v12.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jellyfinsingle-v12.4.0) |
 | [misakadanmu](apps/misakadanmu) | 2.9.5 | — | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.5) |
 | [myip](apps/myip) | 8.4.0 | [8.4.0 ↗](https://lazycat.cloud/appstore/detail/jason5ng32.myip) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/myip-v8.4.0/jason5ng32.myip-v8.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/myip-v8.4.0) |
 | [plane](apps/plane) | 1.5.2 | [0.0.2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/plane-v1.5.2/cloud.lazycat.app.plane-v1.5.2.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/plane-v1.5.2) |
