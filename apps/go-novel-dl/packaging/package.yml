@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.go-novel-dl
-version: 1.0.24
+version: 1.1.0
 name: Go Novel DL
 description: 多源小说搜索、阅读与下载工具，提供 Web 界面、任务队列和 TXT/HTML/EPUB 导出。
 author: guohuiyuan
