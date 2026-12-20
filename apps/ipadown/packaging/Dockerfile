@@ -13,7 +13,7 @@ RUN --mount=type=cache,id=ipadown-cargo-registry,target=/usr/local/cargo/registr
 # ---------- 运行 ----------
 FROM debian:bookworm-slim
 ARG TARGETARCH
-ARG IPATOOL_VERSION=2.8.1
+ARG IPATOOL_VERSION=2.8.2
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip \
     && rm -rf /var/lib/apt/lists/*
 # Apple Root CA：gsa.apple.com（ipatool 2.8 登录/设备证明）证书链的根；Debian/Mozilla
@@ -29,8 +29,8 @@ RUN mkdir -p /usr/local/share/ipatool \
 # 2.7.0 修复 redownload 请求被苹果 403 拒绝（空响应体）的问题
 RUN arch="${TARGETARCH:-amd64}" \
     && case "$arch" in \
-         amd64) expected="c5a7d35d98a0ac41fbb9d21c19437c3e6006c6e32556f484d09ed26872f9c283" ;; \
-         arm64) expected="64dc6311acbd92f8165fe382ee86852f520b23355dae65933cb0f60177357116" ;; \
+         amd64) expected="96f014c9f7a46e0ea3770b87808c2cccb60b18ba4cf85e806dfcb91bea485d0c" ;; \
+         arm64) expected="7879ecc53bb11b2a990c5bcd5c17ac8f1c987f3f1186ab25c4a284c5e06bea30" ;; \
          *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
        esac \
     && curl -sfL --retry 5 --retry-all-errors --retry-delay 5 \
