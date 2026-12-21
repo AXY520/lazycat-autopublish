@@ -1,11 +1,12 @@
 {
-  "lastSeenTag": "v0.6.83",
-  "publishedVersion": "0.6.83",
+  "lastSeenTag": "v0.6.84",
+  "publishedVersion": "0.6.84",
   "lastAction": "publish",
-  "releaseTag": "dbx-v0.6.83",
-  "releaseSha256": "65cd18144506954bfa46ca997fb53535c29b774aa54e0004f4a201483ae70100",
+  "releaseTag": "dbx-v0.6.84",
+  "releaseSha256": "cc03faa71583cf469a24e8ba4b0502cf4ac19f7543ccd555e7683941dfe0e27b",
   "releaseSize": 150528,
   "copiedImages": {
-    "t8y2/dbx:0.6.83": "registry.lazycat.cloud/aixinyin/t8y2/dbx:1e378c8f3c8cceab"
+    "t8y2/dbx:0.6.83": "registry.lazycat.cloud/aixinyin/t8y2/dbx:1e378c8f3c8cceab",
+    "t8y2/dbx:0.6.84": "registry.lazycat.cloud/aixinyin/t8y2/dbx:80e81901b55b2d57"
   }
 }
