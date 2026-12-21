@@ -27,6 +27,7 @@ application:
     - /api/share/
     - /health
     - /healthz
+    - /api/health
   # 免密登录三阶段 inject (Jellyfin 模式)
   injects:
     # request 阶段: 抓 register / login / change_password 请求里的用户名密码
@@ -146,7 +147,7 @@ services:
       - /lzcapp/var/storage:/fast-note-sync/storage
       - /lzcapp/var/storage:/fast-note-sync/config
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/healthz"]
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/api/health"]
       interval: 30s
       timeout: 5s
       start_period: 20s
