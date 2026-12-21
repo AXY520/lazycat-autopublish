@@ -1,0 +1,153 @@
+application:
+  subdomain: notesync
+  multi_instance: false
+  # 用 upstreams + disable_trim_location 让 /api 前缀原样转给后端
+  # 否则 routes 默认 trim 前缀, /api/user/login 会被转发成 /user/login
+  upstreams:
+    - location: /api
+      backend: http://web.f00700f.fast-note-sync.lzcapp:9000
+      disable_trim_location: true
+  routes:
+    - /=http://web.f00700f.fast-note-sync.lzcapp:9000
+  # 公开路径 (无需 OIDC 登录也能访问)
+  public_path:
+    - / # 根路径 (访客直接进 webgui, 不触发 OIDC)
+    - /api/user/login
+    - /api/user/register
+    - /api/user/info
+    - /api/user/change_password
+    - /api/auth/logout
+    - /assets/
+    - /static/
+    - /webgui
+    - /webgui/
+    - /webgui/*
+    - /api/oauth/
+    - /api/v1/oauth/
+    - /api/share/
+    - /health
+    - /healthz
+  # 免密登录三阶段 inject (Jellyfin 模式)
+  injects:
+    # request 阶段: 抓 register / login / change_password 请求里的用户名密码
+    - id: fnss-capture-credentials
+      auth_required: false
+      on: request
+      when:
+        - /api/user/register
+        - /api/user/login
+        - /api/user/change_password
+      do: |
+        const path = String(ctx.request.path || "");
+        const method = String(ctx.request.method || "").toUpperCase();
+        if (method !== "POST") return;
+
+        let payload = null;
+        try { payload = ctx.body.getJSON(); } catch { return; }
+        if (!payload || typeof payload !== "object") return;
+
+        const username = payload.username || payload.Username || payload.user_name || payload.credentials;
+        const password = payload.password || payload.Password || payload.Pwd;
+        const oldPassword = payload.old_password || payload.OldPassword;
+        const newPassword = payload.new_password || payload.NewPassword;
+
+        if (username) ctx.flow.set("fnss_pending_username", String(username));
+        if (password) ctx.flow.set("fnss_pending_password", String(password));
+        if (oldPassword) ctx.flow.set("fnss_pending_old_password", String(oldPassword));
+        if (newPassword) ctx.flow.set("fnss_pending_new_password", String(newPassword));
+
+    # response 阶段: 仅成功时把密码提交到 persist
+    - id: fnss-commit-credentials
+      auth_required: false
+      on: response
+      when:
+        - /api/user/register
+        - /api/user/login
+        - /api/user/change_password
+      do: |
+        if (ctx.status < 200 || ctx.status >= 300) return;
+        const username = ctx.flow.get("fnss_pending_username");
+        const password = ctx.flow.get("fnss_pending_password");
+        if (typeof username === "string" && username.length > 0) {
+          ctx.persist.set("fnss.username", username);
+        }
+        // change_password -- use new_password on success
+        const reqPath = String(ctx.request.path || "");
+        let effectivePassword = password;
+        if (reqPath.indexOf("change_password") !== -1) {
+          const newPwd = ctx.flow.get("fnss_pending_new_password");
+          if (typeof newPwd === "string" && newPwd.length >0) {
+            effectivePassword = newPwd;
+          }
+        }
+        if (typeof effectivePassword === "string" && effectivePassword.length >0) {
+          ctx.persist.set("fnss.password", effectivePassword);
+        }
+    # browser 阶段: 登录页 / 改密页自动填充 (SPA 在 /webgui)
+    - id: fnss-login-autofill
+      on: browser
+      when:
+        - /webgui
+        - /webgui/*
+      do:
+        - src: builtin://simple-inject-password
+          params:
+            # 优先级: $persist (用户改密后更新) > default (部署参数)
+            user:
+              $persist: fnss.username
+              default: '{{ .U.login_user }}'
+            password:
+              $persist: fnss.password
+              default: '{{ .U.login_password }}'
+            allowPasswordOnly: true
+            autoSubmit: false   # SPA 表单由前端处理, 不抢着提交
+
+services:
+  web:
+    # 懒猫 registry 上的作者官方镜像 (已 copy-image 同步)
+    # 流水线 copy-image 后改写为官方引用
+    image: haierkeys/fast-note-sync-service:3.7.0
+    # 懒猫: setup_script 在 entrypoint 前跑, 用它等 fnss 起来后自动注册初始用户
+    # (懒猫原版 entrypoint 是 entrypoint.sh, 跑 binary run)
+    setup_script: |
+      # 接管 entrypoint, 永远不让懒猫接力
+      # 1. 后台启动 fnss (setsid 脱离 setup_script 进程组, 防止挂掉)
+      setsid /entrypoint.sh < /dev/null > /tmp/entrypoint.log 2>&1 &
+      EP_PID=$!
+      # 2. 等 fnss healthz 通过 (最多等 30s)
+      for i in $(seq 1 30); do
+        if wget -q --spider http://localhost:9000/healthz 2>/dev/null; then
+          break
+        fi
+        sleep 1
+      done
+      # 3. 调 /api/user/register 创建第一个用户 (懒猫盒子默认账号 landan)
+      # 失败也不致命 (用户可能已经注册过)
+      # 关键: 需要 x-client: webgui 头 + confirmPassword + 合法 email (fnss binding 验证)
+      curl -sS -X POST http://localhost:9000/api/user/register \
+        -H "Content-Type: application/json" \
+        -H "x-client: webgui" \
+        -d "{\"email\":\"{{ .U.login_user }}@lazycat.local\",\"username\":\"{{ .U.login_user }}\",\"password\":\"{{ .U.login_password }}\",\"confirmPassword\":\"{{ .U.login_password }}\",\"nickname\":\"\"}" \
+        -o /tmp/register.log -w "register: %{http_code}\n" || true
+      cat /tmp/register.log 2>/dev/null || true
+      # 4. 永远等 fnss 进程 (避免懒猫接力启动第二个 entrypoint)
+      wait $EP_PID
+    environment:
+      # 配置注入 (manifest 模板渲染)
+      - SERVER_HTTP_PORT=:9000
+      - SERVER_RUN_MODE=release
+      # 外部 API URL 用懒猫注入的 LAZYCAT_APP_DOMAIN
+      - SERVER_EXT_API_URL=https://${LAZYCAT_APP_DOMAIN}
+      # 同源部署, 不需要跨域白名单
+      - SERVER_CORS_ALLOWED_ORIGINS=["https://${LAZYCAT_APP_DOMAIN}"]
+      # 信任懒猫内网代理
+      - SERVER TRUSTED_PROXIES=["10.0.0.0/8","172.16.0.0/12","192.168.0.0/16"]
+    binds:
+      - /lzcapp/var/storage:/fast-note-sync/storage
+      - /lzcapp/var/storage:/fast-note-sync/config
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3

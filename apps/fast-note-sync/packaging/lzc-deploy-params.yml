@@ -1,0 +1,14 @@
+# 懒猫微服: 动态部署参数
+# 用户安装时填登录账号密码 (默认随机生成, 避免弱口令)
+params:
+  - id: login_user
+    type: string
+    name: 登录账号
+    description: 笔记同步服务的登录账号
+    default_value: "admin"
+
+  - id: login_password
+    type: secret
+    name: 登录密码
+    description: 笔记同步服务的登录密码 (默认随机生成 20 字符, 可在应用内修改)
+    default_value: "$random(len=20)"

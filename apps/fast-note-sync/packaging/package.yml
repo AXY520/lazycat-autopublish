@@ -1,0 +1,22 @@
+package: f00700f.fast-note-sync
+version: "3.7.0"
+name: 笔记同步
+author: haierkeys
+license: Apache-2.0
+homepage: https://github.com/haierkeys/fast-note-sync-service
+min_os_version: 1.5.0
+locales:
+  zh-CN:
+    name: 笔记同步
+    description: 跨设备同步 Obsidian 笔记,支持 Web 在线管理、MCP 集成和分享
+  en-US:
+    name: Fast Note Sync
+    description: >-
+      Sync Obsidian notes across devices with web management, MCP integration,
+      and share links
+permissions:
+  required:
+    - net.internet
+    - document.private
+  optional:
+    - net.lan
