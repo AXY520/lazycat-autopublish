@@ -1,8 +1,8 @@
 {
-  "lastSeenTag": "v2.8.2",
-  "publishedVersion": "0.6.33",
+  "lastSeenTag": "v2.8.3",
+  "publishedVersion": "0.6.34",
   "lastAction": "publish",
-  "releaseTag": "ipadown-v0.6.33",
-  "releaseSha256": "af81dfa037b0088ae6cf75752cfce950b6450ef841a122a2b9619f7b3c95cadb",
-  "releaseSize": 71555584
+  "releaseTag": "ipadown-v0.6.34",
+  "releaseSha256": "dfbc3189ce725b17d9ff1db7debdbf1a3ccb18dd8653d3959038ede89fbd5852",
+  "releaseSize": 71557120
 }
