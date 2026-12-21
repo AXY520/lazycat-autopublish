@@ -1,4 +1,7 @@
 {
   "lastSeenTag": "",
-  "publishedVersion": "3.6.0"
+  "publishedVersion": "3.6.0",
+  "copiedImages": {
+    "haierkeys/fast-note-sync-service:3.7.0": "registry.lazycat.cloud/aixinyin/haierkeys/fast-note-sync-service:75df5714fd2cd883"
+  }
 }
