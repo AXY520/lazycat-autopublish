@@ -107,7 +107,7 @@ services:
   web:
     # 懒猫 registry 上的作者官方镜像 (已 copy-image 同步)
     # 流水线 copy-image 后改写为官方引用
-    image: haierkeys/fast-note-sync-service:3.7.0
+    image: registry.lazycat.cloud/aixinyin/haierkeys/fast-note-sync-service:75df5714fd2cd883
     # 懒猫: setup_script 在 entrypoint 前跑, 用它等 fnss 起来后自动注册初始用户
     # (懒猫原版 entrypoint 是 entrypoint.sh, 跑 binary run)
     setup_script: |

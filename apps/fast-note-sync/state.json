@@ -1,7 +1,11 @@
 {
-  "lastSeenTag": "",
-  "publishedVersion": "3.6.0",
+  "lastSeenTag": "3.7.0",
+  "publishedVersion": "3.7.0",
   "copiedImages": {
     "haierkeys/fast-note-sync-service:3.7.0": "registry.lazycat.cloud/aixinyin/haierkeys/fast-note-sync-service:75df5714fd2cd883"
-  }
+  },
+  "lastAction": "publish",
+  "releaseTag": "fast-note-sync-v3.7.0",
+  "releaseSha256": "8299dcd1ea6962d730bd7384192f7af0fc3f4372b17447cc1909f057aa152093",
+  "releaseSize": 31232
 }
