@@ -42,7 +42,8 @@ python3 scripts/onboard.py check-compat \
 4. 调用 `inspect-lpk` 输出旧包摘要，作为后续判断依据。
 5. 若决定接入：调用 `scaffold` 生成 `apps/<app>/` 草稿，再人工/AI 补全
    `app.env` 的 `IMAGE_REPO`、`TAG_PREFIX`、`IMAGE_TAG_PREFIX`、`PKG_VERSION_FROM_STATE`
-   等版本/镜像映射，并补充 `smoke.sh`。
+   等版本/镜像映射，并补充 `smoke.sh`（用 `scripts/smoke_lib.sh`：健康端点从 manifest
+   healthcheck 读取，404 不当成功；真实端点以上游源码为准）。
 6. 本地跑构建、lint、verify、DRY_RUN 冒烟和 `check-compat`，全部通过后直接提交
    main（提交信息带 `Refs #<issue 编号>`，issue-feedback workflow 自动评论结果并关闭 issue）。
 7. 现有定时流水线接管后续上游更新并默认提交商店审核；sync.sh 发布前自动加入协作者，无需人工操作。

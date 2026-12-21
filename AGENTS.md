@@ -318,7 +318,12 @@ icon: ./icon.png
    - 包内容：`$WORK/pkg:/lzcapp/pkg:ro`
 5. 有 `setup_script` 时，先 `docker run --rm --entrypoint sh <image> /lzcapp/pkg/content/<script>`
    验证迁移/初始化，再启动应用。
-6. 等 WebUI/健康检查；接受 200/302/401/403。
+6. 等 WebUI/健康检查；接受 200/302/401/403。健康检查地址以 `packaging/lzc-manifest.yml`
+   的 `healthcheck` 为唯一来源：`source scripts/smoke_lib.sh` 后用
+   `smoke_manifest_health_url "$WORK/pkg/manifest.yml"` 从 LPK 的 manifest 读取，
+   再用 `smoke_wait_http_ok` 轮询（参考 `apps/fast-note-sync/smoke.sh`）。
+   404 说明服务已启动但路径不对，**绝不能当成功**；失败时用 `smoke_http_diagnose`
+   列出候选路径，并按上游源码/容器日志确认真实端点。
 7. 校验关键配置文件/目录。
 8. 清理容器和临时目录。
 
@@ -328,6 +333,10 @@ icon: ./icon.png
 - 某些盒子的 `docker0` 不存在，冒烟可用 `--network host`；CI 也可以用 host network。
 - 端口冲突时先 `docker rm -f` 旧容器；容器名带 `$$` 避免并发冲突。
 - 不要依赖 `lzc-cli app install`/`project deploy` 做冒烟。
+- 不要照抄旧包的 healthcheck/探针路径（旧包本身可能就是错的，如 fast-note-sync 旧包的
+  `/healthz` 实际 404）；健康端点以上游源码/实际响应为准，manifest 与 smoke 共用同一个 URL。
+- `smoke.sh` 里不要留其他应用的硬编码（镜像默认名、日志路径）；scaffold 不生成 smoke.sh，
+  要按应用实际写。
 
 ### 5.8 `state.json`
 
@@ -631,3 +640,12 @@ IMAGE_MODE=registry
   否则失败轮次 token 丢失、每轮重新登录。
 - **手动触发后要盯结果**：dispatch 后设一次性核查（或等巡检），
   以 state.json `lastAction=publish` 回写为提交商店的证据，不要触发完就不管。
+- **健康检查路径别抄旧包（2026-12-21 fast-note-sync）**：旧包 3.6.0 的 healthcheck 写的是
+  `/healthz`（实际 404，真实端点是 `/api/health`），接入时照抄导致首轮
+  `lazycat-store-publish` 冒烟失败。旧包字段只用于结构兼容（binds/routes/deploy params），
+  healthcheck/探针要按新版本源码确认；`smoke.sh` 统一从 manifest healthcheck 读取 URL
+  （`scripts/smoke_lib.sh`），404 不当成功。
+- **check-compat 要求 setup_script 与旧包逐字一致**：想顺手修 setup_script 里的旧 URL 会被判
+  error；非必要不改 setup_script，确需改时先与维护者确认（或把 check-compat 改为 warn）。
+- **修复后要重新 dispatch 并盯结果**：`gh workflow run auto-publish.yml -f app=<app>`，
+  确认 smoke 通过 + `state.json` 写入 `lastAction=publish` 才算完成；不要只改代码不重跑。
