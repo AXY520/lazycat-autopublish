@@ -1,5 +1,11 @@
 {
-  "lastSeenTag": "",
-  "publishedVersion": "1.6.0",
-  "lastAction": "onboard-draft"
+  "lastSeenTag": "v1.14.1",
+  "publishedVersion": "1.14.1",
+  "lastAction": "publish",
+  "copiedImages": {
+    "outlinewiki/outline:1.14.1": "registry.lazycat.cloud/aixinyin/outlinewiki/outline:6bd4cf51ad87c6d2"
+  },
+  "releaseTag": "outline-v1.14.1",
+  "releaseSha256": "17fe6bf1f9b5d4a9489558a72975d6e715537ce890a3c82693dc5601a18e444a",
+  "releaseSize": 14848
 }

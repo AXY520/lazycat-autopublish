@@ -9,7 +9,7 @@ application:
   - /
 services:
   outline:
-    image: registry.lazycat.cloud/tx1ee/outlinewiki/outline:86271a12cdb39ea7
+    image: registry.lazycat.cloud/aixinyin/outlinewiki/outline:6bd4cf51ad87c6d2
     environment:
     - NODE_ENV=production
     - SECRET_KEY=376e96a8d827e0b5d2e75e616a7cf5e46b05efef44cf5f604ab00a8936f65b1e
