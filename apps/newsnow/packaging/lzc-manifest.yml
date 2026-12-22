@@ -1,0 +1,22 @@
+application:
+  subdomain: newsnow
+  multi_instance: false
+  routes:
+    - /=http://newsnow:4444
+
+services:
+  newsnow:
+    # 流水线构建时由 Dockerfile 生成内嵌镜像（上游 release 源码 + node 运行环境）
+    image: embed:app
+    binds:
+      - /lzcapp/var/data:/usr/app/.data
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4444
+      - NODE_ENV=production
+      - G_CLIENT_ID=
+      - G_CLIENT_SECRET=
+      - JWT_SECRET=
+      - INIT_TABLE=true
+      - ENABLE_CACHE=true
+      - PRODUCTHUNT_API_TOKEN=

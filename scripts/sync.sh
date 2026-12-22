@@ -185,15 +185,21 @@ fetch_release() {
 fetch_release_dockerhub() {
   local repo="$DOCKERHUB_REPO"
   [ -n "$repo" ] || die "RELEASE_SOURCE=dockerhub 但未配置 DOCKERHUB_REPO/IMAGE_REPO"
-  python3 - "$repo" > "$RELEASE_JSON" <<'PY'
+  python3 - "$repo" "${DOCKERHUB_TAG_REGEX:-}" > "$RELEASE_JSON" <<'PY'
 import json, re, sys, urllib.request
 repo = sys.argv[1]
+custom_pattern = sys.argv[2] if len(sys.argv) > 2 else ""
+pattern = custom_pattern or r"\d+\.\d+\.\d+"
 url = f"https://hub.docker.com/v2/repositories/{repo}/tags?page_size=100&ordering=last_updated"
 tags = [t["name"] for t in json.load(urllib.request.urlopen(url, timeout=20)).get("results", [])]
-tags = [t for t in tags if re.fullmatch(r"\d+\.\d+\.\d+", t)]
+tags = [t for t in tags if re.fullmatch(pattern, t)]
 if not tags:
-    raise SystemExit(f"Docker Hub {repo} 没有 x.y.z 形式的版本 tag")
-version = max(tags, key=lambda t: tuple(int(x) for x in t.split(".")))
+    raise SystemExit(f"Docker Hub {repo} 没有匹配 {pattern} 的版本 tag")
+if custom_pattern:
+    # 自定义格式（如 SearXNG 日期+提交）按 Docker Hub API 的 last_updated 倒序取最新
+    version = tags[0]
+else:
+    version = max(tags, key=lambda t: tuple(int(x) for x in t.split(".")))
 json.dump({"tag_name": "v" + version, "body": "", "draft": False,
            "prerelease": False}, sys.stdout)
 PY

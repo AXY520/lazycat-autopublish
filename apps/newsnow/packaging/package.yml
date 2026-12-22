@@ -1,0 +1,23 @@
+package: io.zeroc.app.newsnow
+version: "0.0.44"
+name: newsnow
+description: 优雅地阅读实时最热新闻
+author: ourongxing
+license: MIT
+homepage: https://github.com/newsnext/newsnow
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: newsnow
+    description: 优雅地阅读实时最热新闻
+  en-US:
+    name: newsnow
+    description: Elegant reading of real-time and hottest news
+
+permissions:
+  required:
+    - net.internet
+  optional:
+    - net.lan

@@ -1,0 +1,25 @@
+package: cloud.lazycat.app.outline
+version: "1.14.1"
+name: Outline
+description: Outline 是一个开源的 Wiki 知识库和团队协作文档管理工具，美观、实时协作、功能丰富且兼容 Markdown，设计用于帮助团队和组织有效地创建、共享和管理文档。
+author: outline
+license: BUSL-1.1
+homepage: https://www.getoutline.com/
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: Outline
+    description: Outline 是一个开源的 Wiki 知识库和团队协作文档管理工具，美观、实时协作、功能丰富且兼容 Markdown，设计用于帮助团队和组织有效地创建、共享和管理文档。
+  en-US:
+    name: Outline
+    description: Outline is an open source Wiki knowledge base and team collaboration document management tool that is beautiful, real-time collaborative, feature-rich and Markdown-compatible, designed to help teams and organizations effectively create, share and manage documents.
+
+permissions:
+  required:
+    - net.internet
+    - document.read
+    - document.write
+  optional:
+    - net.lan

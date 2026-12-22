@@ -1,0 +1,12 @@
+application:
+  subdomain: searxng
+  multi_instance: true
+  routes:
+    - /=http://searxng.xyz.mxue.searxng.lzcapp:8080/
+
+services:
+  searxng:
+    # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
+    image: registry.lazycat.cloud/mxuexxmy/searxng/searxng:9a9f533ba5e69ee4
+    binds:
+      - /lzcapp/var/searxng:/etc/searxng

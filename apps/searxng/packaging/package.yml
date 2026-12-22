@@ -1,0 +1,23 @@
+package: xyz.mxue.searxng
+version: "0.0.3"
+name: SearXNG
+description: SearXNG 是一款免费的互联网元搜索引擎，它汇总了来自各种搜索服务和数据库的结果。它不会跟踪或分析用户。
+author: searxng
+license: AGPL-3.0-or-later
+homepage: https://github.com/searxng/searxng
+
+min_os_version: "1.5.0"
+
+locales:
+  zh-CN:
+    name: SearXNG
+    description: SearXNG 是一款免费的互联网元搜索引擎，它汇总了来自各种搜索服务和数据库的结果。它不会跟踪或分析用户。
+  en-US:
+    name: SearXNG
+    description: SearXNG is a free Internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled.
+
+permissions:
+  required:
+    - net.internet
+  optional:
+    - net.lan

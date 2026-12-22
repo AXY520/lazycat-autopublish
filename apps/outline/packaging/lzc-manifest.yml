@@ -1,0 +1,121 @@
+application:
+  subdomain: outline
+  background_task: true
+  multi_instance: false
+  oidc_redirect_path: /auth/oidc.callback
+  routes:
+  - /=http://outline.cloud.lazycat.app.outline.lzcapp:3000
+  public_path:
+  - /
+services:
+  outline:
+    image: registry.lazycat.cloud/tx1ee/outlinewiki/outline:86271a12cdb39ea7
+    environment:
+    - NODE_ENV=production
+    - SECRET_KEY=376e96a8d827e0b5d2e75e616a7cf5e46b05efef44cf5f604ab00a8936f65b1e
+    - UTILS_SECRET=376e96a8d827e0b5d2e75e616a7cf5e46b05efef44cf5f604ab00a8936f65b1e
+    - DATABASE_URL=postgres://user:L4xGsya8oy@postgres:5432/outline
+    - DATABASE_CONNECTION_POOL_MIN=
+    - DATABASE_CONNECTION_POOL_MAX=
+    - PGSSLMODE=disable
+    - REDIS_URL=redis://redis:6379
+    - URL=https://${LAZYCAT_APP_DOMAIN}
+    - PORT=3000
+    - COLLABORATION_URL=
+    - FILE_STORAGE=local
+    - FILE_STORAGE_LOCAL_ROOT_DIR=/data/outline-data
+    - FILE_STORAGE_UPLOAD_MAX_SIZE=862144000
+    - FILE_STORAGE_IMPORT_MAX_SIZE=862144000
+    - FILE_STORAGE_WORKSPACE_IMPORT_MAX_SIZE=
+    - AWS_ACCESS_KEY_ID=
+    - AWS_SECRET_ACCESS_KEY=
+    - AWS_REGION=
+    - AWS_S3_ACCELERATE_URL=
+    - AWS_S3_UPLOAD_BUCKET_URL=
+    - AWS_S3_UPLOAD_BUCKET_NAME=
+    - AWS_S3_FORCE_PATH_STYLE=
+    - AWS_S3_ACL=private
+    - SLACK_CLIENT_ID=
+    - SLACK_CLIENT_SECRET=
+    - GOOGLE_CLIENT_ID=
+    - GOOGLE_CLIENT_SECRET=
+    - AZURE_CLIENT_ID=
+    - AZURE_CLIENT_SECRET=
+    - AZURE_RESOURCE_APP_ID=
+    - OIDC_CLIENT_ID=${LAZYCAT_AUTH_OIDC_CLIENT_ID}
+    - OIDC_CLIENT_SECRET=${LAZYCAT_AUTH_OIDC_CLIENT_SECRET}
+    - OIDC_AUTH_URI=${LAZYCAT_AUTH_OIDC_AUTH_URI}
+    - OIDC_TOKEN_URI=${LAZYCAT_AUTH_OIDC_TOKEN_URI}
+    - OIDC_USERINFO_URI=${LAZYCAT_AUTH_OIDC_USERINFO_URI}
+    - OIDC_LOGOUT_URI=
+    - OIDC_USERNAME_CLAIM=email
+    - OIDC_DISPLAY_NAME=OpenID Connect
+    - OIDC_SCOPES=openid profile email
+    - GITHUB_CLIENT_ID=
+    - GITHUB_CLIENT_SECRET=
+    - GITHUB_APP_NAME=
+    - GITHUB_APP_ID=
+    - GITHUB_APP_PRIVATE_KEY=
+    - DISCORD_CLIENT_ID=
+    - DISCORD_CLIENT_SECRET=
+    - DISCORD_SERVER_ID=
+    - DISCORD_SERVER_ROLES=
+    - SSL_KEY=
+    - SSL_CERT=
+    - CDN_URL=
+    - FORCE_HTTPS=true
+    - ENABLE_UPDATES=true
+    - WEB_CONCURRENCY=20
+    - DEBUG=http
+    - LOG_LEVEL=info
+    - SLACK_VERIFICATION_TOKEN=
+    - SLACK_APP_ID=
+    - SLACK_MESSAGE_ACTIONS=
+    - DROPBOX_APP_KEY=
+    - SENTRY_DSN=
+    - SENTRY_TUNNEL=
+    - SMTP_HOST=
+    - SMTP_PORT=
+    - SMTP_USERNAME=
+    - SMTP_PASSWORD=
+    - SMTP_FROM_EMAIL=
+    - SMTP_REPLY_EMAIL=
+    - SMTP_TLS_CIPHERS=
+    - SMTP_SECURE=true
+    - DEFAULT_LANGUAGE=zh_CN
+    - RATE_LIMITER_ENABLED=false
+    - RATE_LIMITER_REQUESTS=1000
+    - RATE_LIMITER_DURATION_WINDOW=60
+    - IFRAMELY_URL=
+    - IFRAMELY_API_KEY=
+    binds:
+    - /lzcapp/var/data/${LAZYCAT_BOX_NAME}/outline/outline-data:/data/outline-data
+    depends_on:
+    - redis
+    setup_script: mkdir -p /data/outline-data && chmod -R 777 /data/outline-data
+  redis:
+    image: registry.lazycat.cloud/tx1ee/library/redis:7f346df9cd82ade3
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli ping
+      start_period: 180s
+    depends_on:
+    - postgres
+  postgres:
+    image: registry.lazycat.cloud/tx1ee/library/postgres:555494fe13a011d8
+    environment:
+    - POSTGRES_USER=user
+    - POSTGRES_PASSWORD=L4xGsya8oy
+    - POSTGRES_DB=outline
+    binds:
+    - /lzcapp/var/data/${LAZYCAT_BOX_NAME}/outline/outline-pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -d outline -U user
+      start_period: 360s
+    setup_script: |
+      sh /lzcapp/pkg/content/backup/backup.sh
+ext_config:
+  enable_document_access: true

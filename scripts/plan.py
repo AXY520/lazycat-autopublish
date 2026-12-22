@@ -115,7 +115,8 @@ def main() -> None:
 
     # 上游除应用版本外还可能发布附属 release（如 packages-v0.4.149 / agents-v0.2.169），
     # 它们的 tag 不是应用版本号，跳过以免把库版本当成应用版本发布。
-    if not re.match(r"^\d+(?:\.\d+)+$", version):
+    # 允许 x.y.z 或 x.y.z-<后缀>（如 searxng 的日期+提交 tag 2026.12.22-3d7dbb6a3）。
+    if not re.match(r"^\d+(?:\.\d+)+(?:-[0-9A-Za-z][0-9A-Za-z.-]*)?$", version):
         emit(("action", "skip"))
         return
 

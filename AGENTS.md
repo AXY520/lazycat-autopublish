@@ -203,6 +203,9 @@ IMAGE_MODE=registry          # registry（推荐）或 embed
 # 版本来源：默认读 GitHub releases/latest；上游只推镜像、不发 Release 时用 dockerhub
 # RELEASE_SOURCE=dockerhub
 # DOCKERHUB_REPO=<owner/repo>   # 默认同 IMAGE_REPO
+# 自定义 tag 正则（默认 \d+\.\d+\.\d+）；设置后按 Docker Hub last_updated 倒序取第一条，
+# 适合 SearXNG 这类日期+提交 tag（如 \d{4}\.\d{1,2}\.\d{1,2}-[0-9a-f]{7,}）
+# DOCKERHUB_TAG_REGEX='\d{4}\.\d{1,2}\.\d{1,2}-[0-9a-f]{7,}'
 
 # 上游 tag 带前缀时用，例如 release-
 # TAG_PREFIX=release-
@@ -529,6 +532,7 @@ git push origin main
 | `PKG_VERSION_FROM_STATE` | 包版本按 state 的 `publishedVersion` patch+1 |
 | `IMAGE_MODE` | `registry`（默认）或 `embed` |
 | `RELEASE_SOURCE` / `DOCKERHUB_REPO` | 版本来源；`dockerhub` 时从 Docker Hub tags 取最高 `x.y.z` |
+| `DOCKERHUB_TAG_REGEX` | `dockerhub` 模式自定义 tag 正则；设置后按 `last_updated` 倒序取最新匹配（如 SearXNG 日期+提交 tag） |
 | `SKIP_STORE_PUBLISH` | `1` = 只构建/上传 Release，不提交商店（权限未解决时用） |
 | `MARKER_BEGIN` / `GATE_COMPONENT` | release notes 组件门控 |
 | `LANG_MARKER_ZH/EN` | 双语更新日志分段标记 |
