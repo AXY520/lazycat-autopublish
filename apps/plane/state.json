@@ -1,6 +1,6 @@
 {
-  "lastSeenTag": "v1.5.2",
-  "publishedVersion": "1.5.2",
+  "lastSeenTag": "v1.5.3",
+  "publishedVersion": "1.5.3",
   "copiedImages": {
     "makeplane/plane-proxy@sha256:591c138c26f848502a60135609ddf23a77fbcc992517b495045c9af74cd7e586": "registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:dd745cae34598c96",
     "makeplane/plane-frontend@sha256:84610cddf7d2dc0456c465056f25895746206b324ea06ce2bdf9a4ed78f56355": "registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:6bfd27ff5f3bbd0d",
@@ -11,10 +11,16 @@
     "postgres@sha256:4941ef97aaa2633ce9808f7766f8b8d746dd039ce8c51ca6da185c3dc63ab579": "registry.lazycat.cloud/aixinyin/library/postgres:ae2a844190ce1690",
     "valkey/valkey@sha256:4c8d459cc26a2a7f55109fcafea181df38eb63c3ea193c0db21263dd4d6240d9": "registry.lazycat.cloud/aixinyin/valkey/valkey:87d1dcb8ca7d00ca",
     "rabbitmq@sha256:567378bee7c4b7401bc5165e3ff406c4481ae3cbd9daed4ad3c2821bd97ae3f4": "registry.lazycat.cloud/aixinyin/library/rabbitmq:12b02a3aea4bddb7",
-    "pgsty/silo@sha256:39aab3c365848e32aca7b76c5b57f86d1cbca02d7b8f24e1fd1feff9fedddae5": "registry.lazycat.cloud/aixinyin/pgsty/silo:3b97ff2af0492eb5"
+    "pgsty/silo@sha256:39aab3c365848e32aca7b76c5b57f86d1cbca02d7b8f24e1fd1feff9fedddae5": "registry.lazycat.cloud/aixinyin/pgsty/silo:3b97ff2af0492eb5",
+    "makeplane/plane-proxy@sha256:13bf39db98d796b2fdc5b9e0fcf6c6e734f53009435a1797182e9d008607f143": "registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:00f13aa47d40de77",
+    "makeplane/plane-frontend@sha256:0aa67264c26850176a7958406a0a061abc635586fd97777df75f3b4296fcc429": "registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:3fc5a0d9046b9dbc",
+    "makeplane/plane-space@sha256:98aabca50ffb30a8db9ad16b443baf50aaba789ca77489dae64d019276f7851a": "registry.lazycat.cloud/aixinyin/makeplane/plane-space:fe6bc7db6127c333",
+    "makeplane/plane-admin@sha256:575b6f4243e198ed4d0f374e6e531e000dc0119661fa6aaa6868e48948e0b447": "registry.lazycat.cloud/aixinyin/makeplane/plane-admin:ae520b0c90481eea",
+    "makeplane/plane-live@sha256:af242cc4cac0233478b8d3636a291f059b573777e72e714433870bd229f1261c": "registry.lazycat.cloud/aixinyin/makeplane/plane-live:53219ac3f62c2cbe",
+    "makeplane/plane-backend@sha256:a57b84d483b896f04c7cfc9a3438c87f28dd9d880906eb94dc45bc430a7a7c71": "registry.lazycat.cloud/aixinyin/makeplane/plane-backend:6d7c243e3b80b5f1"
   },
   "lastAction": "release-only",
-  "releaseTag": "plane-v1.5.2",
-  "releaseSha256": "c4ee8f5d286267452d8358a8e748243e74fa6f3fc8fbc0451357e7fc9f4f4d99",
+  "releaseTag": "plane-v1.5.3",
+  "releaseSha256": "38235542f64267db81d2f85ea50c28bfcf60e4e98110e5fcc426195dbc2b9a5b",
   "releaseSize": 11264
 }

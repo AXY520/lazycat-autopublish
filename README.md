@@ -28,7 +28,7 @@
 > 本仓库由 **Muse** 每 6 小时自动巡检 Issue（北京时间 01:07/07:07/13:07/19:07，赶在构建轮之前，处理完直接打包）：新应用接入自动更新的请求会被自动处理——查上游、核商店包、构建验证后直接提交并在 Issue 下回复结果（默认推送商店）；普通问题会分类汇总给维护者。想新增应用，提一个 Issue 附上上游仓库链接即可，剩下的交给巡检。
 >
 > <!-- schedule:begin -->
-> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-22 07:07 · 📦 构建发布 12-22 08:07 · 📦 构建冗余轮 12-22 09:07 · 📄 README 刷新 12-22 10:07 · 🎬 MoviePilot 12-22 11:07
+> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-22 13:07 · 📦 构建发布 12-22 14:07 · 📦 构建冗余轮 12-22 09:07 · 📄 README 刷新 12-22 10:07 · 🎬 MoviePilot 12-22 11:07
 > <!-- schedule:end -->
 
 ---
@@ -92,7 +92,7 @@
 | [jellyfinsingle](apps/jellyfinsingle) | 12.4.0 | [12.4.0 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jellyfinsingle) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/jellyfinsingle-v12.4.0/cloud.lazycat.app.jellyfinsingle-v12.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/jellyfinsingle-v12.4.0) |
 | [misakadanmu](apps/misakadanmu) | 2.9.5 | — | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/misakadanmu-v2.9.5/peterpig.lzcapp.misakadanmu-v2.9.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/misakadanmu-v2.9.5) |
 | [myip](apps/myip) | 8.4.0 | [8.4.0 ↗](https://lazycat.cloud/appstore/detail/jason5ng32.myip) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/myip-v8.4.0/jason5ng32.myip-v8.4.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/myip-v8.4.0) |
-| [plane](apps/plane) | 1.5.2 | [0.0.2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/plane-v1.5.2/cloud.lazycat.app.plane-v1.5.2.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/plane-v1.5.2) |
+| [plane](apps/plane) | 1.5.3 | [0.0.2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/plane-v1.5.3/cloud.lazycat.app.plane-v1.5.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/plane-v1.5.3) |
 | [prowlarr](apps/prowlarr) | 3.1.0-5799 | [1.30.2-patch2 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.prowlarr) | 📦 仅 Release | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/prowlarr-v3.1.0-5799) |
 | [qbittorrent](apps/qbittorrent) | 5.4.3 | [5.4.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
 | [radarr](apps/radarr) | 7.0.3-10918 | [0.0.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.radarr) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/radarr-v7.0.3-10918/cloud.lazycat.app.radarr-v7.0.3-10918.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/radarr-v7.0.3-10918) |

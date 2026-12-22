@@ -6,7 +6,7 @@ application:
 
 services:
   plane:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:dd745cae34598c96
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-proxy:00f13aa47d40de77
     depends_on:
       - web
       - space
@@ -23,16 +23,16 @@ services:
       sed -i -E 's/(reverse_proxy [^[:space:]]+ )((space|admin|live|api|plane-minio|web)):([0-9]+)/\1\2.cloud.lazycat.app.plane.lzcapp:\4/' /etc/caddy/Caddyfile
 
   web:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:6bfd27ff5f3bbd0d
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-frontend:3fc5a0d9046b9dbc
 
   space:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-space:337d43f158f4c831
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-space:fe6bc7db6127c333
 
   admin:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-admin:e09df09054551b6c
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-admin:ae520b0c90481eea
 
   live:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-live:1c11af252e116ef5
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-live:53219ac3f62c2cbe
     depends_on:
       - api
     environment:
@@ -41,7 +41,7 @@ services:
       LIVE_SERVER_SECRET_KEY: '{{ stable_secret "plane-live" }}'
 
   api:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:6d7c243e3b80b5f1
     command: /bin/sh -ec './bin/docker-entrypoint-migrator.sh && exec ./bin/docker-entrypoint-api.sh'
     depends_on:
       - plane-postgres
@@ -74,14 +74,14 @@ services:
       start_period: 180s
 
   worker:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:6d7c243e3b80b5f1
     command: ./bin/docker-entrypoint-worker.sh
     depends_on:
       - api
     environment: *backend
 
   beat-worker:
-    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:dd352111cceb2c18
+    image: registry.lazycat.cloud/aixinyin/makeplane/plane-backend:6d7c243e3b80b5f1
     command: ./bin/docker-entrypoint-beat.sh
     depends_on:
       - api

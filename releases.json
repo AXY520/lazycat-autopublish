@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T19:46:49Z",
+  "updatedAt": "2026-12-22T00:37:13Z",
   "apps": [
     {
       "name": "misakadanmu",
@@ -27,11 +27,11 @@
     {
       "name": "plane",
       "packageId": "cloud.lazycat.app.plane",
-      "version": "1.5.2",
-      "upstreamTag": "v1.5.2",
-      "releaseTag": "plane-v1.5.2",
-      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/plane-v1.5.2/cloud.lazycat.app.plane-v1.5.2.lpk",
-      "lpkSha256": "c4ee8f5d286267452d8358a8e748243e74fa6f3fc8fbc0451357e7fc9f4f4d99",
+      "version": "1.5.3",
+      "upstreamTag": "v1.5.3",
+      "releaseTag": "plane-v1.5.3",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/plane-v1.5.3/cloud.lazycat.app.plane-v1.5.3.lpk",
+      "lpkSha256": "38235542f64267db81d2f85ea50c28bfcf60e4e98110e5fcc426195dbc2b9a5b",
       "lpkSize": 11264,
       "arch": "amd64"
     },
