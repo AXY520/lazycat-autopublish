@@ -7,6 +7,6 @@ application:
 services:
   searxng:
     # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
-    image: registry.lazycat.cloud/mxuexxmy/searxng/searxng:9a9f533ba5e69ee4
+    image: registry.lazycat.cloud/aixinyin/searxng/searxng:11f853ba7d0b085e
     binds:
       - /lzcapp/var/searxng:/etc/searxng
