@@ -1,5 +1,5 @@
 package: io.zeroc.app.newsnow
-version: "0.0.44"
+version: 0.0.44
 name: newsnow
 description: 优雅地阅读实时最热新闻
 author: ourongxing

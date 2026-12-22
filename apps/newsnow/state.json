@@ -1,5 +1,8 @@
 {
-  "lastSeenTag": "",
-  "publishedVersion": "0.0.39",
-  "lastAction": "onboard-draft"
+  "lastSeenTag": "v0.0.44",
+  "publishedVersion": "0.0.44",
+  "lastAction": "publish",
+  "releaseTag": "newsnow-v0.0.44",
+  "releaseSha256": "7e27f87b338566ccdc71eb63a3379bcdb40b477e92d90218a0b51a147b8bfa48",
+  "releaseSize": 52648960
 }
