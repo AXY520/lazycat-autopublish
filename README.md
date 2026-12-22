@@ -9,7 +9,7 @@
 <br>
 
 [![自动发布流水线](https://img.shields.io/github/actions/workflow/status/AXY520/lazycat-autopublish/auto-publish.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=AUTO%20PUBLISH)](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml)
-[![应用数量](https://img.shields.io/badge/APPS-16%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
+[![应用数量](https://img.shields.io/badge/APPS-17%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
 [![巡检周期](https://img.shields.io/badge/SCHEDULE-EVERY%206%20HOURS-22c55e?style=for-the-badge&logo=clockify&logoColor=white)](#-流水线)
 [![最新 Release](https://img.shields.io/github/v/release/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=LATEST%20RELEASE&color=a855f7)](https://github.com/AXY520/lazycat-autopublish/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=STARS&color=f59e0b)](https://github.com/AXY520/lazycat-autopublish/stargazers)
@@ -67,6 +67,7 @@
 | <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | [`cloud.lazycat.app.plane ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 项目管理工具（上游社区版） | 📦 仅 Release |
 | <img src="apps/jackett/packaging/icon.png" width="28"> | [jackett](apps/jackett) | [Jackett/Jackett](https://github.com/Jackett/Jackett) | [`cloud.lazycat.app.jackett ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | 种子 tracker 索引器代理（LinuxServer 镜像） | 🏪 商店 |
 | <img src="apps/jellyfinsingle/packaging/icon.png" width="28"> | [jellyfinsingle](apps/jellyfinsingle) | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | [`cloud.lazycat.app.jellyfinsingle ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jellyfinsingle) | 媒体服务器（官方镜像，保留自动登录注入） | 🏪 商店 |
+| <img src="apps/vuetorrent/packaging/icon.png" width="28"> | [vuetorrent](apps/vuetorrent) | [VueTorrent/VueTorrent](https://github.com/VueTorrent/VueTorrent) | [`cloud.lazycat.app.vuetorrent ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.vuetorrent) | qBittorrent 的 Vue.js WebUI（Alpine + qbittorrent-nox） | 🚧 接入中 |
 | | [moviepilot](release-apps/moviepilot) | [jxxghp/MoviePilot](https://github.com/jxxghp/MoviePilot) | `org.moviepilot.lazycat` | 影视自动化管理（独立工作流） | 📦 仅 Release |
 
 各应用的版本映射小技巧（tag 前缀、包版本独立递增、四段版本映射等）写在各自的 `app.env` 与 [AGENTS.md](AGENTS.md) 里。
