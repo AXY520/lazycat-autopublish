@@ -1,8 +1,11 @@
 {
-  "lastSeenTag": "v3.1.0.5799",
-  "publishedVersion": "3.1.0-5799",
+  "lastSeenTag": "v3.2.1.5871",
+  "publishedVersion": "3.2.1-5871",
   "lastAction": "release-only",
-  "releaseTag": "prowlarr-v3.1.0-5799",
-  "releaseSha256": "b2c9c3950bf2f7646428356aed19ee54cceaa57aa9f3a1aeaab7d444092e305d",
-  "releaseSize": 60928
+  "releaseTag": "prowlarr-v3.2.1-5871",
+  "releaseSha256": "90db72302c348ee5e2e2f488c45f8150c65546859ae91aa9dd3a09fae8c5f166",
+  "releaseSize": 60928,
+  "copiedImages": {
+    "lscr.io/linuxserver/prowlarr:version-3.2.1.5871": "registry.lazycat.cloud/aixinyin/linuxserver/prowlarr:cbfcdf0a4a4aa8db"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T00:37:13Z",
+  "updatedAt": "2026-12-22T09:11:55Z",
   "apps": [
     {
       "name": "misakadanmu",
@@ -38,11 +38,11 @@
     {
       "name": "prowlarr",
       "packageId": "cloud.lazycat.app.prowlarr",
-      "version": "3.1.0-5799",
-      "upstreamTag": "v3.1.0.5799",
-      "releaseTag": "prowlarr-v3.1.0-5799",
-      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.1.0-5799/cloud.lazycat.app.prowlarr-v3.1.0-5799.lpk",
-      "lpkSha256": "b2c9c3950bf2f7646428356aed19ee54cceaa57aa9f3a1aeaab7d444092e305d",
+      "version": "3.2.1-5871",
+      "upstreamTag": "v3.2.1.5871",
+      "releaseTag": "prowlarr-v3.2.1-5871",
+      "lpkUrl": "https://github.com/AXY520/lazycat-autopublish/releases/download/prowlarr-v3.2.1-5871/cloud.lazycat.app.prowlarr-v3.2.1-5871.lpk",
+      "lpkSha256": "90db72302c348ee5e2e2f488c45f8150c65546859ae91aa9dd3a09fae8c5f166",
       "lpkSize": 60928,
       "arch": "amd64"
     }

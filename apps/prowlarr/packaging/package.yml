@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.prowlarr
-version: "3.1.0-5799"
+version: "3.2.1-5871"
 name: Prowlarr
 description: >-
   Prowlarr 是一个索引器管理器/代理，支持 Torrent Tracker 与 Usenet Indexer，
