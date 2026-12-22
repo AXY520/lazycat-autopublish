@@ -1,5 +1,5 @@
 package: cloud.lazycat.app.vuetorrent
-version: "4.6.1"
+version: 4.6.1
 name: VueTorrent
 description: 用 Vue.js 制作的 qBittorrent 最时尚的 WEBUI
 author: WDaan

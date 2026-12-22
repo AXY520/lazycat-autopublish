@@ -103,7 +103,7 @@
 | [qbittorrent](apps/qbittorrent) | 5.4.3 | [5.4.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
 | [radarr](apps/radarr) | 7.0.3-10918 | [0.0.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.radarr) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/radarr-v7.0.3-10918/cloud.lazycat.app.radarr-v7.0.3-10918.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/radarr-v7.0.3-10918) |
 | [searxng](apps/searxng) | 0.0.3 | [0.0.2 ↗](https://lazycat.cloud/appstore/detail/xyz.mxue.searxng) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/searxng-v0.0.3/xyz.mxue.searxng-v0.0.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/searxng-v0.0.3) |
-| [vuetorrent](apps/vuetorrent) | 4.6.1 | [4.6.0-lzc1-1 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.vuetorrent) | ⏳ 待首轮构建 | — |
+| [vuetorrent](apps/vuetorrent) | 4.6.1 | [4.6.0-lzc1-1 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.vuetorrent) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/vuetorrent-v4.6.1/cloud.lazycat.app.vuetorrent-v4.6.1.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/vuetorrent-v4.6.1) |
 
 <!-- lpk-releases:end -->
 
