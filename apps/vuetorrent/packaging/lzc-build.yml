@@ -1,9 +1,0 @@
-manifest: ./lzc-manifest.yml
-images:
-  app:
-    # CI runner 没有配对盒子；lzc-cli 默认 remote builder 会直接失败
-    builder: local
-    dockerfile: Dockerfile
-    context: .
-icon: ./icon.png
-pkgout: ./

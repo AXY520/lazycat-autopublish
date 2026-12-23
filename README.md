@@ -9,7 +9,7 @@
 <br>
 
 [![自动发布流水线](https://img.shields.io/github/actions/workflow/status/AXY520/lazycat-autopublish/auto-publish.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=AUTO%20PUBLISH)](https://github.com/AXY520/lazycat-autopublish/actions/workflows/auto-publish.yml)
-[![应用数量](https://img.shields.io/badge/APPS-20%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
+[![应用数量](https://img.shields.io/badge/APPS-19%20%2B%20MOVIEPILOT-38bdf8?style=for-the-badge)](#-应用索引)
 [![巡检周期](https://img.shields.io/badge/SCHEDULE-EVERY%206%20HOURS-22c55e?style=for-the-badge&logo=clockify&logoColor=white)](#-流水线)
 [![最新 Release](https://img.shields.io/github/v/release/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=LATEST%20RELEASE&color=a855f7)](https://github.com/AXY520/lazycat-autopublish/releases/latest)
 [![Stars](https://img.shields.io/github/stars/AXY520/lazycat-autopublish?style=for-the-badge&logo=github&label=STARS&color=f59e0b)](https://github.com/AXY520/lazycat-autopublish/stargazers)
@@ -67,7 +67,6 @@
 | <img src="apps/plane/packaging/icon.png" width="28"> | [plane](apps/plane) | [makeplane/plane](https://github.com/makeplane/plane) | [`cloud.lazycat.app.plane ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.plane) | 项目管理工具（上游社区版） | 📦 仅 Release |
 | <img src="apps/jackett/packaging/icon.png" width="28"> | [jackett](apps/jackett) | [Jackett/Jackett](https://github.com/Jackett/Jackett) | [`cloud.lazycat.app.jackett ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jackett) | 种子 tracker 索引器代理（LinuxServer 镜像） | 🏪 商店 |
 | <img src="apps/jellyfinsingle/packaging/icon.png" width="28"> | [jellyfinsingle](apps/jellyfinsingle) | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | [`cloud.lazycat.app.jellyfinsingle ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.jellyfinsingle) | 媒体服务器（官方镜像，保留自动登录注入） | 🏪 商店 |
-| <img src="apps/vuetorrent/packaging/icon.png" width="28"> | [vuetorrent](apps/vuetorrent) | [VueTorrent/VueTorrent](https://github.com/VueTorrent/VueTorrent) | [`cloud.lazycat.app.vuetorrent ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.vuetorrent) | qBittorrent 的 Vue.js WebUI（Alpine + qbittorrent-nox） | 🚧 接入中 |
 | <img src="apps/searxng/packaging/icon.png" width="28"> | [searxng](apps/searxng) | [searxng/searxng](https://github.com/searxng/searxng) | [`xyz.mxue.searxng ↗`](https://lazycat.cloud/appstore/detail/xyz.mxue.searxng) | 元搜索引擎（Docker Hub 日期 tag 自动更新） | 🚧 接入中 |
 | <img src="apps/outline/packaging/icon.png" width="28"> | [outline](apps/outline) | [outline/outline](https://github.com/outline/outline) | [`cloud.lazycat.app.outline ↗`](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.outline) | 团队知识库与协作文档（Outline + PostgreSQL + Redis） | 🚧 接入中 |
 | <img src="apps/newsnow/packaging/icon.png" width="28"> | [newsnow](apps/newsnow) | [newsnext/newsnow](https://github.com/newsnext/newsnow) | [`io.zeroc.app.newsnow ↗`](https://lazycat.cloud/appstore/detail/io.zeroc.app.newsnow) | 实时热榜新闻聚合阅读（源码构建内嵌镜像） | 🚧 接入中 |
@@ -103,7 +102,6 @@
 | [qbittorrent](apps/qbittorrent) | 5.4.3 | [5.4.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.qbittorrent) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/qbittorrent-v5.4.3/cloud.lazycat.app.qbittorrent-v5.4.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/qbittorrent-v5.4.3) |
 | [radarr](apps/radarr) | 7.0.3-10918 | [0.0.3 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.radarr) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/radarr-v7.0.3-10918/cloud.lazycat.app.radarr-v7.0.3-10918.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/radarr-v7.0.3-10918) |
 | [searxng](apps/searxng) | 0.0.4 | [0.0.3 ↗](https://lazycat.cloud/appstore/detail/xyz.mxue.searxng) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/searxng-v0.0.4/xyz.mxue.searxng-v0.0.4.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/searxng-v0.0.4) |
-| [vuetorrent](apps/vuetorrent) | 4.6.1 | [4.6.5 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.vuetorrent) | ⚠️ 商店版本更高 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/vuetorrent-v4.6.1/cloud.lazycat.app.vuetorrent-v4.6.1.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/vuetorrent-v4.6.1) |
 
 <!-- lpk-releases:end -->
 
