@@ -1,11 +1,12 @@
 {
-  "lastSeenTag": "v2026.12.22-3d7dbb6a3",
-  "publishedVersion": "0.0.3",
+  "lastSeenTag": "v2026.12.23-83df62b08",
+  "publishedVersion": "0.0.4",
   "lastAction": "publish",
   "copiedImages": {
-    "searxng/searxng:2026.12.22-3d7dbb6a3": "registry.lazycat.cloud/aixinyin/searxng/searxng:11f853ba7d0b085e"
+    "searxng/searxng:2026.12.22-3d7dbb6a3": "registry.lazycat.cloud/aixinyin/searxng/searxng:11f853ba7d0b085e",
+    "searxng/searxng:2026.12.23-83df62b08": "registry.lazycat.cloud/aixinyin/searxng/searxng:eaa12b4d6e7e5090"
   },
-  "releaseTag": "searxng-v0.0.3",
-  "releaseSha256": "bf9c151e9be7cce35616ff947ce18233ac7a23777c94194846da25a09244fe4a",
+  "releaseTag": "searxng-v0.0.4",
+  "releaseSha256": "2d06a72b6683711c577b2b84c5ae7cbd9ab0cffa0267a3a3651a7e64c5cd5b77",
   "releaseSize": 9216
 }
