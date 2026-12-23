@@ -1,11 +1,12 @@
 {
-  "lastSeenTag": "v1.22.4",
-  "publishedVersion": "1.22.4",
+  "lastSeenTag": "v1.22.5",
+  "publishedVersion": "1.22.5",
   "lastAction": "publish",
-  "releaseTag": "danmu-api-v1.22.4",
+  "releaseTag": "danmu-api-v1.22.5",
   "copiedImages": {
-    "logvar/danmu-api:1.22.4": "registry.lazycat.cloud/aixinyin/logvar/danmu-api:2fbc3fd9eb2c66f8"
+    "logvar/danmu-api:1.22.4": "registry.lazycat.cloud/aixinyin/logvar/danmu-api:2fbc3fd9eb2c66f8",
+    "logvar/danmu-api:1.22.5": "registry.lazycat.cloud/aixinyin/logvar/danmu-api:3b743c3df69e140e"
   },
-  "releaseSha256": "b89cf2d2f8ef7aeff4ba73ac553d78b1f97ad3e2977a7dda5a54db78e9f8255c",
+  "releaseSha256": "9e1e3d9deeb463dc18cdd068e7e6e1927005c5490a46dab746d1fd79469ed9a2",
   "releaseSize": 87040
 }
