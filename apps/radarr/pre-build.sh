@@ -6,7 +6,7 @@
 # 这样既保留上游 a.b.c 语义，又能按第四段单调递增；已是 semver 的版本原样保留。
 set -euo pipefail
 
-UPVER="7.0.3.10918"
+UPVER="${UPSTREAM_VERSION:?缺少 UPSTREAM_VERSION}"
 : "${APP_DIR:?缺少 APP_DIR}"
 PKG_DIR="$APP_DIR/packaging"
 
