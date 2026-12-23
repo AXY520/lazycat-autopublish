@@ -1,8 +1,11 @@
 {
-  "lastSeenTag": "v7.0.3.10918",
+  "lastSeenTag": "v7.1.2.11103",
   "publishedVersion": "7.0.3-10918",
-  "lastAction": "release-only",
+  "lastAction": "publish",
   "releaseTag": "radarr-v7.0.3-10918",
   "releaseSha256": "a7c802b89bd7e0101d2d0e974233fa1944c5a64670ca77c56f91137c79aeb483",
-  "releaseSize": 11264
+  "releaseSize": 11264,
+  "copiedImages": {
+    "lscr.io/linuxserver/radarr:version-7.0.3.10918": "registry.lazycat.cloud/aixinyin/linuxserver/radarr:0a1f2cf8beb07e32"
+  }
 }
