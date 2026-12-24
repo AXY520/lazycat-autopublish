@@ -28,7 +28,7 @@
 > 本仓库由 **Muse** 每 6 小时自动巡检 Issue（北京时间 01:07/07:07/13:07/19:07，赶在构建轮之前，处理完直接打包）：新应用接入自动更新的请求会被自动处理——查上游、核商店包、构建验证后直接提交并在 Issue 下回复结果（默认推送商店）；普通问题会分类汇总给维护者。想新增应用，提一个 Issue 附上上游仓库链接即可，剩下的交给巡检。
 >
 > <!-- schedule:begin -->
-> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-25 01:07 · 📦 构建发布 12-25 02:07 · 📦 构建冗余轮 12-25 03:07 · 📄 README 刷新 12-24 22:07 · 🎬 MoviePilot 12-24 23:07
+> ⏰ **下次执行（北京时间）**：🤖 Issue 巡检 12-25 07:07 · 📦 构建发布 12-25 08:07 · 📦 构建冗余轮 12-25 09:07 · 📄 README 刷新 12-25 04:07 · 🎬 MoviePilot 12-25 05:07
 > <!-- schedule:end -->
 
 ---
@@ -82,7 +82,7 @@
 
 | 应用 | 最新版本 | 商店版本 | 状态 | LPK |
 |---|---|---|---|---|
-| [anirss](apps/anirss) | 4.1.3 | [4.1.3 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.1.3/dev.libr.anirss-v4.1.3.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.1.3) |
+| [anirss](apps/anirss) | 4.1.4 | [4.1.3 ↗](https://lazycat.cloud/appstore/detail/dev.libr.anirss) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/anirss-v4.1.4/dev.libr.anirss-v4.1.4.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/anirss-v4.1.4) |
 | [autobangumi](apps/autobangumi) | 4.0.0 | [4.0.0 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.autobangumi) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/autobangumi-v4.0.0/cloud.lazycat.app.autobangumi-v4.0.0.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/autobangumi-v4.0.0) |
 | [danmu-api](apps/danmu-api) | 1.22.5 | [1.22.4 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.danmu-api) | ⏳ 商店待更新 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/danmu-api-v1.22.5/cloud.lazycat.app.danmu-api-v1.22.5.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/danmu-api-v1.22.5) |
 | [dbx](apps/dbx) | 0.6.84 | [0.6.84 ↗](https://lazycat.cloud/appstore/detail/cloud.lazycat.app.dbx) | ✅ 商店已同步 | [下载](https://github.com/AXY520/lazycat-autopublish/releases/download/dbx-v0.6.84/cloud.lazycat.app.dbx-v0.6.84.lpk) · [Release](https://github.com/AXY520/lazycat-autopublish/releases/tag/dbx-v0.6.84) |
