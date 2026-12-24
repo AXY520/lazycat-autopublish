@@ -7,7 +7,7 @@ application:
 services:
   server:
     # 流水线 copy-image 后会改写为 registry.lazycat.cloud 官方引用
-    image: registry.lazycat.cloud/aixinyin/linuxserver/radarr:0a1f2cf8beb07e32
+    image: registry.lazycat.cloud/aixinyin/linuxserver/radarr:e9b71ed9117ef352
     binds:
       # 旧包（商店 v0.0.3）路径保持不变：旧 home 挂到 /data，配置在 /lzcapp/var/conf
       - /lzcapp/run/mnt/home:/data
